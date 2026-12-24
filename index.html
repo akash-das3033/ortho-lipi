@@ -3,86 +3,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ortho Lipi (অর্থলিপি) v2.9 Final — অফলাইন ব্যক্তিগত হিসাব খাতা</title>
+  <title>Ortho Lipi (অর্থলিপি) v3.2 LTS — স্মার্ট ব্যক্তিগত হিসাব, মেস ও টিউশন ম্যানেজার</title>
+  <meta name="description" content="বাংলাদেশের শিক্ষার্থী ও পরিবারের জন্য ১০০% অফলাইন-ফার্স্ট, বিজ্ঞাপনমুক্ত ব্যক্তিগত আয়-ব্যয়, বাজেট, মেস ও টিউশন ম্যানেজার — সাথে ১৫ GB Google Drive ব্যাকআপ।" />
   <style>
-    :root { --p:#059669; --pd:#047857; --bg:#0b1120; --card:#111827; --bd:#1f2937; --tx:#f8fafc; --mt:#94a3b8; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family: system-ui, -apple-system, 'Hind Siliguri', sans-serif; background:var(--bg); color:var(--tx); line-height:1.6; }
-    .wrap { max-width:880px; margin:0 auto; padding:28px 18px 64px; }
-    .hero { text-align:center; padding:42px 20px; border-radius:26px; background:linear-gradient(135deg,#064e3b 0%,#059669 55%,#0f172a 100%); box-shadow:0 20px 50px rgba(0,0,0,0.4); }
-    .logo { width:72px; height:72px; margin:0 auto 14px; border-radius:22px; background:rgba(255,255,255,0.18); border:2px solid rgba(255,255,255,0.4); display:grid; place-items:center; font-size:36px; font-weight:800; }
-    h1 { font-size:2.1rem; margin-bottom:8px; }
-    .sub { color:#d1fae5; max-width:560px; margin:0 auto 22px; font-size:1rem; }
-    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:14px; text-decoration:none; font-weight:700; font-size:0.96rem; }
-    .btn-main { background:#ffffff; color:#047857; }
-    .btn-ghost { background:rgba(15,23,42,0.45); color:#ffffff; border:1px solid rgba(255,255,255,0.3); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:32px 0; }
-    .card { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:18px; }
-    .card h3 { font-size:1.05rem; margin-bottom:6px; color:#34d399; }
-    .card p { font-size:0.88rem; color:var(--mt); }
-    .sec-title { font-size:1.25rem; margin:28px 0 12px; }
-    .log { background:var(--card); border:1px solid var(--bd); border-radius:18px; padding:18px 22px; font-size:0.9rem; color:var(--mt); }
-    .log li { margin-bottom:7px; }
-    footer { text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid var(--bd); font-size:0.85rem; color:var(--mt); }
-    footer a { color:#34d399; text-decoration:none; margin:0 8px; }
+    :root {
+      --pri: #10b981;
+      --pri-d: #059669;
+      --blue: #3b82f6;
+      --bg: #0b1120;
+      --surface: #131c2e;
+      --surface-2: #1b263b;
+      --bd: rgba(226, 232, 240, 0.1);
+      --tx: #f1f5f9;
+      --mt: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #13233b 0%, var(--bg) 52%);
+      color: var(--tx);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 18px 68px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 46px 22px 42px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 48%, #1e3a8a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .badge-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ecfdf5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    h1 { font-size: clamp(1.75rem, 4.2vw, 2.35rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+    .sub { color: #d1fae5; max-width: 600px; margin: 0 auto 24px; font-size: 0.98rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-main { background: #ffffff; color: #065f46; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.42); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn svg { width: 18px; height: 18px; }
+    .hero-note { margin-top: 14px; font-size: 0.79rem; color: rgba(236, 253, 245, 0.8); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 22px 0 30px;
+    }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--mt);
+    }
+    .trust-item strong { display: block; color: var(--tx); font-size: 0.96rem; margin-bottom: 2px; }
+
+    .sec-title { font-size: 1.24rem; font-weight: 700; margin: 30px 0 14px; color: var(--tx); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-ico svg { width: 20px; height: 20px; }
+    .card h3 { font-size: 1.02rem; font-weight: 600; color: var(--tx); }
+    .card p { font-size: 0.87rem; color: var(--mt); line-height: 1.55; }
+
+    .log {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      padding: 18px 22px 18px 34px;
+      font-size: 0.9rem;
+      color: var(--mt);
+    }
+    .log li { margin-bottom: 8px; }
+    .log li strong { color: var(--tx); }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--bd);
+      font-size: 0.86rem;
+      color: var(--mt);
+    }
+    .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    .foot-links a { color: #34d399; text-decoration: none; font-weight: 500; }
+    .foot-links a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
+      <div class="badge-ver">v3.2 LTS • Android APK &amp; Offline PWA</div>
       <div class="logo">৳</div>
-      <h1>অর্থলিপি (Ortho Lipi) v2.9 Final</h1>
-      <p class="sub">বাংলাদেশের শিক্ষার্থী, ব্যাচেলর ও পরিবারের জন্য ১০০% অফলাইন, বিজ্ঞাপনমুক্ত ও প্রফেশনাল ব্যক্তিগত আয়-ব্যয়, টিউশন ও মেস ম্যানেজার।</p>
+      <h1>অর্থলিপি (Ortho Lipi)</h1>
+      <p class="sub">দৈনন্দিন আয়-ব্যয়, মাল্টি-ওয়ালেট, মেস/ট্যুর, টিউশন এবং বাজেটের জন্য ১০০% অফলাইন-ফার্স্ট, বিজ্ঞাপনমুক্ত ও নিরাপদ ব্যক্তিগত ফাইন্যান্স অ্যাপ।</p>
       <div class="cta-row">
-        <a class="btn btn-main" href="https://drive.google.com/drive/folders/1x7LSSf2bk6e_nY51tsYx8hfCb06QvO0-" target="_blank">⬇️ সর্বশেষ APK ডাউনলোড (v2.9)</a>
-        <a class="btn btn-ghost" href="https://t.me/akash_das33" target="_blank">✈️ টেলিগ্রাম চ্যানেল</a>
+        <a class="btn btn-main" href="https://github.com/akash-das3033/ortho-lipi/releases/latest/download/OrthoLipi-v3.0-release.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>১-ক্লিকে সর্বশেষ APK ডাউনলোড</span>
+        </a>
+        <a class="btn btn-ghost" href="privacy.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Privacy Policy</span>
+        </a>
       </div>
+      <p class="hero-note">আগে থেকে ইনস্টল করা থাকলে আনইনস্টল না করে সরাসরি Update দিন — আপনার সব হিসাব অক্ষত থাকবে।</p>
     </header>
 
+    <div class="trust-strip">
+      <div class="trust-item"><strong>১০০% বিজ্ঞাপনমুক্ত</strong>কোনো বিরক্তিকর অ্যাড নেই</div>
+      <div class="trust-item"><strong>অফলাইন-ফার্স্ট</strong>ইন্টারনেট ছাড়াই সম্পূর্ণ কাজ করে</div>
+      <div class="trust-item"><strong>১৫ GB Google Drive</strong>ব্যক্তিগত নিরাপদ ক্লাউড ব্যাকআপ</div>
+      <div class="trust-item"><strong>বাংলা ও ইংরেজি</strong>১ ট্যাপেই ভাষা ও থিম পরিবর্তন</div>
+    </div>
+
+    <h2 class="sec-title">মূল ফিচারসমূহ</h2>
     <section class="grid">
       <div class="card">
-        <h3>📩 স্মার্ট SMS পেস্ট ও বাংলা ভয়েস</h3>
-        <p>বিকাশ, নগদ, রকেট বা ব্যাংক SMS পেস্ট করলেই টাকা ও TrxID অটো বসে যাবে। বাংলায় মুখে বললেও হিসাব এন্ট্রি হবে।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 14h.01"/><path d="M2 10V6a2 2 0 0 1 2-2h14"/></svg></span>
+        <h3>শান্ত লেজার ও ৩-সেকেন্ড স্মার্ট এন্ট্রি</h3>
+        <p>আজ/মাস/মোট সারাংশ, ওয়ালেট স্ট্রিপ, অটো-ক্যাটাগরি, ইনলাইন ক্যালকুলেটর, সোয়াইপ এডিট/ডিলিট (৫ সেকেন্ড Undo) এবং কাস্টমাইজেবল হোম উইজেট।</p>
       </div>
+
       <div class="card">
-        <h3>🍽️ অল-ইন-ওয়ান মেস ম্যানেজার</h3>
-        <p>মিল ও সমান ভাগ মোড, ৩ ধরনের খরচ, ভাড়া, দোকান বাকি, ডিজিটাল ক্যাশ-মেমো PNG, ক্যাশবুক, স্টক ও শুধু মেস ব্যাকআপ।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+        <h3>মাল্টি-অ্যাকাউন্ট সুইচ ও ক্লাউড সিঙ্ক</h3>
+        <p>যতগুলো খুশি জিমেইল বা ইমেইলে লগইন ও সুইচ করুন। প্রতিটি অ্যাকাউন্টের ডেটা ও প্রোফাইল আলাদাভাবে Firebase এবং ১৫ GB Google Drive-এ সংরক্ষিত থাকে।</p>
       </div>
+
       <div class="card">
-        <h3>🎓 প্রো টিউশন ম্যানেজার</h3>
-        <p>৩০-দিন রোলিং ও ক্লাস সাইকেল, ব্যাচ-ভিত্তিক ১-ক্লিক বাল্ক হাজিরা, লাইভ টাইমার ও গার্ডিয়ান HD PNG/PDF রিপোর্ট কার্ড।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg></span>
+        <h3>অল-ইন-ওয়ান মেস ও টিউশন ম্যানেজার</h3>
+        <p>মিল রেট, ওয়াইফাই/বিদ্যুৎ/গ্যাস/আসবাবপত্র ফিক্সড বিল, পিন-সুরক্ষিত শুধু মেস লক, ক্যাশ-মেমো PNG এবং টিউশনের ব্যাচ হাজিরা ও গার্ডিয়ান রিপোর্ট।</p>
       </div>
+
       <div class="card">
-        <h3>📊 হেলথ স্কোর ও Recap স্টোরি</h3>
-        <p>০–১০০ ফিন্যান্সিয়াল হেলথ স্কোর, মাস শেষের খরচ পূর্বাভাস, No-Spend Day ক্যালেন্ডার এবং ৯:১৬ স্টোরি সামারি পোস্টার।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+        <h3>দেনা-পাওনা অটো ব্যালেন্স ও স্মার্ট বাজেট</h3>
+        <p>পাওনা আদায় হলে মেইন ব্যালেন্সে অটো যোগ ও দেনা পরিশোধে অটো বিয়োগ, ১-ট্যাপ WhatsApp রিমাইন্ডার, ডিজিটাল খাম, নেট ওয়ার্থ ও সাবস্ক্রিপশন।</p>
       </div>
+
       <div class="card">
-        <h3>🧳 ট্যুর, DPS/EMI ও ওয়ারেন্টি ভল্ট</h3>
-        <p>মাল্টি-ডে ট্যুর বিল ভাগ, DPS/FDR ও কিস্তি ট্র্যাকার, সঞ্চয় চ্যালেঞ্জ গ্রিড, যাকাত ক্যালকুলেটর ও রিসিট/ওয়ারেন্টি ভল্ট।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <h3>ব্যাংক স্ট্যাটমেন্ট PDF, Excel ও Recap কার্ড</h3>
+        <p>অফিশিয়াল ব্যাংক স্ট্যাটমেন্ট PDF, Excel/CSV এক্সপোর্ট, মাসিক রিপোর্ট কার্ড (PNG), ৯:১৬ স্টোরি Recap এবং অফলাইন QR ফোন-টু-ফোন ট্রান্সফার।</p>
       </div>
+
       <div class="card">
-        <h3>🔐 ১০০% অফলাইন ও এনক্রিপ্টেড ভল্ট</h3>
-        <p>পিন ও ফিঙ্গারপ্রিন্ট লক, ৩০ দিনের ট্র্যাশ বিন, বছর আর্কাইভ, AES-256 এনক্রিপ্টেড ব্যাকআপ ও জিরো-নেটওয়ার্ক সুইচ।</p>
+        <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h3>সর্বোচ্চ গোপনীয়তা ও চোখ-বান্ধব থিম</h3>
+        <p>৪ সংখ্যার পিন, ফোনের ফিঙ্গারপ্রিন্ট আনলক, গোপন ডিকয় পিন, ১-ট্যাপ ব্যালেন্স হাইড, AMOLED পিওর ব্ল্যাক ও অ্যানিমেটেড টপ-বার ইফেক্ট।</p>
       </div>
     </section>
 
-    <h2 class="sec-title">v2.9 Final চ্যাঞ্জলগ</h2>
+    <h2 class="sec-title">v3.2 LTS চ্যাঞ্জলগ</h2>
     <ul class="log">
-      <li>নতুন: বিকাশ/নগদ/ব্যাংক SMS অটো-পার্সার, বাংলা ভয়েস এন্ট্রি ও ৫০-লেনদেন পেজিনেশন।</li>
-      <li>নতুন: মেস ম্যানেজার প্রো — মাল্টি-মেস সুইচার, গেস্ট লক মোড, দৈনিক ক্যাশ-মেমো PNG ও ব্যক্তিগত স্টেটমেন্ট কার্ড।</li>
-      <li>নতুন: টিউশন প্রো — ব্যাচ বাল্ক হাজিরা ও গার্ডিয়ান HD PNG/PDF রিপোর্ট কার্ড।</li>
-      <li>নতুন: ৩০ দিনের ট্র্যাশ বিন, স্টোরেজ ক্লিনার, বছর আর্কাইভ, এনক্রিপ্টেড ক্লাউড ব্যাকআপ ও ১০০% অফলাইন বাংলা-ইংরেজি ইঞ্জিন।</li>
-      <li>আপগ্রেড: Firebase Authentication সিকিউরিটি, বায়োমেট্রিক লক, অ্যাপ শর্টকাট ও হোম স্ক্রিন উইজেট।</li>
+      <li><strong>মাল্টি-অ্যাকাউন্ট সুইচ:</strong> ফেসবুকের মতো একাধিক জিমেইলে লগইন-লগআউট ও সম্পূর্ণ আলাদা ডেটা-প্রোফাইল আইসোলেশন।</li>
+      <li><strong>দেনা-পাওনা অটো ব্যালেন্স:</strong> পাওনা আদায়ে ওয়ালেটে অটো আয় এবং দেনা পরিশোধে অটো ব্যয় সমন্বয়।</li>
+      <li><strong>Google Drive ব্যাকআপ ফিক্স:</strong> নেটিভ Android `drive.appdata` পারমিশন প্যাচ ও গাইডেড কানেক্ট ফ্লো।</li>
+      <li><strong>জিরো-ফ্ল্যাশ বুট ও অ্যানিমেটেড টপ-বার:</strong> ডার্ক/AMOLED মোডে সাদা ঝলক ছাড়া ইনস্ট্যান্ট ওপেন এবং ব্যাটারি-সেভার অ্যানিমেশন।</li>
+      <li><strong>মেস প্রো, Recap ও ইন-অ্যাপ আপডেটার:</strong> মেস ফিক্সড বিল, নিখুঁত গেস্ট লক, Ortho Lipi Recap স্টোরি কার্ড ও ১-ক্লিক ইন-অ্যাপ APK আপডেট।</li>
     </ul>
 
     <footer>
-      <p>নির্মাতা: <strong>Akash Das</strong> • সম্পূর্ণ বিজ্ঞাপনমুক্ত</p>
-      <p style="margin-top:8px;">
-        <a href="privacy.html">Privacy Policy</a> •
-        <a href="mailto:akashdas23033@gmail.com">Contact Email</a> •
-        <a href="https://t.me/akash_das33" target="_blank">Telegram</a>
-      </p>
+      <p>নির্মাতা: <strong>Akash Chandra Das</strong> • Ortho Lipi LTS</p>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://wa.me/8801521723033" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://t.me/akash_das33" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://facebook.com/akashchandradas3033" target="_blank" rel="noopener">Facebook</a>
+        <a href="mailto:akashdas23033@gmail.com">Email</a>
+      </div>
     </footer>
   </div>
 </body>
