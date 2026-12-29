@@ -1,0 +1,115 @@
+/* =========================================================
+   Ortho Lipi v2.9 Final — Pro Polish, Skeletons, Lite Mode
+   & Mobile Keyboard-Safe UX Enhancements
+   ========================================================= */
+
+/* ১. স্কেলেটন শিমার লোডার (Play-Store স্টাইল লোডিং) */
+.v29-skel-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 2px;
+}
+.v29-skel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.v29-skel-line {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: v29Shimmer 1.3s ease-in-out infinite;
+  margin-bottom: 9px;
+}
+.v29-skel-line:last-child { margin-bottom: 0; }
+.v29-skel-w-40 { width: 40%; }
+.v29-skel-w-65 { width: 65%; }
+.v29-skel-w-90 { width: 90%; }
+
+@keyframes v29Shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ২. পারফরম্যান্স / লাইট মোড (পুরোনো ফোনের জন্য জিরো অ্যানিমেশন) */
+[data-perf="lite"] *,
+[data-perf="lite"] *::before,
+[data-perf="lite"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-perf="lite"] .app-bar-scene svg * {
+  animation: none !important;
+}
+
+/* ৩. কিবোর্ড ওপেন হলে মডালের ইনপুট ঘর যাতে ঢেকে না যায় */
+.modal-sheet {
+  max-height: 92dvh;
+}
+.modal-body {
+  scroll-padding-bottom: 90px;
+  overscroll-behavior: contain;
+}
+.modal-body input:focus,
+.modal-body textarea:focus,
+.modal-body select:focus {
+  scroll-margin-bottom: 110px;
+}
+
+/* ৪. গ্লোবাল ক্র্যাশ রিকভারি ব্যানার */
+.v29-crash-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+  max-width: 456px;
+  margin: 0 auto;
+  z-index: 260;
+  background: var(--surface);
+  border: 2px solid var(--expense);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ৫. সেটিংস গ্রুপ কার্ড ও স্টোরেজ মিটার */
+.v29-settings-group-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+.v29-settings-group-btn:active {
+  transform: scale(0.99);
+}
+.v29-sg-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+/* ৬. ডেটা-বেসড খালি স্ক্রিন পোলিশ */
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  padding: 24px 16px;
+}

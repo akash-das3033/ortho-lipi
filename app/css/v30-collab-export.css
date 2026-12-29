@@ -1,0 +1,303 @@
+/* =========================================================
+   Ortho Lipi v3.0 — Phase 4: Collaboration, Exports & Security
+   Zero Emojis • Crisp SVG Sizing • AMOLED-Ready • Clean UI
+   ========================================================= */
+
+.v30-ce-ico {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+#v30-collab-tools-section .tool-tile-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.v30-ce-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.v30-ce-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px;
+}
+.v30-ce-hero {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+.v30-ce-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v30-ce-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px dashed var(--primary);
+  margin: 10px 0;
+}
+.v30-ce-code {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.v30-ce-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.v30-ce-tabs.is-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.v30-ce-tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v30-ce-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Due Reminder Item */
+.v30-due-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v30-due-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v30-due-src {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.v30-due-src.is-mess { color: #f59e0b; border-color: rgba(245, 158, 11, 0.35); }
+.v30-due-src.is-tuition { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+.v30-due-src.is-debt { color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
+
+.v30-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v30-wa-btn:active { transform: scale(0.97); }
+.v30-wa-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Export Preview & Action Cards */
+.v30-exp-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.v30-exp-card:hover { border-color: var(--primary); }
+.v30-exp-card:active { transform: scale(0.99); }
+.v30-exp-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.v30-exp-ico svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Offline QR Box */
+.v30-qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.v30-qr-frame {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v30-qr-frame canvas {
+  display: block;
+  width: 204px;
+  height: 204px;
+  image-rendering: pixelated;
+}
+.v30-code-ta {
+  width: 100%;
+  min-height: 76px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+  word-break: break-all;
+}
+
+/* Lockout Warning Banner inside PIN Screen */
+.v30-lockout-box {
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reports Tab Quick Export Bar */
+.v30-rep-export-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+.v30-rep-export-bar .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 12px;
+  min-height: 40px;
+}
+.v30-rep-export-bar .btn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+
+/* Full-Screen In-App Bank PDF Statement Viewer (Safe Back Navigation on Android) */
+.v30-pdf-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.v30-pdf-viewer-overlay.hidden {
+  display: none !important;
+}
+.v30-pdf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.v30-pdf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v30-pdf-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v30-pdf-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+.v30-pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #ffffff;
+}

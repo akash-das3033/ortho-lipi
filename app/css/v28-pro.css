@@ -1,0 +1,666 @@
+/* =========================================================
+   Ortho Lipi (অর্থলিপি) v2.8 Final — Play-Store Quality CSS
+   Taller 3D Animated TopBar • Slim Home Card • TopBar Streak
+   24+ Color Picker • 54 Animated 3D Scenes • Clean Settings
+   ========================================================= */
+
+/* --- 3, 10 & 11. Taller Dynamic 3D Animated Top AppBar --- */
+.app-bar.dynamic-appbar {
+  position: relative;
+  overflow: hidden;
+  height: calc(78px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 14px 0;
+  background: #0b1120;
+  perspective: 700px;
+}
+
+.app-bar-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.app-bar-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.app-bar-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.18) 0%, rgba(2, 6, 23, 0.36) 100%);
+}
+
+.app-bar-fg { position: relative; z-index: 2; }
+
+.app-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.app-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app-brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.app-brand-title {
+  font-size: 1.26rem;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  color: #ffffff;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+}
+
+/* টপ বারে স্ট্রিক ব্যাজ (🔥 সংখ্যা) */
+.topbar-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.topbar-streak-pill svg {
+  width: 13px;
+  height: 13px;
+  color: #fb923c;
+  fill: #f97316;
+}
+
+.app-brand-acc-badge {
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f8fafc;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 155px;
+}
+.app-brand-acc-badge span#active-account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-btn.glass-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+.icon-btn.glass-btn:active { background: rgba(255, 255, 255, 0.24); }
+
+.avatar-btn.glass-avatar {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(15, 23, 42, 0.42);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* --- 3D Animated Scene Keyframes (60fps GPU-safe) --- */
+.sc-float { animation: scFloat 6.5s ease-in-out infinite; transform-origin: center; }
+.sc-float-slow { animation: scFloat 10s ease-in-out infinite reverse; transform-origin: center; }
+.sc-drift { animation: scDrift 14s ease-in-out infinite alternate; }
+.sc-drift-rev { animation: scDriftRev 16s ease-in-out infinite alternate; }
+.sc-pulse { animation: scPulse 4.2s ease-in-out infinite; transform-origin: center; }
+.sc-twinkle { animation: scTwinkle 3.2s ease-in-out infinite; }
+.sc-twinkle-2 { animation: scTwinkle 4.8s ease-in-out infinite 1.2s; }
+.sc-spin-slow { animation: scSpin 28s linear infinite; transform-origin: 240px 52px; }
+.sc-wave-1 { animation: scWave 9s ease-in-out infinite alternate; }
+.sc-wave-2 { animation: scWaveRev 12s ease-in-out infinite alternate; }
+.sc-rise { animation: scRise 7s ease-in-out infinite; }
+.sc-cube-3d { animation: scCube3d 8s ease-in-out infinite; transform-origin: center; }
+
+@keyframes scFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -5px, 0) scale(1.03); }
+}
+@keyframes scDrift {
+  0% { transform: translate3d(-14px, 0, 0); }
+  100% { transform: translate3d(14px, -2px, 0); }
+}
+@keyframes scDriftRev {
+  0% { transform: translate3d(12px, 1px, 0); }
+  100% { transform: translate3d(-12px, -2px, 0); }
+}
+@keyframes scPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes scTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes scSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes scWave {
+  0% { transform: translate3d(-16px, 0, 0) scaleY(1); }
+  100% { transform: translate3d(16px, -3px, 0) scaleY(1.08); }
+}
+@keyframes scWaveRev {
+  0% { transform: translate3d(14px, 2px, 0); }
+  100% { transform: translate3d(-14px, -2px, 0); }
+}
+@keyframes scRise {
+  0%, 100% { transform: translate3d(0, 4px, 0); opacity: 0.45; }
+  50% { transform: translate3d(4px, -7px, 0); opacity: 1; }
+}
+@keyframes scCube3d {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(4px, -6px, 0) rotate(5deg); }
+}
+
+/* --- 10 & 11. Slim & Compact Home Hero Card --- */
+.hero-card.v28-hero {
+  padding: 11px 13px 12px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+
+.v28-hero-tabs {
+  display: grid;
+  grid-template-columns: 0.78fr 1.44fr 0.78fr;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  padding: 3px;
+  margin-bottom: 8px;
+}
+
+.v28-hero-tab {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.v28-hero-tab.active {
+  background: #ffffff;
+  color: var(--primary-dark);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.v28-hero-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 9px;
+}
+
+.v28-hero-balance {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+
+.v28-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.v28-mini-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.v28-mini-icon-btn svg { width: 16px; height: 16px; }
+
+.v28-hero-stats-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.v28-stat-box {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 6px 6px;
+  text-align: center;
+}
+
+.v28-stat-lbl {
+  font-size: 0.7rem;
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+.v28-stat-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Month Picker Modal Grid */
+.v28-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.v28-month-cell {
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 10px 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v28-month-cell.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* --- 2. 24+ Theme Color Picker Modal --- */
+.v28-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+.v28-color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.v28-color-item.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.v28-color-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+.v28-color-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* --- 3. 54 Animated 3D Scene Picker Modal --- */
+.v28-scene-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.v28-scene-card {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.v28-scene-card:active { transform: scale(0.97); }
+.v28-scene-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+.v28-scene-preview {
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  position: relative;
+}
+.v28-scene-preview svg { width: 100%; height: 100%; display: block; }
+.v28-scene-meta {
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* --- Universal Search Engine --- */
+.us-section-lbl {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 12px 2px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.us-mark {
+  background: rgba(245, 158, 11, 0.28);
+  color: var(--text);
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+/* --- Monthly Budget Progress Card --- */
+.v28-budget-card {
+  border-left: 4px solid var(--primary);
+  padding: 11px 12px;
+}
+.v28-budget-card.warn {
+  border-left-color: var(--warning);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(245, 158, 11, 0.08) 100%);
+}
+.v28-budget-card.danger {
+  border-left-color: var(--expense);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(239, 68, 68, 0.09) 100%);
+}
+.v28-budget-daily {
+  margin-top: 7px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+/* --- Rating & Support Hub --- */
+.rating-overview {
+  display: grid;
+  grid-template-columns: 102px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.rating-big-score {
+  text-align: center;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
+.rating-big-num { font-size: 2.1rem; font-weight: 800; line-height: 1.05; color: var(--text); }
+.rating-stars-gold { color: #f59e0b; letter-spacing: 1px; }
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 24px;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.74rem;
+  margin-bottom: 4px;
+}
+.rating-bar-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.rating-bar-fill { height: 100%; background: #f59e0b; border-radius: 999px; }
+.star-picker { display: flex; justify-content: center; gap: 8px; margin: 8px 0 10px; }
+.star-pick-btn {
+  border: none;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--border);
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+.star-pick-btn.active { color: #f59e0b; transform: scale(1.08); }
+.dev-reply-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  font-size: 0.82rem;
+}
+
+/* --- Smart Notice Board Banner --- */
+.v28-notice-card {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--info);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.v28-notice-card.type-update { border-left-color: var(--primary); background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%); }
+.v28-notice-card.type-urgent { border-left-color: var(--expense); background: linear-gradient(135deg, var(--surface) 0%, var(--expense-bg) 100%); }
+.v28-notice-card.type-greeting { border-left-color: var(--warning); background: linear-gradient(135deg, var(--surface) 0%, var(--warning-bg) 100%); }
+
+/* --- Admin User Cards --- */
+.admin-user-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+}
+.admin-user-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--primary);
+}
+.admin-user-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+/* --- 8. Slim Bottom Version Footer --- */
+.v28-version-footer {
+  text-align: center;
+  padding: 8px 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0.82;
+}
+/* --- Android WebView / TrebEdit Freeze Fix --- */
+.app-bar.dynamic-appbar {
+  perspective: none !important;
+}
+.app-bar-scene {
+  contain: layout paint;
+  pointer-events: none !important;
+}
+.app-brand-mark,
+.topbar-streak-pill,
+.app-brand-acc-badge,
+.icon-btn.glass-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.52) !important;
+}
+.v28-scene-preview *,
+.v28-scene-preview svg * {
+  animation: none !important;
+}
+.main-content {
+  -webkit-overflow-scrolling: touch;
+}
+@keyframes scFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -4px); } }
+@keyframes scDrift { 0% { transform: translate(-10px, 0); } 100% { transform: translate(10px, 0); } }
+@keyframes scDriftRev { 0% { transform: translate(10px, 0); } 100% { transform: translate(-10px, 0); } }
+@keyframes scWave { 0% { transform: translate(-12px, 0); } 100% { transform: translate(12px, -2px); } }
+@keyframes scWaveRev { 0% { transform: translate(10px, 0); } 100% { transform: translate(-10px, -2px); } }
+@keyframes scRise { 0%, 100% { transform: translate(0, 3px); opacity: 0.55; } 50% { transform: translate(3px, -5px); opacity: 1; } }
+@keyframes scCube3d { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(3px, -4px) rotate(4deg); } }
+/* =========================================================
+   v2.8 Final: Clean Home, Bell Notification & Zero-Lag Speed
+   ========================================================= */
+
+/* হোম পেজ ছোট ও পরিষ্কার রাখতে বাজেট কার্ড হোমে লুকানো (বেল বাটনে দেখাবে) */
+#view-home #v28-monthly-budget-card {
+  display: none !important;
+}
+
+/* স্প্ল্যাশ ও মডাল ইনস্ট্যান্ট স্পিড (Android WebView ল্যাগ ফিক্স) */
+.splash-overlay {
+  transition: opacity 0.14s ease, visibility 0.14s ease !important;
+}
+.modal-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.62) !important;
+}
+.modal-sheet {
+  animation: slideUpFast 0.13s ease-out !important;
+}
+@keyframes slideUpFast {
+  from { transform: translateY(18px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.main-content {
+  scroll-behavior: auto !important;
+}
+.tx-swipe-wrap,
+.v28-scene-card,
+.admin-user-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 74px;
+}
+
+/* টপ বারের ডান পাশের ৫টি বাটন সুন্দরভাবে ফিট করা */
+.app-bar-right {
+  gap: 5px !important;
+}
+.icon-btn.glass-btn {
+  width: 34px !important;
+  height: 34px !important;
+}
+.avatar-btn.glass-avatar {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* নোটিফিকেশন বেল বাটন ও লাল ব্যাজ */
+.v28-notif-btn {
+  position: relative;
+}
+.v28-notif-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.55);
+}
+
+/* স্টাইলিশ ফার্স্ট-টাইম হোম নোটিশ ব্যানার */
+#v28-notice-board-wrap .v28-notice-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid var(--primary);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+#v28-notice-board-wrap .v28-notice-card.type-urgent {
+  border-left-color: #ef4444;
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(239, 68, 68, 0.14) 100%);
+}
+#v28-notice-board-wrap .v28-notice-card.type-greeting {
+  border-left-color: #f59e0b;
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(245, 158, 11, 0.14) 100%);
+}
+.v28-notif-sec-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 12px 2px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.v28-notif-sec-title:first-child {
+  margin-top: 0;
+}

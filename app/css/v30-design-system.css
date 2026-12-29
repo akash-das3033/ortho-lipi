@@ -1,0 +1,744 @@
+/* =========================================================
+   Ortho Lipi v3.0 — Phase 2: Premium Fintech Design System
+   • Clean Light / Dark / AMOLED True-Black Themes
+   • 4-Level Font Scaling & Tabular Numbers
+   • Zero-Emoji Inline SVG Icons & Custom Empty States
+   • Calm De-Cluttered Home & 1-Tap Privacy Eye
+   • One-Handed Ergonomics & Accessibility (Color-Blind Safe)
+   • 3-Step Fintech Onboarding & What's New Sheet
+   ========================================================= */
+
+/* 1. Refined Fintech Surfaces & Elevation Tokens */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: rgba(15, 23, 42, 0.09);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--primary);
+}
+
+[data-theme="dark"] {
+  --bg: #0b101b;
+  --surface: #121927;
+  --surface-2: #1a2436;
+  --border: rgba(148, 163, 184, 0.14);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* 2. AMOLED True-Black Theme (Pure #000000 OLED Power Saver) */
+[data-theme="dark"][data-amoled="true"] {
+  --bg: #000000;
+  --surface: #0b0d11;
+  --surface-2: #141820;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.85);
+}
+[data-theme="dark"][data-amoled="true"] body,
+[data-theme="dark"][data-amoled="true"] .app-shell,
+[data-theme="dark"][data-amoled="true"] .main-content,
+[data-theme="dark"][data-amoled="true"] .pin-overlay,
+[data-theme="dark"][data-amoled="true"] .onboarding-overlay {
+  background: #000000 !important;
+}
+[data-theme="dark"][data-amoled="true"] .bottom-nav {
+  background: #06080b !important;
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}
+[data-theme="dark"][data-amoled="true"] .modal-sheet,
+[data-theme="dark"][data-amoled="true"] .confirm-box,
+[data-theme="dark"][data-amoled="true"] .onboarding-card {
+  background: #0b0d11 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* 3. 4-Level Accessible Font Scaling */
+[data-font="sm"] { --base-font-size: 13.5px; }
+[data-font="md"] { --base-font-size: 15px; }
+[data-font="lg"] { --base-font-size: 16.5px; }
+[data-font="xl"] { --base-font-size: 18px; }
+
+/* 4. Tabular Numbers (Clean Numeric Alignment) */
+.hero-balance,
+.hero-stat-val,
+.v28-hero-balance,
+.v28-stat-val,
+.tx-amount,
+.tx-date-header,
+.wallet-chip-bal,
+.cal-amt-exp,
+.cal-amt-inc,
+.v30-stat-val,
+.v30-meter-meta,
+.v30-row-val,
+.topbar-streak-pill,
+.pin-key,
+.calc-btn,
+.badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Zero-Emoji Inline SVG Icons */
+.ol-e-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.08em;
+  height: 1.08em;
+  vertical-align: -0.17em;
+  margin-right: 0.14em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.ol-e-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ol-e-svg.tone-ok { color: #10b981; }
+.ol-e-svg.tone-err { color: #ef4444; }
+.ol-e-svg.tone-warn { color: #f59e0b; }
+.ol-e-svg.tone-info { color: #38bdf8; }
+.ol-e-svg.tone-pri { color: var(--primary); }
+.ol-e-svg.tone-muted { color: var(--text-muted); }
+
+/* Large Icon Boxes stay crisp when emoji inside is replaced by SVG */
+.v29-sg-icon .ol-e-svg,
+.empty-state-icon .ol-e-svg,
+.tool-tile-icon .ol-e-svg,
+.v28-pro-ico .ol-e-svg {
+  width: 22px;
+  height: 22px;
+  margin-right: 0;
+  vertical-align: middle;
+}
+.empty-state-icon .ol-e-svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* 6. Crisp Card, Button & Input Refinement */
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.modal-close {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.modal-close svg {
+  width: 17px;
+  height: 17px;
+}
+.fab {
+  border-radius: 17px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fab svg {
+  width: 24px;
+  height: 24px;
+}
+.fab:active {
+  transform: scale(0.92);
+}
+
+/* 7. Calm Hero Card & 1-Tap Privacy Eye Polish */
+.hero-card.v28-hero {
+  border-radius: 20px !important;
+  padding: 13px 15px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+.v28-hero-balance {
+  font-size: 1.72rem !important;
+  letter-spacing: -0.025em !important;
+  transition: opacity 0.18s ease, filter 0.18s ease;
+}
+.v28-hero-balance.is-private {
+  letter-spacing: 0.08em !important;
+  opacity: 0.92;
+}
+.v28-mini-icon-btn {
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 11px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.v28-mini-icon-btn:active {
+  transform: scale(0.93);
+}
+.v28-mini-icon-btn.is-privacy-on {
+  background: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.v28-stat-lbl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.v28-stat-lbl svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* Home Screen De-Clutter (Minimal Fintech Mode) */
+[data-home-clean="true"] #hisab-home-note-banner {
+  display: none !important;
+}
+[data-home-clean="true"] .section-header {
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+[data-home-clean="true"] .card {
+  margin-bottom: 10px;
+}
+
+/* 8. One-Handed Ergonomics & Active Nav Pill */
+.bottom-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--surface) !important;
+  transform: translateZ(0);
+}
+.nav-item {
+  position: relative;
+  min-height: 48px;
+  transition: color 0.16s ease, transform 0.12s ease;
+}
+.nav-item:active {
+  transform: scale(0.94);
+}
+.nav-item .nav-icon {
+  width: 38px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease;
+}
+.nav-item.active .nav-icon {
+  background: var(--primary-soft);
+}
+.nav-item .nav-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.nav-item.active .nav-label {
+  font-weight: 700;
+}
+
+/* Comfortable Tap Targets */
+.btn:not(.btn-sm):not(.v30-guest-login-btn) {
+  min-height: 42px;
+}
+.setting-row {
+  min-height: 50px;
+}
+
+/* 9. Upgraded Minimal Fintech Empty States */
+.empty-state {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  padding: 24px 18px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.empty-state-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 2px;
+}
+.empty-state-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.empty-state-text {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  max-width: 280px;
+  line-height: 1.5;
+  margin: 0 !important;
+}
+
+/* 10. Accessibility: Focus Rings & Color-Blind Safe Mode */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+[data-cb-safe="true"] {
+  --income: #0284c7;
+  --income-bg: rgba(2, 132, 199, 0.14);
+  --expense: #ea580c;
+  --expense-bg: rgba(234, 88, 12, 0.14);
+}
+[data-theme="dark"][data-cb-safe="true"] {
+  --income: #38bdf8;
+  --income-bg: rgba(56, 189, 248, 0.16);
+  --expense: #fb923c;
+  --expense-bg: rgba(251, 146, 60, 0.16);
+}
+[data-cb-safe="true"] .pct-fill.danger,
+[data-cb-safe="true"] .v28-bgt-fill.is-danger {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.25) 5px,
+    transparent 5px,
+    transparent 10px
+  ) !important;
+}
+[data-cb-safe="true"] .tx-icon.income {
+  box-shadow: inset 0 0 0 1.5px var(--income);
+}
+[data-cb-safe="true"] .tx-icon.expense {
+  box-shadow: inset 0 0 0 1.5px var(--expense);
+}
+
+/* 11. Settings Appearance Upgrade Controls */
+.v30-seg-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.v30-seg-4 .segment-btn {
+  padding: 7px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v30-seg-4 .segment-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.v30-version-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px 18px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.v30-wn-trigger {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.v30-wn-trigger svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* 12. Upgraded 3-Step Fintech Onboarding */
+.v30-ob-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.v30-ob-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.v30-ob-seg {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background-color 0.2s ease;
+}
+.v30-ob-seg.active {
+  background: var(--primary);
+}
+.v30-ob-hero {
+  text-align: center;
+  padding-top: 4px;
+}
+.v30-ob-badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 17px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  display: grid;
+  place-items: center;
+}
+.v30-ob-badge svg {
+  width: 26px;
+  height: 26px;
+}
+.v30-ob-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+.v30-ob-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.v30-ob-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.v30-ob-theme-card {
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: border-color 0.16s ease, transform 0.1s ease;
+}
+.v30-ob-theme-card:active { transform: scale(0.97); }
+.v30-ob-theme-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.v30-ob-theme-preview {
+  width: 34px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.v30-ob-theme-preview.p-light { background: linear-gradient(135deg, #ffffff 55%, #e2e8f0 100%); }
+.v30-ob-theme-preview.p-dark { background: linear-gradient(135deg, #121927 55%, #0b101b 100%); }
+.v30-ob-theme-preview.p-amoled { background: #000000; border-color: rgba(255, 255, 255, 0.28); }
+
+.v30-ob-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.v30-ob-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.v30-ob-swatch.active {
+  border-color: var(--text);
+  transform: scale(1.12);
+}
+.v30-ob-wal-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.v30-ob-wal-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.v30-ob-wal-ico svg { width: 17px; height: 17px; }
+.v30-ob-wal-name {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.v30-ob-wal-inp {
+  width: 112px !important;
+  min-height: 36px !important;
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.v30-ob-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* 13. What's New v3.0 Sheet */
+.v30-wn-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v30-wn-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 15px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.v30-wn-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.v30-wn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.v30-wn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.v30-wn-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.v30-wn-ico svg {
+  width: 17px;
+  height: 17px;
+}
+.v30-wn-title {
+  font-size: 0.89rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.v30-wn-desc {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   v3.0 Android & Mobile Polish Hotfix
+   • Spacious Single-Line Top AppBar (No Wrapping / Crowding)
+   • Modal Over Onboarding Layering
+   • Keyboard-Safe Modal & Input Lift (Vivo / Android WebView)
+   ========================================================= */
+
+/* 14. Clean Z-Index Hierarchy (Login Modal ALWAYS opens above Onboarding) */
+#onboarding-screen {
+  z-index: 9000 !important;
+}
+#modal-overlay {
+  z-index: 9950 !important;
+}
+#confirm-overlay {
+  z-index: 9980 !important;
+}
+#toast-container {
+  z-index: 10020 !important;
+}
+#pin-lock-screen {
+  z-index: 10040 !important;
+}
+
+/* 15. Spacious Single-Line Top AppBar on Phones */
+.app-bar {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  gap: 8px !important;
+}
+.app-bar-left {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.app-brand-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  min-width: 0;
+}
+#app-brand-title,
+.app-brand-title {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.04rem !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em;
+}
+.app-bar-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+  gap: 6px !important;
+}
+
+@media (max-width: 480px) {
+  .app-brand-mark {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.95rem !important;
+    border-radius: 9px !important;
+    flex-shrink: 0 !important;
+  }
+  #app-brand-title,
+  .app-brand-title {
+    font-size: 0.98rem !important;
+  }
+  .topbar-streak-pill {
+    padding: 2px 6px !important;
+    font-size: 0.72rem !important;
+    height: 24px !important;
+    flex-shrink: 0 !important;
+  }
+  /* Hide redundant mobile topbar buttons (already accessible in Settings & FAB) */
+  #dark-mode-btn,
+  #quick-entry-top-btn {
+    display: none !important;
+  }
+  .app-bar-right .icon-btn,
+  .app-bar-right .glass-btn,
+  .app-bar-right .avatar-btn,
+  #v30-topbar-sync-btn {
+    width: 33px !important;
+    height: 33px !important;
+    min-width: 33px !important;
+    min-height: 33px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .app-bar-right .icon-btn svg,
+  .app-bar-right .glass-btn svg,
+  #v30-topbar-sync-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+}
+
+/* 16. Keyboard-Safe Modal & Input Visibility (Vivo / Android WebView) */
+:root {
+  --v30-kb-inset: 0px;
+}
+body.v30-kb-open #modal-overlay {
+  align-items: flex-start !important;
+  padding: 14px 10px calc(var(--v30-kb-inset) + 14px) !important;
+  overflow-y: auto !important;
+}
+body.v30-kb-open #modal-sheet {
+  margin-top: 4px !important;
+  max-height: calc(100dvh - var(--v30-kb-inset) - 28px) !important;
+  border-radius: 18px !important;
+}
+body.v30-kb-open .modal-body {
+  padding-bottom: 180px !important;
+  scroll-padding-bottom: 160px !important;
+}
+body.v30-kb-open #onboarding-screen {
+  align-items: flex-start !important;
+  padding-top: 16px !important;
+  overflow-y: auto !important;
+}
+body.v30-kb-open .onboarding-card {
+  margin-bottom: 180px !important;
+}
+
+
+/* =========================================================
+   v3.3.0 — Narrow-Screen (360px) & XL Font Ergonomics Polish
+   ========================================================= */
+@media (max-width: 380px) {
+  .modal-sheet { padding-left: 14px; padding-right: 14px; }
+  .modal-header .modal-title { font-size: 0.98rem; word-break: break-word; }
+  .chip-bar { flex-wrap: wrap; row-gap: 6px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+html[data-font="xl"] .modal-sheet .btn,
+html[data-font="xl"] .chip { min-height: 42px; line-height: 1.3; white-space: normal; text-align: center; }
+html[data-font="xl"] .tx-title,
+html[data-font="xl"] .setting-title { word-break: break-word; overflow-wrap: anywhere; }
+select.form-control { padding-right: 30px !important; text-overflow: ellipsis; }

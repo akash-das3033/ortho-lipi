@@ -1,0 +1,489 @@
+/* =========================================================
+   Ortho Lipi v3.0 — Phase 3: Smart Finance & Power Tools
+   AMOLED-Ready • Zero Emojis • Tabular Numbers • Clean UI
+   ========================================================= */
+
+/* 1. 5-Second Animated Undo Toast Bar */
+.toast.v30-undo-toast {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 13px !important;
+}
+.v30-undo-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--primary);
+  transform-origin: left center;
+  animation: v30UndoCountdown 5.2s linear forwards;
+}
+@keyframes v30UndoCountdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* 2. Transaction Form Inline Power-Ups */
+.v30-tx-math-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.v30-math-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.v30-op-btn {
+  min-width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+.v30-op-btn:active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.v30-math-preview {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.v30-cur-select {
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v30-fx-note {
+  font-size: 0.76rem;
+  color: var(--primary);
+  margin-top: 5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* MFS Cash-Out Fee Bar (bKash / Nagad / Rocket / Upay) */
+.v30-mfs-box {
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.v30-mfs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.v30-mfs-chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.v30-mfs-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v30-mfs-chip.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.v30-mfs-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quick Hashtag Chips & Split Toggle in TX Form */
+.v30-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.v30-tag-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.v30-tag-chip.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.v30-split-box {
+  margin-top: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.v30-split-line {
+  display: grid;
+  grid-template-columns: 1fr 94px 30px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.v30-split-line .form-control {
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  font-size: 0.82rem;
+}
+.v30-split-del {
+  width: 30px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--expense);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.v30-split-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Phase 3 Power Tools Grid & Hub Containers */
+.v30-sf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.v30-sf-hero {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+.v30-sf-big {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.v30-sf-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.v30-sf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.v30-sf-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+.v30-sf-kpi-lbl {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+.v30-sf-kpi-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.v30-sf-kpi-val.is-inc { color: var(--income); }
+.v30-sf-kpi-val.is-exp { color: var(--expense); }
+.v30-sf-kpi-val.is-pri { color: var(--primary); }
+
+.v30-sf-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+.v30-sf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v30-sf-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.v30-sf-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+.v30-sf-bar-fill.is-warn { background: #f59e0b; }
+.v30-sf-bar-fill.is-danger { background: var(--expense); }
+
+/* 4. Spending Heatmap Calendar */
+.v30-hm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v30-hm-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.v30-hm-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.v30-hm-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.v30-hm-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.v30-hm-cell:active { transform: scale(0.94); }
+.v30-hm-cell.is-empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+.v30-hm-cell.lv-1 { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.35); }
+.v30-hm-cell.lv-2 { background: rgba(14, 165, 233, 0.2); border-color: rgba(14, 165, 233, 0.4); }
+.v30-hm-cell.lv-3 { background: rgba(245, 158, 11, 0.24); border-color: rgba(245, 158, 11, 0.45); }
+.v30-hm-cell.lv-4 { background: rgba(239, 68, 68, 0.28); border-color: rgba(239, 68, 68, 0.55); }
+/* Color-Blind Safe Heatmap Levels */
+[data-cb-safe="true"] .v30-hm-cell.lv-1 { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.35); }
+[data-cb-safe="true"] .v30-hm-cell.lv-2 { background: rgba(2, 132, 199, 0.26); border-color: rgba(2, 132, 199, 0.45); }
+[data-cb-safe="true"] .v30-hm-cell.lv-3 { background: rgba(251, 146, 60, 0.28); border-color: rgba(251, 146, 60, 0.5); }
+[data-cb-safe="true"] .v30-hm-cell.lv-4 { background: rgba(234, 88, 12, 0.42); border-color: rgba(234, 88, 12, 0.72); }
+
+.v30-hm-cell.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+}
+.v30-hm-cell.is-selected {
+  border-color: var(--text) !important;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.v30-hm-day {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.v30-hm-amt {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.1;
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v30-hm-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.v30-hm-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.v30-hm-dot.lv-1 { background: rgba(16, 185, 129, 0.25); }
+.v30-hm-dot.lv-2 { background: rgba(14, 165, 233, 0.3); }
+.v30-hm-dot.lv-3 { background: rgba(245, 158, 11, 0.35); }
+.v30-hm-dot.lv-4 { background: rgba(239, 68, 68, 0.42); }
+
+/* 5. Impulse Buy Countdown & Saved Banner */
+.v30-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+[data-theme="dark"] .v30-timer-pill { color: #fbbf24; }
+.v30-timer-pill.is-ready {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.32);
+}
+.v30-timer-pill.is-urgent {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+/* 6. Net Worth SVG Chart */
+.v30-nw-chart {
+  width: 100%;
+  height: 126px;
+  display: block;
+}
+
+/* 7. Saved Filter Pills */
+.v30-saved-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v30-saved-filter-pill:hover {
+  border-color: var(--primary);
+}
+.v30-sf-x {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 2px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 8. Tools Tile SVG Icon Sizing */
+#v30-power-tools-section .tool-tile-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.v30-sf-wrap svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.v30-sf-wrap .v30-nw-chart {
+  width: 100%;
+  height: 126px;
+}
+
+/* 9. Crisp Inline SVG Sizing Across Forms & Chips (Prevents oversized SVG stretch) */
+.v30-sf-ico {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+#v30-split-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 4px 2px;
+}
+#v30-split-toggle svg,
+.v30-mfs-head svg,
+#v30-rec-deep-chip svg,
+#v30-rec-hm-chip svg,
+.v30-saved-filter-pill svg,
+.v30-timer-pill svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+}
+.v30-mfs-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#v30-power-tools-section .tool-tile-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}

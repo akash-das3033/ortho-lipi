@@ -1,0 +1,42 @@
+{
+  "name": "Ortho Lipi — Personal Finance, Mess & Tuition",
+  "short_name": "Ortho Lipi",
+  "description": "Offline-first personal finance, mess manager, and tuition tracker with private Cloud Sync & Google Drive Backup.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#059669",
+  "lang": "bn",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add Transaction",
+      "short_name": "Add",
+      "url": "./index.html#action=add"
+    },
+    {
+      "name": "Reports & Statement",
+      "short_name": "Reports",
+      "url": "./index.html#tab=reports"
+    },
+    {
+      "name": "Mess Manager",
+      "short_name": "Mess",
+      "url": "./index.html#action=mess"
+    }
+  ]
+}

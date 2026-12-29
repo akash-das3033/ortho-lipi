@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-accent="emerald" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>if(location.protocol==='https:'||location.protocol==='http:'){var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);}</script>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>Ortho Lipi — ব্যক্তিগত হিসাব ব্যবস্থাপক</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/v28-pro.css" />
+  <link rel="stylesheet" href="css/v29-final.css" />
+  <link rel="stylesheet" href="css/v30-cloud-foundation.css" />
+  <link rel="stylesheet" href="css/v30-design-system.css" />
+  <link rel="stylesheet" href="css/v30-smart-finance.css" />
+  <link rel="stylesheet" href="css/v30-collab-export.css" />
+  <link rel="stylesheet" href="css/v30-pwa-perf.css" />
+  <script>window.APP_VERSION = '3.4.2';</script>
+  <style>
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] #splash-screen { background: #11151c !important; color: #e2e8f0 !important; }
+    html[data-theme="dark"][data-amoled="true"] body,
+    html[data-theme="dark"][data-amoled="true"] #splash-screen { background: #000000 !important; color: #e2e8f0 !important; }
+    html[data-theme="light"] body,
+    html[data-theme="light"] #splash-screen { background: #f4f6fa !important; color: #1e293b !important; }
+    #splash-screen .splash-title { color: inherit !important; }
+    #splash-screen .splash-sub { opacity: 0.72; }
+    html[data-boot-pin-pending="true"] #splash-screen { display: none !important; }
+    html[data-boot-pin-pending="true"] #pin-lock-screen { display: flex !important; opacity: 1 !important; visibility: visible !important; }
+    html[data-boot-pin-pending="true"] #main-content,
+    html[data-boot-pin-pending="true"] .bottom-nav,
+    html[data-boot-pin-pending="true"] #fab-add,
+    html[data-boot-pin-pending="true"] #fab-quick-add,
+    html[data-boot-pin-pending="true"] .fab { opacity: 0 !important; pointer-events: none !important; }
+  </style>
+  <script>
+    (function(){
+      try {
+        var b = JSON.parse(localStorage.getItem('ortholipi_fast_boot_v1') || 'null');
+        if (!b || typeof b !== 'object') return;
+        var r = document.documentElement;
+        if (b.theme === 'dark' || b.theme === 'light') r.setAttribute('data-theme', b.theme);
+        if (b.amoled) r.setAttribute('data-amoled', 'true');
+        if (b.accent) r.setAttribute('data-accent', b.accent);
+        if (b.primary) r.style.setProperty('--primary', b.primary);
+        if (b.primaryDark) r.style.setProperty('--primary-dark', b.primaryDark);
+        if (b.primarySoft) r.style.setProperty('--primary-soft', b.primarySoft);
+        if (b.fontSize) r.setAttribute('data-font', b.fontSize);
+        if (b.fontFamily) r.setAttribute('data-font-family', b.fontFamily);
+        if (b.cleanHome) r.setAttribute('data-home-clean', 'true');
+        if (b.cbSafe) r.setAttribute('data-cb-safe', 'true');
+        if (b.topbarFx === 'off') r.setAttribute('data-topbar-fx', 'off');
+        if (b.pinEnabled) r.setAttribute('data-boot-pin-pending', 'true');
+        if (b.lang === 'en') {
+          r.setAttribute('lang', 'en');
+          document.title = 'Ortho Lipi — Personal Finance Manager';
+        }
+        var mt = document.querySelector('meta[name="theme-color"]');
+        if (mt) mt.setAttribute('content', b.amoled ? '#090d16' : (b.theme === 'dark' ? '#151e30' : '#e8f1ff'));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- স্মুথ স্প্ল্যাশ স্ক্রিন -->
+  <div id="splash-screen" class="splash-overlay" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-logo">৳</div>
+      <div class="splash-title">অর্থলিপি</div>
+      <div class="splash-sub">স্মার্ট ব্যক্তিগত আয়-ব্যয় ও হিসাব খাতা</div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      try {
+        if (document.documentElement.getAttribute('lang') === 'en') {
+          var t = document.querySelector('#splash-screen .splash-title');
+          var s = document.querySelector('#splash-screen .splash-sub');
+          if (t) t.textContent = 'Ortho Lipi';
+          if (s) s.textContent = 'Smart Personal Finance & Ledger';
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- প্রথমবার ওপেন করার ওয়েলকাম সেটআপ (Onboarding) -->
+  <div id="onboarding-screen" class="onboarding-overlay hidden" aria-hidden="true">
+    <div id="onboarding-content" class="onboarding-card"></div>
+  </div>
+
+  <!-- সিকিউরিটি পিন ও বায়োমেট্রিক লক স্ক্রিন -->
+  <div id="pin-lock-screen" class="pin-overlay hidden" aria-hidden="true">
+    <div class="pin-card">
+      <div class="pin-logo" id="pin-logo-icon"><svg class="ui-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h2 class="pin-title">অর্থলিপি লক করা আছে</h2>
+      <p class="pin-subtitle">প্রবেশ করতে আপনার ৪ সংখ্যার পিন দিন</p>
+      <div id="pin-dots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error" class="pin-error"></p>
+      <div id="pin-keypad" class="pin-keypad">
+        <button type="button" class="pin-key" data-key="1">1</button>
+        <button type="button" class="pin-key" data-key="2">2</button>
+        <button type="button" class="pin-key" data-key="3">3</button>
+        <button type="button" class="pin-key" data-key="4">4</button>
+        <button type="button" class="pin-key" data-key="5">5</button>
+        <button type="button" class="pin-key" data-key="6">6</button>
+        <button type="button" class="pin-key" data-key="7">7</button>
+        <button type="button" class="pin-key" data-key="8">8</button>
+        <button type="button" class="pin-key" data-key="9">9</button>
+        <button type="button" class="pin-key pin-key-muted" data-key="clear">মুছুন</button>
+        <button type="button" class="pin-key" data-key="0">0</button>
+        <button type="button" class="pin-key pin-key-muted" data-key="back">⌫</button>
+      </div>
+      <button type="button" id="pin-forgot-btn" class="pin-forgot-btn hidden">পিন ভুলে গেছেন? রিকভারি করুন</button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      try {
+        if (document.documentElement.getAttribute('lang') === 'en') {
+          var pt = document.querySelector('#pin-lock-screen .pin-title');
+          var ps = document.querySelector('#pin-lock-screen .pin-subtitle');
+          var pc = document.querySelector('#pin-keypad .pin-key[data-key="clear"]');
+          var pf = document.getElementById('pin-forgot-btn');
+          if (pt) pt.textContent = 'Ortho Lipi is Locked';
+          if (ps) ps.textContent = 'Enter your 4-digit PIN to continue';
+          if (pc) pc.textContent = 'Clear';
+          if (pf) pf.textContent = 'Forgot PIN? Recover';
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- মেইন অ্যাপ শেল -->
+  <div id="app-shell" class="app-shell">
+    <!-- ডাইনামিক টপ অ্যাপবার -->
+    <header id="app-bar" class="app-bar dynamic-appbar">
+      <div id="app-bar-scene" class="app-bar-scene" aria-hidden="true"></div>
+      <div class="app-bar-scrim" aria-hidden="true"></div>
+
+      <div class="app-bar-left app-bar-fg">
+        <div class="app-brand-wrap">
+          <div class="app-brand-row">
+            <span class="app-brand-mark" aria-hidden="true">৳</span>
+            <span id="app-brand-title" class="app-brand-title no-translate">অর্থলিপি</span>
+          </div>
+          <button type="button" id="account-switcher-btn" class="app-brand-acc-badge hidden" title="একাউন্ট পরিবর্তন করুন">
+            <span class="account-dot"></span>
+            <span id="active-account-name">ব্যক্তিগত হিসাব</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="app-bar-right app-bar-fg">
+        <button type="button" id="universal-search-btn" class="icon-btn glass-btn" title="সার্বজনীন সার্চ" aria-label="সার্বজনীন সার্চ">
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" id="quick-entry-top-btn" class="icon-btn glass-btn" title="কুইক এন্ট্রি" aria-label="কুইক এন্ট্রি"></button>
+        <button type="button" id="dark-mode-btn" class="icon-btn glass-btn" title="ডার্ক মোড" aria-label="ডার্ক মোড"></button>
+        <button type="button" id="profile-avatar-btn" class="avatar-btn glass-avatar" title="প্রোফাইল" aria-label="প্রোফাইল">
+          <span id="header-avatar-text">আ</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- মেইন স্ক্রলেবল কনটেন্ট এরিয়া -->
+    <main id="main-content" class="main-content">
+      <section id="view-home" class="tab-view active"></section>
+      <section id="view-transactions" class="tab-view"></section>
+      <section id="view-reports" class="tab-view"></section>
+      <section id="view-tools" class="tab-view"></section>
+      <section id="view-more" class="tab-view"></section>
+    </main>
+
+    <!-- ফ্লোটিং অ্যাকশন বাটন -->
+    <button type="button" id="fab-quick-add" class="fab" title="নতুন হিসাব যোগ করুন" aria-label="নতুন হিসাব যোগ করুন">
+      <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <!-- বটম নেভিগেশন বার -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="প্রধান মেনু">
+      <button type="button" class="nav-item active" data-tab="home">
+        <span class="nav-icon" data-icon="home"></span>
+        <span class="nav-label">হোম</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="transactions">
+        <span class="nav-icon" data-icon="list"></span>
+        <span class="nav-label">হিসাব</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="reports">
+        <span class="nav-icon" data-icon="chart"></span>
+        <span class="nav-label">রিপোর্ট</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tools">
+        <span class="nav-icon" data-icon="grid"></span>
+        <span class="nav-label">টুলস</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="more">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">সেটিংস</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- বটম-শিট মডাল -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">শিরোনাম</h3>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="বন্ধ করুন"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- কনফার্মেশন ডায়ালগ -->
+  <div id="confirm-overlay" class="confirm-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="confirm-box">
+      <h4 id="confirm-title" class="confirm-title">নিশ্চিত করুন</h4>
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-secondary">বাতিল</button>
+        <button type="button" id="confirm-ok" class="btn btn-danger">হ্যাঁ, নিশ্চিত</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      try {
+        if (document.documentElement.getAttribute('lang') === 'en') {
+          var navMap = { home: 'Home', transactions: 'Records', reports: 'Reports', tools: 'Tools', more: 'Settings' };
+          document.querySelectorAll('#bottom-nav .nav-item').forEach(function(it){
+            var k = it.getAttribute('data-tab');
+            var lbl = it.querySelector('.nav-label');
+            if (lbl && navMap[k]) lbl.textContent = navMap[k];
+          });
+          var ct = document.getElementById('confirm-title');
+          var cc = document.getElementById('confirm-cancel');
+          var co = document.getElementById('confirm-ok');
+          var fab = document.getElementById('fab-quick-add');
+          if (ct) ct.textContent = 'Confirm';
+          if (cc) cc.textContent = 'Cancel';
+          if (co) co.textContent = 'Yes, Confirm';
+          if (fab) { fab.setAttribute('title', 'Add Transaction'); fab.setAttribute('aria-label', 'Add Transaction'); }
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- টোস্ট ও Undo নোটিফিকেশন -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- স্ক্রিপ্ট মডিউলসমূহ (Ortho Lipi v3.0 LTS Order) -->
+  <script defer src="js/db.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/modules-premium.js"></script>
+  <script defer src="js/ui-core.js"></script>
+  <script defer src="js/modules-finance.js"></script>
+  <script defer src="js/modules-tools.js"></script>
+  <script defer src="js/module-tuition.js"></script>
+  <script defer src="js/module-mess.js"></script>
+  <script defer src="js/module-mess-pro.js"></script>
+  <script defer src="js/app-finish.js"></script>
+  <script defer src="js/firebase-sync.js"></script>
+  <script defer src="js/quotes-welcome.js"></script>
+  <script defer src="js/v28-core-ux.js"></script>
+  <script defer src="js/v28-community-admin.js"></script>
+  <script defer src="js/v28-speed-notif.js"></script>
+  <script defer src="js/v29-smart-finance.js"></script>
+  <script defer src="js/v29-tools-suite.js"></script>
+  <script defer src="js/v29-settings-vault.js"></script>
+  <script defer src="js/v29-security-native.js"></script>
+  <script defer src="js/v30-cloud-foundation.js"></script>
+  <script defer src="js/v30-design-system.js"></script>
+  <script defer src="js/v30-smart-finance.js"></script>
+  <script defer src="js/v30-collab-export.js"></script>
+  <script defer src="js/v30-pwa-perf.js"></script>
+  <script defer src="js/v30-native-android.js"></script>
+  <script defer src="js/i18n-engine.js"></script>
+</body>
+</html>
