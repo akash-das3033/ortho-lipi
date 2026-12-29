@@ -1570,6 +1570,33 @@ window.App = window.App || {};
         transform: translateZ(0);
         backface-visibility: hidden;
       }
+      @media (min-width: 820px) {
+        body.v30-web-wide .app-shell {
+          max-width: 960px !important;
+          margin: 0 auto !important;
+          border-left: 1px solid var(--border);
+          border-right: 1px solid var(--border);
+        }
+        body.v30-web-wide:not(.v30-kb-open) .bottom-nav,
+        body.v30-web-wide:not(.v30-kb-open) nav.bottom-nav,
+        body.v30-web-wide:not(.v30-kb-open) #bottom-nav {
+          max-width: 960px !important;
+          margin: 0 auto !important;
+          border-left: 1px solid var(--border) !important;
+          border-right: 1px solid var(--border) !important;
+        }
+        body.v30-web-wide .fab,
+        body.v30-web-wide #fab-quick-add {
+          right: max(22px, calc(50vw - 456px)) !important;
+        }
+        body.v30-web-wide #v30-subpage-overlay .v303-sub-body,
+        body.v30-web-wide #v30-subpage-overlay .v303-sub-header {
+          max-width: 960px;
+          width: 100%;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
       .v303-ctx-btn svg {
         width: 18px;
         height: 18px;
@@ -3436,6 +3463,17 @@ window.App = window.App || {};
               <span class="slider"></span>
             </label>
           </div>
+          ${window.innerWidth >= 820 ? `
+          <div class="v303-row" style="cursor:default;">
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ডেস্কটপ ওয়াইড লেআউট', 'Desktop Wide Layout')}</span>
+              <span class="v303-row-sub">${L('পিসির বড় স্ক্রিনে প্রশস্ত (960px) ড্যাশবোর্ড ভিউ', 'Expanded 960px widescreen layout on PC')}</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="v342-sub-wide" ${localStorage.getItem('ortholipi_v30_web_wide') === '1' ? 'checked' : ''} />
+              <span class="slider"></span>
+            </label>
+          </div>` : ''}
         </div>
       `;
 
@@ -3497,6 +3535,15 @@ window.App = window.App || {};
         renderCalmHomeLedger();
         U().toast(e.target.checked ? L('কালার-ব্লাইন্ড সেফ মোড (নীল/কমলা) চালু', 'Color-Blind Safe Mode (Blue/Orange) ON') : L('স্বাভাবিক আয়-ব্যয় রঙ চালু', 'Standard colors restored'));
       };
+      const wideEl = document.getElementById('v342-sub-wide');
+      if (wideEl) {
+        wideEl.onchange = (e) => {
+          const on = Boolean(e.target.checked);
+          try { localStorage.setItem('ortholipi_v30_web_wide', on ? '1' : '0'); } catch (_) {}
+          document.body.classList.toggle('v30-web-wide', on && window.innerWidth >= 820);
+          U().toast(on ? L('ডেস্কটপ ওয়াইড ভিউ চালু হয়েছে', 'Desktop Wide Layout enabled') : L('সাধারণ মোবাইল ভিউ চালু হয়েছে', 'Compact view restored'));
+        };
+      }
     });
   }
 
@@ -4126,9 +4173,9 @@ window.App = window.App || {};
         }
       });
 
-      /* Ensure footer bar always stays cleanly at the very bottom */
+      /* Ensure footer bar always stays cleanly at the very bottom (only move if NOT already last!) */
       const verBar = document.getElementById('v30-version-bar');
-      if (verBar) more.appendChild(verBar);
+      if (verBar && verBar !== more.lastElementChild) more.appendChild(verBar);
 
       renderCalmSettingsHubOnly();
 
@@ -4145,15 +4192,25 @@ window.App = window.App || {};
         }
       }
 
-      /* Watch #view-more for async cards injected by Cloud Sync / Diagnostics / Vault modules */
+      /* Watch #view-more ONLY for genuinely new async cards (prevents 60fps infinite re-render that killed PC clicks!) */
       if (!settingsObserver) {
         settingsObserver = new MutationObserver(() => {
           if (isReorgSettings) return;
-          requestAnimationFrame(() => reorganizeSettingsIntoGroups());
+          const hasFresh = Array.from(more.children).some((ch) =>
+            ch.id !== 'v30-settings-hub'
+            && ch.id !== 'v30-settings-legacy-host'
+            && ch.id !== 'v30-version-bar'
+            && ch.id !== 'v28-version-footer'
+          );
+          const vb = document.getElementById('v30-version-bar');
+          if (hasFresh || (vb && vb.parentNode === more && vb !== more.lastElementChild)) {
+            requestAnimationFrame(() => reorganizeSettingsIntoGroups());
+          }
         });
         settingsObserver.observe(more, { childList: true });
       }
     } finally {
+      if (settingsObserver) { try { settingsObserver.takeRecords(); } catch (_) {} }
       isReorgSettings = false;
     }
   }
@@ -6162,6 +6219,7 @@ window.App = window.App || {};
         homeObserver.observe(home, { childList: true });
       }
     } finally {
+      if (homeObserver) { try { homeObserver.takeRecords(); } catch (_) {} }
       isHomeReorg = false;
     }
   }
@@ -7753,20 +7811,39 @@ window.App = window.App || {};
          4. Collaboration, Export & Transfer (Live Room, Reminders, Bank PDF, QR Transfer)
          5. Lifestyle Extras (Tour, Savings Challenge, DPS/EMI, Warranty, Zakat) */
       const ordered = [studentBox, dailyWrap, powerSec, collabSec, v29Sec].filter((el) => el && el.parentNode === tools);
+      const isAlreadyOrdered = ordered.length > 0 && ordered.every((el, idx) => tools.children[idx] === el);
       ordered.forEach((el, idx) => {
-        el.style.marginTop = idx === 0 ? '0px' : '16px';
-        el.style.marginBottom = '0px';
-        tools.appendChild(el);
+        const wantTop = idx === 0 ? '0px' : '16px';
+        if (el.style.marginTop !== wantTop) el.style.marginTop = wantTop;
+        if (el.style.marginBottom !== '0px') el.style.marginBottom = '0px';
+        /* Only call appendChild when actually out of order — detaching nodes every frame cancels PC mouse clicks! */
+        if (!isAlreadyOrdered) {
+          tools.appendChild(el);
+        }
       });
 
       if (!toolsOrderObs) {
         toolsOrderObs = new MutationObserver(() => {
           if (isReorderingTools) return;
-          requestAnimationFrame(() => reorderToolsTabByPriority());
+          const direct = Array.from(tools.children);
+          const hasRawDaily = !document.getElementById('v310-daily-tools-wrap')
+            && direct.some((c) => c.classList && c.classList.contains('tools-grid'));
+          const wantList = [
+            document.getElementById('student-hub-tools-box'),
+            document.getElementById('v310-daily-tools-wrap'),
+            document.getElementById('v30-power-tools-section'),
+            document.getElementById('v30-collab-tools-section'),
+            document.getElementById('v29-pro-tools-section')
+          ].filter((el) => el && el.parentNode === tools);
+          const outOfOrder = wantList.some((el, idx) => tools.children[idx] !== el);
+          if (hasRawDaily || outOfOrder) {
+            requestAnimationFrame(() => reorderToolsTabByPriority());
+          }
         });
         toolsOrderObs.observe(tools, { childList: true });
       }
     } finally {
+      if (toolsOrderObs) { try { toolsOrderObs.takeRecords(); } catch (_) {} }
       isReorderingTools = false;
     }
   }
