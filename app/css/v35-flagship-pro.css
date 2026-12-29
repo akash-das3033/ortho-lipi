@@ -14,11 +14,12 @@
 }
 
 @media (min-width: 960px) {
-  body.v30-web-wide {
+  html body.v30-web-wide {
     background: var(--bg) !important;
+    overflow-x: hidden !important;
   }
 
-  body.v30-web-wide #v35-desktop-sidebar {
+  html body.v30-web-wide #v35-desktop-sidebar {
     position: fixed;
     top: 0;
     left: 0;
@@ -36,35 +37,40 @@
     user-select: none;
   }
 
-  body.v30-web-wide .app-shell {
+  /* High-specificity selector beats runtime-injected v30-design-system <style> */
+  html body.v30-web-wide #app-shell.app-shell,
+  html body.v30-web-wide div.app-shell {
     max-width: none !important;
-    width: calc(100vw - 244px) !important;
+    width: calc(100% - 244px) !important;
     margin-left: 244px !important;
     margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     border-left: none !important;
     border-right: none !important;
     box-shadow: none !important;
+    box-sizing: border-box !important;
   }
 
-  body.v30-web-wide .main-content {
+  html body.v30-web-wide #app-shell .main-content {
     padding: 18px 28px 44px !important;
     max-width: none !important;
     width: 100% !important;
     margin: 0 !important;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
   }
 
   /* Hide mobile bottom nav & mobile FAB when desktop sidebar is active */
-  body.v30-web-wide:not(.v30-kb-open) .bottom-nav,
-  body.v30-web-wide:not(.v30-kb-open) nav.bottom-nav,
-  body.v30-web-wide:not(.v30-kb-open) #bottom-nav,
-  body.v30-web-wide .fab,
-  body.v30-web-wide #fab-quick-add {
+  html body.v30-web-wide:not(.v30-kb-open) .bottom-nav,
+  html body.v30-web-wide:not(.v30-kb-open) nav.bottom-nav,
+  html body.v30-web-wide:not(.v30-kb-open) #bottom-nav,
+  html body.v30-web-wide .fab,
+  html body.v30-web-wide #fab-quick-add {
     display: none !important;
   }
 
   /* True 2-Column Home Dashboard Grid on Desktop Wide */
-  body.v30-web-wide #v303-calm-home {
+  html body.v30-web-wide #v303-calm-home {
     display: grid !important;
     grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
     gap: 18px 24px;
@@ -72,47 +78,49 @@
     padding-bottom: 36px !important;
   }
 
-  body.v30-web-wide #v303-calm-home > #v303-sum-mount,
-  body.v30-web-wide #v303-calm-home > #v35-home-forecast-slot,
-  body.v30-web-wide #v303-calm-home > #v308-slot-wallets,
-  body.v30-web-wide #v303-calm-home > #v308-slot-quickEntry,
-  body.v30-web-wide #v303-calm-home > #v308-slot-budget,
-  body.v30-web-wide #v303-calm-home > #v308-slot-dues,
-  body.v30-web-wide #v303-calm-home > #v308-slot-notes {
+  html body.v30-web-wide #v303-calm-home > #v303-sum-mount,
+  html body.v30-web-wide #v303-calm-home > #v35-home-forecast-slot,
+  html body.v30-web-wide #v303-calm-home > #v308-slot-wallets,
+  html body.v30-web-wide #v303-calm-home > #v308-slot-quickEntry,
+  html body.v30-web-wide #v303-calm-home > #v308-slot-budget,
+  html body.v30-web-wide #v303-calm-home > #v308-slot-dues,
+  html body.v30-web-wide #v303-calm-home > #v308-slot-notes {
     grid-column: 1;
   }
 
-  body.v30-web-wide #v303-calm-home > #v308-ledger-section {
+  html body.v30-web-wide #v303-calm-home > #v308-ledger-section {
     grid-column: 2;
     grid-row: 1 / span 12;
   }
 
   /* 3-Column Tools Grid on Desktop Wide */
-  body.v30-web-wide .tools-grid {
+  html body.v30-web-wide .tools-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 14px !important;
   }
 
   /* Center Settings Hub cleanly beside sidebar */
-  body.v30-web-wide #v30-settings-hub,
-  body.v30-web-wide #v30-version-bar {
-    max-width: 780px;
+  html body.v30-web-wide #v30-settings-hub,
+  html body.v30-web-wide #v30-version-bar {
+    max-width: 820px;
     margin-left: auto;
     margin-right: auto;
   }
 
   /* Subpage Overlay sits cleanly beside fixed sidebar */
-  body.v30-web-wide #v30-subpage-overlay {
+  html body.v30-web-wide #v30-subpage-overlay {
     left: 244px !important;
+    width: calc(100% - 244px) !important;
   }
-  body.v30-web-wide #v30-subpage-overlay .v303-sub-body,
-  body.v30-web-wide #v30-subpage-overlay .v303-sub-header {
-    max-width: 860px !important;
+  html body.v30-web-wide #v30-subpage-overlay .v303-sub-body,
+  html body.v30-web-wide #v30-subpage-overlay .v303-sub-header {
+    max-width: 960px !important;
+    width: 100% !important;
   }
 
   /* Larger centered desktop modals */
-  body.v30-web-wide .modal-sheet {
-    max-width: 560px !important;
+  html body.v30-web-wide .modal-sheet {
+    max-width: 580px !important;
   }
 }
 
