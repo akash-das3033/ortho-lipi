@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.5.0 — Enterprise Flagship Pro Stylesheet
+   Ortho Lipi v3.5.2 — Enterprise Flagship & Cinema Home Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -16,7 +16,7 @@
 @media (min-width: 960px) {
   html body.v30-web-wide {
     background: var(--bg) !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   html body.v30-web-wide #v35-desktop-sidebar {
@@ -91,6 +91,32 @@
   html body.v30-web-wide #v303-calm-home > #v308-ledger-section {
     grid-column: 2;
     grid-row: 1 / span 12;
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100dvh - var(--ol-topbar-h, 58px) - 38px);
+    min-height: 360px;
+    overflow: hidden;
+  }
+  html body.v30-web-wide #v303-calm-home > #v308-ledger-section > #v35-home-forecast-slot,
+  html body.v30-web-wide #v303-calm-home > #v308-ledger-section > .v303-search-wrap {
+    flex-shrink: 0;
+  }
+  html body.v30-web-wide #v303-ledger-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+    padding-bottom: 18px;
+    scrollbar-width: thin;
+  }
+  html body.v30-web-wide #v303-ledger-list .v303-day-head {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    background: var(--bg);
+    padding: 6px 6px;
+    border-radius: 8px;
   }
 
   /* 3-Column Tools Grid on Desktop Wide */
@@ -275,7 +301,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 9px 12px;
   padding: 10px 12px;
   border-radius: 14px;
   background: var(--surface);
@@ -285,14 +312,22 @@
 .v35-forecast-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
+  min-width: 170px;
+  flex: 1 1 200px;
+  cursor: pointer;
+}
+.v35-fc-copy {
   min-width: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .v35-fc-dot {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -303,19 +338,19 @@
 .v35-fc-dot.err { background: rgba(220, 38, 38, 0.14); color: var(--expense, #dc2626); }
 .v35-fc-dot svg { width: 16px; height: 16px; }
 .v35-fc-title {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.28;
   color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
 }
 .v35-fc-sub {
   font-size: 0.72rem;
+  line-height: 1.28;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-word;
 }
 .v35-fc-actions {
   display: inline-flex;
@@ -555,3 +590,627 @@ html[data-home-clean="true"] #v35-home-forecast-slot {
 }
 .v35-sb-dot.on { background: #16a34a; }
 .v35-sb-dot.warn { background: #f59e0b; }
+
+/* ---------------------------------------------------------
+   4. v3.5.2 DECOUPLED CROP-FREE CINEMA TOP-BAR SCENERY
+   --------------------------------------------------------- */
+.v310-fx-light {
+  background: linear-gradient(180deg, #c6e0ff 0%, #e7f0fb 50%, #fde3c2 100%) !important;
+}
+.v310-fx-dark {
+  background: linear-gradient(180deg, #050a16 0%, #0d1830 58%, #14233e 100%) !important;
+}
+html[data-theme="dark"][data-amoled="true"] .v310-fx-dark {
+  background: linear-gradient(180deg, #02040a 0%, #070f20 62%, #0e1a30 100%) !important;
+}
+
+/* Legible crisp title text over both morning & night skies */
+html[data-theme="light"] #v30-ctx-topbar .v304-brand-text,
+html[data-theme="light"] #v30-ctx-topbar .v303-ctx-title,
+html[data-theme="light"] .v303-sub-header .v303-sub-title {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+html[data-theme="dark"] #v30-ctx-topbar .v304-brand-text,
+html[data-theme="dark"] #v30-ctx-topbar .v303-ctx-title,
+html[data-theme="dark"] .v303-sub-header .v303-sub-title {
+  color: #f8fafc !important;
+  font-weight: 700 !important;
+}
+html[data-theme="light"] #v30-ctx-topbar {
+  background: linear-gradient(180deg, #c6e0ff 0%, #fde3c2 100%) !important;
+  border-bottom: 1px solid rgba(71, 102, 138, 0.16) !important;
+}
+html[data-theme="dark"] #v30-ctx-topbar {
+  background: linear-gradient(180deg, #050a16 0%, #14233e 100%) !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.16) !important;
+}
+html[data-theme="dark"][data-amoled="true"] #v30-ctx-topbar {
+  background: linear-gradient(180deg, #02040a 0%, #0e1a30 100%) !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14) !important;
+}
+
+/* Edge-to-edge horizon ridges (never clips vertically at any width!) */
+.v352-horizon-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 58%;
+  display: block;
+  pointer-events: none;
+}
+.v352-night-horizon {
+  height: 56%;
+}
+
+/* Smart celestial positioning: never hides behind brand, centered titles, or action buttons! */
+.v352-sun-anchor,
+.v352-moon-anchor,
+.v352-lake-shimmer {
+  position: absolute;
+  left: 76%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Mobile Home open gap is between brand (~34%) and 4 icon buttons (~50%) */
+@media (max-width: 639px) {
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-sun-anchor,
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-moon-anchor,
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-lake-shimmer {
+    left: 42%;
+  }
+}
+/* Tablet & PC Desktop: vast open sky off-center to the right of any centered title */
+@media (min-width: 640px) {
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-sun-anchor,
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-moon-anchor,
+  html[data-active-tab="home"] #v30-ctx-topbar .v352-lake-shimmer {
+    left: 68%;
+  }
+  html:not([data-active-tab="home"]) #v30-ctx-topbar .v352-sun-anchor,
+  html:not([data-active-tab="home"]) #v30-ctx-topbar .v352-moon-anchor,
+  html:not([data-active-tab="home"]) #v30-ctx-topbar .v352-lake-shimmer,
+  .v310-sub-fx .v352-sun-anchor,
+  .v310-sub-fx .v352-moon-anchor,
+  .v310-sub-fx .v352-lake-shimmer {
+    left: 78%;
+  }
+}
+
+/* Light Mode: Soft Rising Sun & Solar Halo */
+.v352-sun-anchor {
+  bottom: 22%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v352-sun-disc {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 45% 42%, #fffdf5 0%, #fde6a8 65%, #f8c67d 100%);
+  opacity: 0.94;
+}
+html:not([data-topbar-fx="off"]) .v352-sun-halo {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 245, 210, 0.72) 0%, rgba(253, 210, 140, 0.28) 38%, rgba(253, 227, 194, 0) 70%);
+  will-change: transform, opacity;
+  animation: v352SolarBreathe 6.4s ease-in-out infinite alternate !important;
+  animation-play-state: running !important;
+}
+.v352-sun-halo {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 245, 210, 0.72) 0%, rgba(253, 210, 140, 0.28) 38%, rgba(253, 227, 194, 0) 70%);
+}
+
+/* Light Mode: Drifting Valley Mist Ribbon */
+.v352-mist-ribbon {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: 0;
+  height: 44%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 252, 246, 0.42) 32%, rgba(248, 252, 255, 0.26) 66%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+html:not([data-topbar-fx="off"]) .v352-mist-ribbon {
+  will-change: transform, opacity;
+  animation: v352MistDrift 15s ease-in-out infinite alternate !important;
+  animation-play-state: running !important;
+}
+
+/* Light Mode: Distant Minimal Birds */
+.v352-bird {
+  position: absolute;
+  left: -24px;
+  color: #46658a;
+  opacity: 0.46;
+  pointer-events: none;
+}
+.v352-bird svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html:not([data-topbar-fx="off"]) .v352-bird {
+  will-change: transform, opacity;
+  animation-name: v352BirdGlide !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+/* Light Mode: Golden Morning Dust Motes / Bokeh (60fps GPU-safe) */
+.v352-mote {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 224, 0.55) 60%, rgba(255, 247, 224, 0) 100%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.v352-mote.is-warm {
+  background: radial-gradient(circle, rgba(255, 244, 200, 0.96) 0%, rgba(251, 191, 98, 0.55) 60%, rgba(251, 191, 98, 0) 100%);
+}
+html:not([data-topbar-fx="off"]) .v352-mote {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation-name: v352MoteRise !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+/* Dark & AMOLED: Two Soft Swaying Aurora Curtains (zero blur filter!) */
+.v352-aurora-band {
+  position: absolute;
+  top: -32%;
+  height: 112%;
+  pointer-events: none;
+}
+.v352-aurora-band.is-a {
+  left: -12%;
+  width: 78%;
+  background: radial-gradient(ellipse at 48% 54%, rgba(45, 212, 191, 0.28) 0%, rgba(56, 189, 248, 0.14) 38%, rgba(45, 212, 191, 0) 70%);
+}
+.v352-aurora-band.is-b {
+  right: -12%;
+  width: 72%;
+  background: radial-gradient(ellipse at 52% 48%, rgba(139, 92, 246, 0.26) 0%, rgba(192, 132, 252, 0.11) 40%, rgba(139, 92, 246, 0) 72%);
+}
+html:not([data-topbar-fx="off"]) .v352-aurora-band.is-a {
+  will-change: transform, opacity;
+  animation: v352AuroraSwayA 11s ease-in-out infinite alternate !important;
+  animation-play-state: running !important;
+}
+html:not([data-topbar-fx="off"]) .v352-aurora-band.is-b {
+  will-change: transform, opacity;
+  animation: v352AuroraSwayB 13.5s ease-in-out infinite alternate !important;
+  animation-play-state: running !important;
+}
+
+/* Dark & AMOLED: Crisp Crescent Moon & Radial Halo */
+.v352-moon-anchor {
+  top: 11%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v352-moon-svg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.v352-moon-halo {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(219, 234, 254, 0.34) 0%, rgba(96, 165, 250, 0.12) 42%, rgba(13, 24, 48, 0) 72%);
+}
+
+/* Dark & AMOLED: Mirror Lake Shimmer directly under Moon */
+.v352-lake-shimmer {
+  bottom: 1px;
+  width: 48px;
+  height: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8px;
+}
+.v352-lake-ripple {
+  display: block;
+  height: 1.3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0) 0%, rgba(224, 242, 254, 0.65) 50%, rgba(186, 230, 253, 0) 100%);
+}
+.v352-lake-ripple.is-r1 { width: 42px; opacity: 0.62; }
+.v352-lake-ripple.is-r2 { width: 28px; opacity: 0.48; }
+.v352-lake-ripple.is-r3 { width: 16px; opacity: 0.36; }
+html:not([data-topbar-fx="off"]) .v352-lake-ripple.is-r1 { animation: v352Ripple 3.6s ease-in-out infinite alternate !important; animation-play-state: running !important; }
+html:not([data-topbar-fx="off"]) .v352-lake-ripple.is-r2 { animation: v352Ripple 4.3s ease-in-out -1.4s infinite alternate !important; animation-play-state: running !important; }
+html:not([data-topbar-fx="off"]) .v352-lake-ripple.is-r3 { animation: v352Ripple 3.1s ease-in-out -0.8s infinite alternate !important; animation-play-state: running !important; }
+
+/* Dark & AMOLED: Layered Micro-Starfield + Delicate 4-Point Hero Stars */
+.v352-micro-star {
+  position: absolute;
+  border-radius: 999px;
+  background: #f8fafc;
+  opacity: 0.62;
+  pointer-events: none;
+}
+.v352-micro-star.is-b { background: #bae6fd; }
+.v352-micro-star.is-g { background: #fde68a; }
+html:not([data-topbar-fx="off"]) .v352-micro-star {
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  animation-name: v352MicroTwinkle !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+.v352-hero-star {
+  position: absolute;
+  color: #e0f2fe;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.v352-hero-star.is-gold { color: #fef08a; }
+.v352-hero-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html:not([data-topbar-fx="off"]) .v352-hero-star {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation-name: v352HeroTwinkle !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+/* Dark & AMOLED: Sleek Rare Tapered Meteors (8.8s / 11.6s) */
+.v352-meteor {
+  position: absolute;
+  width: 56px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(125, 211, 252, 0.72) 65%, #ffffff 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+html:not([data-topbar-fx="off"]) .v352-meteor {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  animation-name: v352MeteorSleek !important;
+  animation-timing-function: ease-out !important;
+  animation-iteration-count: infinite !important;
+  animation-play-state: running !important;
+}
+
+/* GPU-Only Keyframes (Zero filter/blur/drop-shadow!) */
+@keyframes v352SolarBreathe {
+  0% { transform: scale(0.92); opacity: 0.74; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+@keyframes v352MistDrift {
+  0% { transform: translate3d(-4%, 0, 0); opacity: 0.56; }
+  100% { transform: translate3d(5%, -2px, 0); opacity: 0.88; }
+}
+@keyframes v352BirdGlide {
+  0% { transform: translate3d(0, 2px, 0); opacity: 0; }
+  8% { opacity: 0.52; }
+  50% { transform: translate3d(52vw, -4px, 0); opacity: 0.44; }
+  92% { opacity: 0.42; }
+  100% { transform: translate3d(108vw, 3px, 0); opacity: 0; }
+}
+@keyframes v352MoteRise {
+  0% { transform: translate3d(0, 10px, 0) scale(0.8); opacity: 0; }
+  22% { opacity: 0.78; }
+  75% { opacity: 0.54; }
+  100% { transform: translate3d(12px, -32px, 0) scale(1.18); opacity: 0; }
+}
+@keyframes v352AuroraSwayA {
+  0% { transform: translate3d(-6%, 2px, 0) scaleX(0.94); opacity: 0.65; }
+  100% { transform: translate3d(7%, -3px, 0) scaleX(1.08); opacity: 1; }
+}
+@keyframes v352AuroraSwayB {
+  0% { transform: translate3d(6%, -2px, 0) scaleX(1.04); opacity: 0.58; }
+  100% { transform: translate3d(-7%, 3px, 0) scaleX(0.94); opacity: 0.96; }
+}
+@keyframes v352Ripple {
+  0% { transform: scaleX(0.82); opacity: 0.28; }
+  100% { transform: scaleX(1.18); opacity: 0.72; }
+}
+@keyframes v352MicroTwinkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.82); }
+  50% { opacity: 0.92; transform: scale(1.22); }
+}
+@keyframes v352HeroTwinkle {
+  0%, 100% { opacity: 0.28; transform: scale(0.72) rotate(0deg); }
+  50% { opacity: 0.98; transform: scale(1.15) rotate(14deg); }
+}
+@keyframes v352MeteorSleek {
+  0% { transform: translate3d(-32px, -8px, 0) rotate(16deg) scaleX(0.35); opacity: 0; }
+  4% { opacity: 0.9; transform: translate3d(16px, 6px, 0) rotate(16deg) scaleX(1); }
+  12% { opacity: 0; transform: translate3d(150px, 44px, 0) rotate(16deg) scaleX(0.55); }
+  100% { opacity: 0; transform: translate3d(150px, 44px, 0) rotate(16deg) scaleX(0.55); }
+}
+
+/* ---------------------------------------------------------
+   5. v3.5.1 PINNED SUMMARY CARD & STICKY DATE HEADERS (MOBILE)
+   --------------------------------------------------------- */
+@media (max-width: 959px) {
+  #v303-calm-home > #v303-sum-mount {
+    position: sticky;
+    top: var(--ol-sum-top, var(--ol-topbar-h, 58px));
+    z-index: 30;
+    background: var(--bg);
+    padding: 4px 0 4px;
+    margin-top: -4px;
+    transition: box-shadow 0.2s ease;
+  }
+  #v303-calm-home > #v303-sum-mount .v303-sum-card {
+    padding: 10px 12px 10px !important;
+    border-radius: 16px !important;
+  }
+  #v303-calm-home > #v303-sum-mount .v303-period-bar {
+    padding: 3px !important;
+  }
+  #v303-calm-home > #v303-sum-mount .v303-period-btn {
+    padding: 6px 5px !important;
+    font-size: 0.83rem !important;
+  }
+  #v303-calm-home > #v303-sum-mount .v303-sum-grid {
+    margin-top: 9px !important;
+    gap: 6px !important;
+  }
+  #v303-calm-home > #v303-sum-mount .v351-ratio-wrap {
+    margin-top: 7px !important;
+  }
+  #v303-calm-home > #v303-sum-mount .v303-sum-meta {
+    margin-top: 7px !important;
+    padding-top: 6px !important;
+  }
+  #v303-calm-home > #v303-sum-mount.ol-is-stuck::after {
+    content: '';
+    position: absolute;
+    left: -12px;
+    right: -12px;
+    bottom: -10px;
+    height: 10px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.09) 0%, rgba(15, 23, 42, 0) 100%);
+  }
+  html[data-theme="dark"] #v303-calm-home > #v303-sum-mount.ol-is-stuck::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+  }
+  #v303-calm-home > #v303-sum-mount.ol-is-stuck .v303-sum-card {
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+  }
+  html[data-theme="dark"] #v303-calm-home > #v303-sum-mount.ol-is-stuck .v303-sum-card {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+  }
+  #v303-ledger-list .v303-day-head {
+    position: sticky;
+    top: var(--ol-day-top, calc(var(--ol-topbar-h, 58px) + var(--ol-sum-h, 210px)));
+    z-index: 12;
+    background: var(--bg);
+    padding: 6px 4px;
+    margin: 0 -2px;
+    border-radius: 6px;
+  }
+}
+
+/* Smart Auto-Hide Floating + Button on downward scroll */
+#fab-quick-add,
+.fab {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
+}
+body.ol-fab-hidden #fab-quick-add,
+body.ol-fab-hidden .fab {
+  transform: translate3d(0, 96px, 0) scale(0.84) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------
+   6. v3.5.1 OPTION-A SUMMARY POLISH (CHIPS + RATIO + BIG BALANCE)
+   --------------------------------------------------------- */
+.v303-sum-card {
+  position: relative;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html[data-theme="dark"] .v303-sum-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, var(--surface) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+.v303-sum-col.is-rem {
+  background: rgba(37, 99, 235, 0.075);
+  border-radius: 12px;
+  padding: 5px 4px 6px;
+  margin-top: -5px;
+}
+html[data-theme="dark"] .v303-sum-col.is-rem {
+  background: rgba(59, 130, 246, 0.14);
+}
+#v303-val-rem.is-rem-big {
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+.v351-cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 7px;
+  margin-top: 2px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.v351-cmp-chip.is-good {
+  background: rgba(22, 163, 74, 0.13);
+  border-color: rgba(22, 163, 74, 0.22);
+  color: #15803d;
+}
+html[data-theme="dark"] .v351-cmp-chip.is-good {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.25);
+  color: #4ade80;
+}
+.v351-cmp-chip.is-bad {
+  background: rgba(220, 38, 38, 0.11);
+  border-color: rgba(220, 38, 38, 0.2);
+  color: #b91c1c;
+}
+html[data-theme="dark"] .v351-cmp-chip.is-bad {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: rgba(248, 113, 113, 0.24);
+  color: #fca5a5;
+}
+.v351-cmp-chip.is-muted {
+  cursor: default;
+  font-weight: 600;
+  opacity: 0.84;
+}
+.v351-cmp-chip.is-priv {
+  opacity: 0.65;
+}
+
+/* Thin Income vs Expense Ratio Bar */
+.v351-ratio-wrap {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v351-ratio-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.v351-ratio-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.v351-ratio-fill.is-ok { background: linear-gradient(90deg, #10b981, #22c55e); }
+.v351-ratio-fill.is-warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.v351-ratio-fill.is-danger { background: linear-gradient(90deg, #ef4444, #f87171); }
+.v351-ratio-lbl {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Comparison Popup Modal */
+.v351-cmp-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v351-cmp-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 9px 11px;
+  text-align: center;
+}
+.v351-cmp-table {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.v351-cmp-thead,
+.v351-cmp-trow {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr 1fr;
+  gap: 6px;
+  padding: 9px 10px;
+  font-size: 0.77rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.v351-cmp-thead {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+.v351-cmp-trow {
+  border-top: 1px solid var(--border);
+}
+.v351-cmp-trow.is-total {
+  background: rgba(37, 99, 235, 0.06);
+  font-weight: 700;
+}
+.v351-cmp-safe-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.09);
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------
+   7. v3.5.1 SOFT-TINTED TRANSACTION CARDS (100% OPAQUE OVER SWIPE)
+   --------------------------------------------------------- */
+.v303-swipe-item .v303-tx-row.is-inc {
+  background: linear-gradient(90deg, rgba(22, 163, 74, 0.09) 0%, rgba(22, 163, 74, 0.02) 55%, rgba(22, 163, 74, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(22, 163, 74, 0.72);
+}
+.v303-swipe-item .v303-tx-row.is-exp {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.08) 0%, rgba(220, 38, 38, 0.018) 55%, rgba(220, 38, 38, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(220, 38, 38, 0.65);
+}
+.v303-swipe-item .v303-tx-row.is-trf {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.018) 55%, rgba(37, 99, 235, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(37, 99, 235, 0.62);
+}
+html[data-theme="dark"] .v303-swipe-item .v303-tx-row.is-inc {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.14) 0%, rgba(34, 197, 94, 0.03) 60%, rgba(34, 197, 94, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(74, 222, 128, 0.72);
+}
+html[data-theme="dark"] .v303-swipe-item .v303-tx-row.is-exp {
+  background: linear-gradient(90deg, rgba(248, 113, 113, 0.13) 0%, rgba(248, 113, 113, 0.025) 60%, rgba(248, 113, 113, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(248, 113, 113, 0.68);
+}
+html[data-theme="dark"] .v303-swipe-item .v303-tx-row.is-trf {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.13) 0%, rgba(96, 165, 250, 0.025) 60%, rgba(96, 165, 250, 0) 100%), var(--surface) !important;
+  box-shadow: inset 3px 0 0 rgba(96, 165, 250, 0.66);
+}
