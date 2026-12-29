@@ -1568,7 +1568,7 @@ window.App = window.App || {};
         transform: translateZ(0);
         backface-visibility: hidden;
       }
-      @media (min-width: 820px) {
+      @media (min-width: 820px) and (max-width: 959px) {
         body.v30-web-wide .app-shell {
           max-width: 960px !important;
           margin: 0 auto !important;
