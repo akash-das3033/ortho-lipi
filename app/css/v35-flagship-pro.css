@@ -37,7 +37,7 @@
   }
 
   body.v30-web-wide .app-shell {
-    max-width: calc(100vw - 244px) !important;
+    max-width: none !important;
     width: calc(100vw - 244px) !important;
     margin-left: 244px !important;
     margin-right: 0 !important;
@@ -47,10 +47,10 @@
   }
 
   body.v30-web-wide .main-content {
-    padding: 18px 26px 40px !important;
-    max-width: 1240px;
-    width: 100%;
-    margin: 0 auto;
+    padding: 18px 28px 44px !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
     box-sizing: border-box;
   }
 
@@ -66,8 +66,8 @@
   /* True 2-Column Home Dashboard Grid on Desktop Wide */
   body.v30-web-wide #v303-calm-home {
     display: grid !important;
-    grid-template-columns: 370px minmax(0, 1fr);
-    gap: 16px 22px;
+    grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+    gap: 18px 24px;
     align-items: start;
     padding-bottom: 36px !important;
   }
