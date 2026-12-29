@@ -2313,7 +2313,8 @@ window.App = window.App || {};
     exportBankStatementPDF,
     closeStatementViewer,
     exportExcelWorkbook,
-    exportUtf8Csv
+    exportUtf8Csv,
+    drawQrToCanvas: QR.drawToCanvas
   };
 
   document.addEventListener('DOMContentLoaded', () => {

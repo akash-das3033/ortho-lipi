@@ -1277,7 +1277,7 @@ window.App = window.App || {};
       name: info.name,
       type: info.type,
       platform: info.platform,
-      appVersion: window.APP_VERSION || '3.4.2',
+      appVersion: window.APP_VERSION || '3.5.0',
       signedInAt: (userSession && userSession.signedInAt) || Date.now(),
       lastSeenAt: Date.now()
     };
@@ -1928,7 +1928,10 @@ window.App = window.App || {};
     'ortholipi_v30_sync_prefs',
     'ortholipi_v30_profile_ext',
     'ortholipi_v308_home_widgets',
-    'ortholipi_v303_ledger_prefs'
+    'ortholipi_v303_ledger_prefs',
+    'ortholipi_v35_income_sorter_v1',
+    'ortholipi_v35_audit_chain_v1',
+    'ortholipi_v35_fx_rates_v1'
   ];
 
   async function buildLocalSnapshot() {
@@ -1945,7 +1948,7 @@ window.App = window.App || {};
     return {
       app: 'HisabPro',
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      appVersion: window.APP_VERSION || '3.4.2',
+      appVersion: window.APP_VERSION || '3.5.0',
       updatedAt: Date.now(),
       deviceId: getDeviceId(),
       totalItems,

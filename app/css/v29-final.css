@@ -35,7 +35,7 @@
 }
 
 /* ২. পারফরম্যান্স / লাইট মোড (পুরোনো ফোনের জন্য জিরো অ্যানিমেশন) */
-[data-perf="lite"] *,
+[data-perf="lite"] *:not(#v310-topbar-fx):not(.v310-sub-fx):not(.v310-fx-light):not(.v310-fx-dark):not(.v310-snow):not(.v310-star):not(.v310-meteor):not(.v310-aurora-glow),
 [data-perf="lite"] *::before,
 [data-perf="lite"] *::after {
   animation: none !important;

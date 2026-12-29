@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.4.2';
+  const WHATS_NEW_VER = '3.5.0';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.4.2');
+        : (window.APP_VERSION || '3.5.0');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1026,18 +1026,18 @@ window.App = window.App || {};
     const items = [
       {
         ico: 'bolt',
-        title: L('ফেসবুক-স্পিড ইনস্ট্যান্ট লক স্ক্রিন ও ৬০fps স্মুথনেস', 'Instant Lock Screen & 60fps Butter-Smooth Engine'),
-        desc: L('নেটিভ স্পিড কোড মিনিফিকেশন, V8 ক্যাশ, জিরো-ডিলে পিন/ফিঙ্গারপ্রিন্ট লক এবং GPU-অপ্টিমাইজড স্মুথ স্ক্রলিং যুক্ত করা হয়েছে।', 'Native-speed esbuild bundle, V8 bytecode cache, 0ms instant PIN/fingerprint lock, and GPU-optimized 60fps scrolling.')
+        title: L('SMS পার্সার, ১-লাইন ও ভয়েস এন্ট্রি এবং আয় অটো-সর্টার', 'SMS Parser, 1-Line/Voice Entry & Income Auto-Sorter'),
+        desc: L('বিকাশ/নগদ/ব্যাংক SMS পেস্টেই অটো এন্ট্রি ও চার্জ ভাগ, এক লাইনে বাংলা/ইংরেজি বা ভয়েস এন্ট্রি এবং শতাংশে আয় ভাগ করার সুবিধা।', 'Paste bKash/Nagad/Bank SMS for double-entry fee logging, natural 1-line & voice entry, and % income auto-sorting.')
+      },
+      {
+        ico: 'shieldCheck',
+        title: L('AES-256 E2EE ভল্ট, SHA-256 অডিট ও QR রিসিট পোর্টাল', 'AES-256 E2EE Vault, SHA-256 Audit & QR Receipt Portal'),
+        desc: L('জিরো-নলেজ এনক্রিপ্টেড .olvault ব্যাকআপ ও রিকভারি কী, মেস ও হিসাবের অপরিবর্তনীয় অডিট লগ, ভেরিফায়েড QR রিসিট এবং মেস ওয়েব পোর্টাল।', 'Zero-knowledge AES-256-GCM backup, hash-chained audit trail, verifiable QR receipts & shareable Mess HTML portal.')
       },
       {
         ico: 'sparkles',
-        title: L('জিরো-ফ্লিকার থিম সুইচ ও ডুয়াল অ্যানিমেটেড টপ-বার', 'Zero-Flicker Theme Switch & Dual Top-Bar Effects'),
-        desc: L('লাইট ও ডার্ক মোড পরিবর্তনে কোনো বাটন ফ্লিকার বা সবুজ ঝলক নেই—সাথে স্পষ্ট তুষারকণা ও নক্ষত্র-উল্কাপাত ইফেক্ট।', 'Atomic single-frame Light/Dark switching with zero white button flicker, zero green flash, and crisp snowfall/starry effects.')
-      },
-      {
-        ico: 'globe',
-        title: L('১০০% খাঁটি ইংরেজি ও বাংলা দ্বিভাষিক মোড', '100% Pure English & Bengali Bilingual Experience'),
-        desc: L('ইংরেজি মোডে পিন লক স্ক্রিন, হোম তারিখ, ওয়ালেট, ক্যাটাগরি, ৬৪ জেলা, পেশা ও সব ডায়ালগ সম্পূর্ণ ইংরেজিতে এবং তাৎক্ষণিক ক্যাশড স্পিডে চলে।', 'Complete English parity across PIN Lock, Home ledger, wallets, categories, 64 districts & professions with O(1) instant translation cache.')
+        title: L('পিসি ফিক্সড সাইডবার, অ্যানোমালি রাডার, What-If ও Android উইজেট', 'PC Sidebar, Anomaly Radar, What-If Sim & Android Widget'),
+        desc: L('পিসিতে ২-কলাম ড্যাশবোর্ড ও CSV ইমপোর্ট, অফলাইন Z-Score অ্যানোমালি ও সিমুলেটর, রসিদ স্ক্যানার এবং অ্যান্ড্রয়েড হোম উইজেট ও কুইক টাইল।', '2-column PC sidebar & CSV import, Web Worker Z-score radar & What-If simulator, receipt doc scanner, and native Android widget & quick tile.')
       }
     ];
 
@@ -1440,17 +1440,20 @@ window.App = window.App || {};
         animation-direction: alternate !important;
       }
 
-      /* Light Mode: Real Crisp 6-Point Falling Snowflakes */
+      /* Light Mode: Real Crisp 6-Point Falling Snowflakes (60fps Android WebView GPU Safe) */
+      html:not([data-topbar-fx="off"]) #v310-topbar-fx .v310-snow,
+      html:not([data-topbar-fx="off"]) .v310-sub-fx .v310-snow,
       .v310-snow {
         position: absolute;
         top: -20px;
         color: #2563eb;
-        opacity: 0.72;
-        filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95));
+        opacity: 0.78;
         will-change: transform, opacity;
+        backface-visibility: hidden;
         animation-name: v310SnowFall !important;
         animation-timing-function: linear !important;
         animation-iteration-count: infinite !important;
+        animation-play-state: running !important;
       }
       .v310-snow svg {
         display: block;
@@ -1458,58 +1461,53 @@ window.App = window.App || {};
         height: 100%;
       }
 
-      /* Dark & AMOLED Mode: Glowing 4-Point Twinkling Stars + Shooting Stars */
+      /* Dark & AMOLED Mode: Glowing 4-Point Twinkling Stars + Shooting Stars (60fps Android WebView GPU Safe) */
+      html:not([data-topbar-fx="off"]) #v310-topbar-fx .v310-star,
+      html:not([data-topbar-fx="off"]) .v310-sub-fx .v310-star,
       .v310-star {
         position: absolute;
-        color: #e0f2fe;
-        filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.85));
+        color: #bae6fd;
         will-change: transform, opacity;
+        backface-visibility: hidden;
         animation-name: v310StarTwinkle !important;
         animation-timing-function: ease-in-out !important;
         animation-iteration-count: infinite !important;
+        animation-play-state: running !important;
       }
       .v310-star.is-gold {
         color: #fde68a;
-        filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
       }
       .v310-star svg {
         display: block;
         width: 100%;
         height: 100%;
       }
+      html:not([data-topbar-fx="off"]) #v310-topbar-fx .v310-meteor,
+      html:not([data-topbar-fx="off"]) .v310-sub-fx .v310-meteor,
       .v310-meteor {
         position: absolute;
         top: 6px;
         width: 46px;
         height: 2px;
         border-radius: 999px;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(125, 211, 252, 0.75) 60%, #ffffff 100%);
-        box-shadow: 0 0 8px rgba(186, 230, 253, 0.9);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(125, 211, 252, 0.78) 60%, #ffffff 100%);
         opacity: 0;
         will-change: transform, opacity;
+        backface-visibility: hidden;
         animation-name: v310Meteor !important;
         animation-timing-function: ease-out !important;
         animation-iteration-count: infinite !important;
+        animation-play-state: running !important;
+      }
+      html:not([data-topbar-fx="off"]) #v310-topbar-fx .v310-aurora-glow,
+      html:not([data-topbar-fx="off"]) .v310-sub-fx .v310-aurora-glow {
+        animation-play-state: running !important;
       }
 
+      /* Pause ONLY while app is truly backgrounded (controlled by explicit topbarFx toggle, never frozen by Android Battery Saver) */
       html[data-page-hidden="true"] #v310-topbar-fx *,
       html[data-page-hidden="true"] .v310-sub-fx * {
         animation-play-state: paused !important;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .v310-snow {
-          animation-name: none !important;
-          top: var(--st-y, 38%) !important;
-          opacity: 0.45 !important;
-        }
-        .v310-star {
-          animation-name: none !important;
-          opacity: 0.7 !important;
-        }
-        .v310-meteor,
-        .v310-aurora-glow {
-          animation-name: none !important;
-        }
       }
 
       @keyframes v310SnowFall {
@@ -3541,6 +3539,7 @@ window.App = window.App || {};
           const on = Boolean(e.target.checked);
           try { localStorage.setItem('ortholipi_v30_web_wide', on ? '1' : '0'); } catch (_) {}
           document.body.classList.toggle('v30-web-wide', on && window.innerWidth >= 820);
+          if (App.V35 && typeof App.V35.refreshSidebar === 'function') App.V35.refreshSidebar();
           U().toast(on ? L('ডেস্কটপ ওয়াইড ভিউ চালু হয়েছে', 'Desktop Wide Layout enabled') : L('সাধারণ মোবাইল ভিউ চালু হয়েছে', 'Compact view restored'));
         };
       }
@@ -7657,7 +7656,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.4.2');
+      : (window.APP_VERSION || '3.5.0');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
@@ -7784,6 +7783,7 @@ window.App = window.App || {};
     isReorderingTools = true;
     try {
       const studentBox = document.getElementById('student-hub-tools-box');
+      const v35Sec = document.getElementById('v35-flagship-tools-section');
       const powerSec = document.getElementById('v30-power-tools-section');
       const collabSec = document.getElementById('v30-collab-tools-section');
       const v29Sec = document.getElementById('v29-pro-tools-section');
@@ -7810,7 +7810,7 @@ window.App = window.App || {};
          3. Smart Money & Power Tools (Envelopes, Subscriptions, Heatmap, Net Worth, Wishlist)
          4. Collaboration, Export & Transfer (Live Room, Reminders, Bank PDF, QR Transfer)
          5. Lifestyle Extras (Tour, Savings Challenge, DPS/EMI, Warranty, Zakat) */
-      const ordered = [studentBox, dailyWrap, powerSec, collabSec, v29Sec].filter((el) => el && el.parentNode === tools);
+      const ordered = [studentBox, v35Sec, dailyWrap, powerSec, collabSec, v29Sec].filter((el) => el && el.parentNode === tools);
       const isAlreadyOrdered = ordered.length > 0 && ordered.every((el, idx) => tools.children[idx] === el);
       ordered.forEach((el, idx) => {
         const wantTop = idx === 0 ? '0px' : '16px';
@@ -7830,6 +7830,7 @@ window.App = window.App || {};
             && direct.some((c) => c.classList && c.classList.contains('tools-grid'));
           const wantList = [
             document.getElementById('student-hub-tools-box'),
+            document.getElementById('v35-flagship-tools-section'),
             document.getElementById('v310-daily-tools-wrap'),
             document.getElementById('v30-power-tools-section'),
             document.getElementById('v30-collab-tools-section'),
@@ -7960,9 +7961,13 @@ window.App = window.App || {};
     }
   }
 
-  document.addEventListener('visibilitychange', () => {
+  const syncPageVis = () => {
     document.documentElement.setAttribute('data-page-hidden', document.hidden ? 'true' : 'false');
-  });
+  };
+  document.addEventListener('visibilitychange', syncPageVis);
+  window.addEventListener('pageshow', () => document.documentElement.setAttribute('data-page-hidden', 'false'));
+  window.addEventListener('focus', () => document.documentElement.setAttribute('data-page-hidden', 'false'));
+  syncPageVis();
 
   document.addEventListener('DOMContentLoaded', () => {
     installMobileKeyboardGuard();

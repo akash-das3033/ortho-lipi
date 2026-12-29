@@ -647,7 +647,7 @@ window.App = window.App || {};
     } catch (_) {}
     const webVer = String(window.APP_VERSION || '').trim().replace(/^v/i, '');
     if (nativeVer) { cachedNativeVer = nativeVer; return nativeVer; }
-    return webVer || '3.4.2';
+    return webVer || '3.5.0';
   }
 
   /* Permanently purge any legacy PWA Service Worker & CacheStorage inside Android APK (100% data-safe) */
