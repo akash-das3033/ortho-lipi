@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.0';
+  const WHATS_NEW_VER = '3.5.2';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.0');
+        : (window.APP_VERSION || '3.5.2');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'bolt',
-        title: L('SMS পার্সার, ১-লাইন ও ভয়েস এন্ট্রি এবং আয় অটো-সর্টার', 'SMS Parser, 1-Line/Voice Entry & Income Auto-Sorter'),
-        desc: L('বিকাশ/নগদ/ব্যাংক SMS পেস্টেই অটো এন্ট্রি ও চার্জ ভাগ, এক লাইনে বাংলা/ইংরেজি বা ভয়েস এন্ট্রি এবং শতাংশে আয় ভাগ করার সুবিধা।', 'Paste bKash/Nagad/Bank SMS for double-entry fee logging, natural 1-line & voice entry, and % income auto-sorting.')
-      },
-      {
-        ico: 'shieldCheck',
-        title: L('AES-256 E2EE ভল্ট, SHA-256 অডিট ও QR রিসিট পোর্টাল', 'AES-256 E2EE Vault, SHA-256 Audit & QR Receipt Portal'),
-        desc: L('জিরো-নলেজ এনক্রিপ্টেড .olvault ব্যাকআপ ও রিকভারি কী, মেস ও হিসাবের অপরিবর্তনীয় অডিট লগ, ভেরিফায়েড QR রিসিট এবং মেস ওয়েব পোর্টাল।', 'Zero-knowledge AES-256-GCM backup, hash-chained audit trail, verifiable QR receipts & shareable Mess HTML portal.')
-      },
-      {
         ico: 'sparkles',
-        title: L('পিসি ফিক্সড সাইডবার, অ্যানোমালি রাডার, What-If ও Android উইজেট', 'PC Sidebar, Anomaly Radar, What-If Sim & Android Widget'),
-        desc: L('পিসিতে ২-কলাম ড্যাশবোর্ড ও CSV ইমপোর্ট, অফলাইন Z-Score অ্যানোমালি ও সিমুলেটর, রসিদ স্ক্যানার এবং অ্যান্ড্রয়েড হোম উইজেট ও কুইক টাইল।', '2-column PC sidebar & CSV import, Web Worker Z-score radar & What-If simulator, receipt doc scanner, and native Android widget & quick tile.')
+        title: L('পিন্ড সারাংশ কার্ড, ইনলাইন তুলনা ও স্টিকি ডেট হেডার', 'Pinned Summary Card, Inline % Chips & Sticky Headers'),
+        desc: L('মোবাইলে সারাংশ কার্ড স্থির রেখে মসৃণ লেনদেন স্ক্রল, আয়/ব্যয়ের নিচে ↑/↓ % তুলনামূলক চিপ (ট্যাপে বিস্তারিত), রেশিও বার, সফট-টিন্টেড কার্ড ও স্ক্রলে অটো-হাইড + বাটন।', 'Rock-solid pinned summary card with scroll shadow, semantic ↑/↓ % comparison chips, spend ratio bar, soft-tinted rows & auto-hide FAB.')
+      },
+      {
+        ico: 'moon',
+        title: L('সিনেমাটিক লাইট ও ডার্ক টপ-বার সিনারি (ক্রপ-মুক্ত)', 'Cinema Light & Dark Top-Bar Scenery (Crop-Free)'),
+        desc: L('লাইট মোডে সোনালি ভোর, কুয়াশা, পাখি ও লাইট মোটস; ডার্ক/AMOLED মোডে অরোরা, বাঁকা চাঁদ, হ্রদে ঢেউ, মাইক্রো-স্টার ও মৃদু উল্কাপাত—ফোন ও পিসি সব স্ক্রিনে নিখুঁত।', 'Golden Dawn with drifting mist, birds & bokeh motes in light mode, and Aurora Crescent Lake with micro-starfield, shimmering ripples & sleek meteors in dark mode.')
+      },
+      {
+        ico: 'bolt',
+        title: L('সার্চ বারের ওপরে ফোরকাস্ট বার ও উইজেট কাস্টমাইজ টগল', 'Forecast Above Search & Custom Widget Toggle'),
+        desc: L('১-লাইন ও SMS বার এখন সার্চ বারের ঠিক ওপরে পরিষ্কার ২-লাইনে সাজানো। সেটিংস → হোম উইজেট কাস্টমাইজ থেকে যেকোনো সময় অন বা অফ করা যাবে।', 'Quick Forecast bar sits cleanly above Search without truncation and can be toggled on/off anytime inside Customize Home Widgets.')
       }
     ];
 
@@ -1392,8 +1392,17 @@ window.App = window.App || {};
         pointer-events: none;
         overflow: hidden;
       }
-      html[data-topbar-fx="off"] #v310-topbar-fx,
-      html[data-topbar-fx="off"] .v310-sub-fx {
+      /* When user turns off animated effects, keep calm panoramic landscape visible and stop motion only */
+      html[data-topbar-fx="off"] #v310-topbar-fx *,
+      html[data-topbar-fx="off"] .v310-sub-fx * {
+        animation: none !important;
+      }
+      html[data-topbar-fx="off"] #v310-topbar-fx .v352-meteor,
+      html[data-topbar-fx="off"] .v310-sub-fx .v352-meteor,
+      html[data-topbar-fx="off"] #v310-topbar-fx .v310-meteor,
+      html[data-topbar-fx="off"] .v310-sub-fx .v310-meteor,
+      html[data-topbar-fx="off"] #v310-topbar-fx .v352-bird,
+      html[data-topbar-fx="off"] .v310-sub-fx .v352-bird {
         display: none !important;
       }
       .v303-sub-header {
@@ -2597,46 +2606,150 @@ window.App = window.App || {};
   }
 
   function buildTopBarAmbientHTML(compact = false) {
-    const snowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="3.34" y1="7" x2="20.66" y2="17"/><line x1="20.66" y1="7" x2="3.34" y2="17"/><polyline points="9.5 4.5 12 7 14.5 4.5"/><polyline points="9.5 19.5 12 17 14.5 19.5"/></svg>';
-    const starSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6-7.6-2.4 7.6-2.4z"/></svg>';
+    const p = compact ? 'c' : 'm';
+    const birdSvg = '<svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 Q6.5 1.5 12 6.2 Q17.5 1.5 22 7"/></svg>';
+    const heroStarSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.2l2.1 8.1 8.1 2.1-8.1 2.1L12 21.6l-2.1-8.1-8.1-2.1 8.1-2.1z"/></svg>';
 
-    const snows = compact ? [
-      { l: 12, s: 12, d: 5.2, dl: 0.4, y: '28%' }, { l: 30, s: 15, d: 6.0, dl: 2.1, y: '58%' },
-      { l: 50, s: 11, d: 4.8, dl: 1.2, y: '24%' }, { l: 70, s: 14, d: 5.8, dl: 3.0, y: '52%' },
-      { l: 86, s: 12, d: 5.0, dl: 1.8, y: '34%' }
+    /* Light Mode Layer 1: Wide edge-to-edge horizon ridges (never clips vertically at any aspect ratio!) */
+    const dawnRidgeSvg = `<svg class="v352-horizon-svg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+      + `<defs>`
+      + `<linearGradient id="olDawnRid1_${p}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0%" stop-color="#87acd1" stop-opacity="0.46"/>`
+      + `<stop offset="100%" stop-color="#c3daf0" stop-opacity="0.22"/>`
+      + `</linearGradient>`
+      + `<linearGradient id="olDawnRid2_${p}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0%" stop-color="#5d83ab" stop-opacity="0.48"/>`
+      + `<stop offset="100%" stop-color="#8baed0" stop-opacity="0.4"/>`
+      + `</linearGradient>`
+      + `<linearGradient id="olDawnRid3_${p}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0%" stop-color="#486b91" stop-opacity="0.34"/>`
+      + `<stop offset="100%" stop-color="#3c5e82" stop-opacity="0.42"/>`
+      + `</linearGradient>`
+      + `</defs>`
+      + `<path d="M0 32 Q115 6 245 26 T520 16 Q660 2 800 24 T1065 10 Q1145 8 1200 22 L1200 60 L0 60 Z" fill="url(#olDawnRid1_${p})"/>`
+      + `<path d="M0 44 Q130 20 275 36 T555 30 Q715 16 865 36 T1110 24 Q1165 24 1200 34 L1200 60 L0 60 Z" fill="url(#olDawnRid2_${p})"/>`
+      + `<path d="M0 52 Q210 38 430 49 T860 44 T1200 49 L1200 60 L0 60 Z" fill="url(#olDawnRid3_${p})"/>`
+      + `</svg>`;
+
+    /* Light Mode: Golden Dust Motes / Morning Bokeh (NO mismatched blue snowflakes!) */
+    const motes = compact ? [
+      { l: 14, b: 14, s: 3.5, d: 7.4, dl: 0.4, w: false },
+      { l: 29, b: 22, s: 4.5, d: 8.6, dl: 2.8, w: true },
+      { l: 48, b: 10, s: 3.0, d: 6.8, dl: 1.5, w: true },
+      { l: 69, b: 18, s: 4.0, d: 8.2, dl: 3.9, w: false },
+      { l: 84, b: 14, s: 3.5, d: 7.6, dl: 1.1, w: true },
+      { l: 92, b: 24, s: 2.5, d: 6.4, dl: 4.5, w: false }
     ] : [
-      { l: 5, s: 13, d: 5.4, dl: 0.3, y: '26%' }, { l: 14, s: 10, d: 4.6, dl: 2.2, y: '62%' },
-      { l: 23, s: 15, d: 6.2, dl: 1.1, y: '34%' }, { l: 33, s: 11, d: 4.9, dl: 3.4, y: '54%' },
-      { l: 42, s: 14, d: 5.8, dl: 0.8, y: '22%' }, { l: 52, s: 10, d: 4.5, dl: 2.7, y: '66%' },
-      { l: 61, s: 16, d: 6.5, dl: 1.6, y: '38%' }, { l: 71, s: 11, d: 5.0, dl: 3.8, y: '24%' },
-      { l: 81, s: 14, d: 5.7, dl: 0.5, y: '58%' }, { l: 91, s: 12, d: 4.8, dl: 2.4, y: '30%' }
+      { l: 7, b: 12, s: 3.5, d: 7.8, dl: 0.3, w: true },
+      { l: 15, b: 24, s: 2.5, d: 6.4, dl: 3.1, w: false },
+      { l: 23, b: 10, s: 5.0, d: 9.2, dl: 1.4, w: true },
+      { l: 31, b: 20, s: 3.0, d: 7.0, dl: 4.2, w: false },
+      { l: 39, b: 8, s: 4.0, d: 8.4, dl: 2.0, w: true },
+      { l: 47, b: 18, s: 2.5, d: 6.6, dl: 5.1, w: false },
+      { l: 55, b: 12, s: 4.5, d: 8.8, dl: 0.9, w: true },
+      { l: 62, b: 22, s: 3.5, d: 7.5, dl: 3.6, w: true },
+      { l: 69, b: 8, s: 5.5, d: 9.6, dl: 2.4, w: true },
+      { l: 76, b: 18, s: 3.0, d: 7.2, dl: 5.5, w: false },
+      { l: 83, b: 10, s: 4.0, d: 8.1, dl: 1.7, w: true },
+      { l: 89, b: 24, s: 2.5, d: 6.8, dl: 4.0, w: false },
+      { l: 94, b: 14, s: 3.5, d: 7.9, dl: 2.9, w: true },
+      { l: 42, b: 28, s: 2.5, d: 6.5, dl: 0.6, w: false }
     ];
 
-    const stars = compact ? [
-      { l: 14, t: 22, s: 11, d: 2.6, dl: 0.2, g: false }, { l: 32, t: 62, s: 9, d: 3.1, dl: 1.1, g: true },
-      { l: 54, t: 24, s: 12, d: 2.8, dl: 0.8, g: false }, { l: 72, t: 58, s: 10, d: 3.4, dl: 1.7, g: true },
-      { l: 88, t: 26, s: 11, d: 2.5, dl: 0.5, g: false }
+    const birds = compact ? [
+      { t: 26, s: 12, d: 28, dl: 4 }
     ] : [
-      { l: 7, t: 18, s: 11, d: 2.6, dl: 0.2, g: false }, { l: 16, t: 64, s: 9, d: 3.2, dl: 1.4, g: true },
-      { l: 26, t: 26, s: 13, d: 2.9, dl: 0.7, g: false }, { l: 36, t: 68, s: 9, d: 2.4, dl: 1.9, g: false },
-      { l: 45, t: 20, s: 12, d: 3.4, dl: 0.4, g: true }, { l: 55, t: 58, s: 10, d: 2.7, dl: 1.2, g: false },
-      { l: 64, t: 16, s: 13, d: 3.1, dl: 2.1, g: false }, { l: 74, t: 62, s: 9, d: 2.5, dl: 0.9, g: true },
-      { l: 84, t: 24, s: 11, d: 3.0, dl: 1.6, g: false }, { l: 93, t: 56, s: 10, d: 2.8, dl: 0.3, g: false }
+      { t: 22, s: 14, d: 34, dl: 5 },
+      { t: 31, s: 11, d: 42, dl: 18 },
+      { t: 17, s: 10, d: 38, dl: 26 }
     ];
 
-    const lightHtml = `<div class="v310-fx-light"><div class="v310-aurora-glow"></div>`
-      + snows.map((f) => `<span class="v310-snow" style="left:${f.l}%;width:${f.s}px;height:${f.s}px;--st-y:${f.y};animation-duration:${f.d}s !important;animation-delay:-${f.dl}s !important;">${snowSvg}</span>`).join('')
+    /* Dark & AMOLED Layer 1: Wide edge-to-edge mountain ridges + mirror lake base */
+    const nightRidgeSvg = `<svg class="v352-horizon-svg v352-night-horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+      + `<defs>`
+      + `<linearGradient id="olNtLake_${p}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0%" stop-color="#112340"/>`
+      + `<stop offset="100%" stop-color="#050b16"/>`
+      + `</linearGradient>`
+      + `</defs>`
+      + `<path d="M0 36 Q110 8 235 28 T505 18 Q655 2 815 28 T1070 14 Q1145 10 1200 24 L1200 44 L0 44 Z" fill="#0b152a" fill-opacity="0.92"/>`
+      + `<path d="M0 40 Q150 18 310 34 T650 28 Q835 14 1010 34 T1200 28 L1200 45 L0 45 Z" fill="#070e1d"/>`
+      + `<rect x="0" y="42" width="1200" height="18" fill="url(#olNtLake_${p})"/>`
+      + `<rect x="0" y="42" width="1200" height="1" fill="#38bdf8" fill-opacity="0.16"/>`
+      + `</svg>`;
+
+    /* Square viewBox crescent moon — never stretches or crops on any device width! */
+    const crescentMoonSvg = `<svg class="v352-moon-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false">`
+      + `<defs>`
+      + `<mask id="olCresc_${p}">`
+      + `<rect width="36" height="36" fill="#ffffff"/>`
+      + `<circle cx="24" cy="14" r="11.5" fill="#000000"/>`
+      + `</mask>`
+      + `<linearGradient id="olMoonFill_${p}" x1="0" y1="0" x2="1" y2="1">`
+      + `<stop offset="0%" stop-color="#f8fafc"/>`
+      + `<stop offset="100%" stop-color="#cbd5e1"/>`
+      + `</linearGradient>`
+      + `</defs>`
+      + `<circle cx="17" cy="18" r="11.5" fill="url(#olMoonFill_${p})" mask="url(#olCresc_${p})"/>`
+      + `</svg>`;
+
+    /* Layered Micro-Starfield (20 pinpoint stars + 5 delicate 4-point hero stars) */
+    const microStars = compact ? [
+      { l: 6, t: 22, s: 1.8, d: 3.8, dl: 0.4, c: 'b' }, { l: 15, t: 48, s: 1.5, d: 4.5, dl: 1.8, c: 'w' },
+      { l: 24, t: 18, s: 2.0, d: 3.4, dl: 2.6, c: 'g' }, { l: 38, t: 44, s: 1.5, d: 5.0, dl: 0.9, c: 'w' },
+      { l: 52, t: 14, s: 1.8, d: 4.1, dl: 3.1, c: 'b' }, { l: 64, t: 40, s: 1.6, d: 3.9, dl: 1.2, c: 'w' },
+      { l: 84, t: 24, s: 2.0, d: 4.6, dl: 2.0, c: 'g' }, { l: 92, t: 50, s: 1.5, d: 3.6, dl: 0.6, c: 'b' }
+    ] : [
+      { l: 4, t: 18, s: 1.8, d: 4.2, dl: 0.3, c: 'w' }, { l: 9, t: 44, s: 1.5, d: 3.6, dl: 1.7, c: 'b' },
+      { l: 14, t: 12, s: 2.2, d: 4.8, dl: 2.4, c: 'g' }, { l: 19, t: 36, s: 1.6, d: 3.9, dl: 0.9, c: 'w' },
+      { l: 24, t: 54, s: 1.5, d: 4.4, dl: 3.2, c: 'b' }, { l: 29, t: 16, s: 2.0, d: 5.1, dl: 1.1, c: 'w' },
+      { l: 34, t: 42, s: 1.7, d: 3.5, dl: 2.8, c: 'w' }, { l: 39, t: 10, s: 1.9, d: 4.6, dl: 0.5, c: 'b' },
+      { l: 45, t: 28, s: 1.5, d: 4.0, dl: 3.7, c: 'g' }, { l: 50, t: 50, s: 1.8, d: 3.7, dl: 1.5, c: 'w' },
+      { l: 55, t: 14, s: 2.1, d: 4.9, dl: 2.2, c: 'b' }, { l: 60, t: 38, s: 1.5, d: 4.3, dl: 0.8, c: 'w' },
+      { l: 64, t: 12, s: 1.6, d: 3.8, dl: 3.4, c: 'w' }, { l: 75, t: 52, s: 1.8, d: 4.5, dl: 1.9, c: 'b' },
+      { l: 80, t: 18, s: 2.0, d: 4.1, dl: 2.7, c: 'g' }, { l: 84, t: 42, s: 1.5, d: 5.0, dl: 0.6, c: 'w' },
+      { l: 88, t: 14, s: 2.2, d: 3.6, dl: 3.0, c: 'b' }, { l: 92, t: 34, s: 1.6, d: 4.7, dl: 1.3, c: 'w' },
+      { l: 95, t: 52, s: 1.5, d: 4.2, dl: 2.1, c: 'g' }, { l: 97, t: 22, s: 1.8, d: 3.9, dl: 3.8, c: 'w' }
+    ];
+
+    const heroStars = compact ? [
+      { l: 18, t: 28, s: 7, d: 4.2, dl: 0.6, g: false },
+      { l: 56, t: 24, s: 6.5, d: 5.0, dl: 2.1, g: true },
+      { l: 87, t: 34, s: 6, d: 4.6, dl: 1.2, g: false }
+    ] : [
+      { l: 11, t: 22, s: 7.5, d: 4.4, dl: 0.5, g: false },
+      { l: 27, t: 32, s: 6.5, d: 5.2, dl: 2.1, g: true },
+      { l: 47, t: 16, s: 8.0, d: 4.8, dl: 1.3, g: false },
+      { l: 61, t: 26, s: 6.5, d: 5.5, dl: 3.2, g: true },
+      { l: 86, t: 26, s: 7.5, d: 4.6, dl: 0.9, g: false }
+    ];
+
+    const lightHtml = `<div class="v310-fx-light">`
+      + `<div class="v352-sun-anchor"><span class="v352-sun-halo"></span><span class="v352-sun-disc"></span></div>`
+      + dawnRidgeSvg
+      + `<div class="v352-mist-ribbon"></div>`
+      + birds.map((b) => `<span class="v352-bird" style="top:${b.t}%;width:${b.s}px;animation-duration:${b.d}s !important;animation-delay:-${b.dl}s !important;">${birdSvg}</span>`).join('')
+      + motes.map((m) => `<span class="v352-mote${m.w ? ' is-warm' : ''}" style="left:${m.l}%;bottom:${m.b}%;width:${m.s}px;height:${m.s}px;animation-duration:${m.d}s !important;animation-delay:-${m.dl}s !important;"></span>`).join('')
       + `</div>`;
 
-    const darkHtml = `<div class="v310-fx-dark"><div class="v310-aurora-glow"></div>`
-      + stars.map((st) => `<span class="v310-star${st.g ? ' is-gold' : ''}" style="left:${st.l}%;top:${st.t}%;width:${st.s}px;height:${st.s}px;animation-duration:${st.d}s !important;animation-delay:-${st.dl}s !important;">${starSvg}</span>`).join('')
-      + `<span class="v310-meteor" style="left:16%;top:10px;animation-duration:5.8s !important;animation-delay:-1.2s !important;"></span>`
-      + `<span class="v310-meteor" style="left:58%;top:14px;animation-duration:7.2s !important;animation-delay:-4.1s !important;"></span>`
+    const darkHtml = `<div class="v310-fx-dark">`
+      + `<div class="v352-aurora-band is-a"></div>`
+      + `<div class="v352-aurora-band is-b"></div>`
+      + microStars.map((st) => `<span class="v352-micro-star is-${st.c}" style="left:${st.l}%;top:${st.t}%;width:${st.s}px;height:${st.s}px;animation-duration:${st.d}s !important;animation-delay:-${st.dl}s !important;"></span>`).join('')
+      + heroStars.map((st) => `<span class="v352-hero-star${st.g ? ' is-gold' : ''}" style="left:${st.l}%;top:${st.t}%;width:${st.s}px;height:${st.s}px;animation-duration:${st.d}s !important;animation-delay:-${st.dl}s !important;">${heroStarSvg}</span>`).join('')
+      + `<span class="v352-meteor" style="left:14%;top:12%;animation-duration:8.8s !important;animation-delay:-2.1s !important;"></span>`
+      + `<span class="v352-meteor" style="left:54%;top:16%;animation-duration:11.6s !important;animation-delay:-7.4s !important;"></span>`
+      + `<div class="v352-moon-anchor"><span class="v352-moon-halo"></span>${crescentMoonSvg}</div>`
+      + nightRidgeSvg
+      + `<div class="v352-lake-shimmer">`
+      + `<span class="v352-lake-ripple is-r1"></span>`
+      + `<span class="v352-lake-ripple is-r2"></span>`
+      + `<span class="v352-lake-ripple is-r3"></span>`
+      + `</div>`
       + `</div>`;
 
     return lightHtml + darkHtml;
   }
-
   function ensureTopBarAmbientLayer(bar) {
     if (!bar) return;
     const fxMode = (S() && S().settings && S().settings.topbarFx) || 'auto';
@@ -5494,7 +5607,7 @@ window.App = window.App || {};
                     <div class="v303-sw-act v303-sw-edit">${makeSvg(EXTRA_SVG_PATHS.edit, '')}<span>${L('এডিট', 'Edit')}</span></div>
                     <div class="v303-sw-act v303-sw-del"><span>${L('মুছুন', 'Delete')}</span>${makeSvg(EXTRA_SVG_PATHS.trash, '')}</div>
                   </div>
-                  <div class="v303-tx-row" data-tx-id="${esc(t.id)}">
+                  <div class="v303-tx-row is-${dotCls}" data-tx-id="${esc(t.id)}">
                     <div class="v303-tx-left">
                       <div class="v303-tx-title">${esc(title)}</div>
                       <div class="v303-tx-sub">
@@ -5614,6 +5727,7 @@ window.App = window.App || {};
     { id: 'budget', bn: 'বাজেট সতর্কতা', en: 'Budget Alerts', on: false },
     { id: 'dues', bn: 'দেনা-পাওনা সারসংক্ষেপ', en: 'Dues & Receivables Summary', on: false },
     { id: 'notes', bn: 'নোটস ও বাকি টাস্ক সমূহ', en: 'Notes & Pending Tasks', on: true },
+    { id: 'forecast', bn: 'স্মার্ট ফোরকাস্ট ও কুইক বার (১-লাইন / SMS)', en: 'Smart Forecast & Quick Bar (1-Line / SMS)', on: true },
     { id: 'ledger', bn: 'সাম্প্রতিক লেনদেন ও সার্চ', en: 'Search & Recent Transactions', on: true }
   ];
 
@@ -5723,6 +5837,7 @@ window.App = window.App || {};
           saveHomeWidgetsConfig(draft);
           U().closeModal();
           renderCalmHomeLedger();
+          if (App.V35 && typeof App.V35.refreshForecast === 'function') App.V35.refreshForecast();
           U().toast(L('হোম উইজেট আপডেট হয়েছে', 'Home widgets updated'));
         };
       }
@@ -5905,6 +6020,11 @@ window.App = window.App || {};
         calmRoot.appendChild(el);
       }
     });
+    const fcSlot = document.getElementById('v35-home-forecast-slot');
+    if (fcSlot) {
+      const cleanHomeOn = document.documentElement.getAttribute('data-home-clean') === 'true';
+      fcSlot.style.display = (!cleanHomeOn && isHomeWidgetEnabled('forecast')) ? '' : 'none';
+    }
   }
 
   function renderWalletsAndNotesStrip() {
@@ -6001,6 +6121,167 @@ window.App = window.App || {};
     }
   }
 
+  function computePeriodComparison(period, curYM, walFilter) {
+    const allTx = (S() && typeof S().getAccountTransactions === 'function') ? S().getAccountTransactions() : [];
+    const today = U() && typeof U().todayISO === 'function' ? U().todayISO() : localTodayFallback();
+    const isWalFiltered = Boolean(walFilter && walFilter !== 'all');
+    const baseTx = isWalFiltered
+      ? allTx.filter((t) => t.walletId === walFilter || t.toWalletId === walFilter)
+      : allTx;
+
+    if (period === 'total') {
+      return {
+        mode: 'total',
+        hasPrev: false,
+        curInc: baseTx.filter((t) => t.type === 'income').reduce((s, t) => s + U().safeNum(t.amount), 0),
+        curExp: baseTx.filter((t) => t.type === 'expense').reduce((s, t) => s + U().safeNum(t.amount), 0),
+        curCount: baseTx.length,
+        prevInc: 0, prevExp: 0, prevCount: 0,
+        incPct: null, expPct: null, curLabel: L('মোট', 'Total'), prevLabel: ''
+      };
+    }
+
+    let curMatch;
+    let prevMatch;
+    let curLabel;
+    let prevLabel;
+    if (period === 'today') {
+      const yd = new Date(`${today}T00:00:00`);
+      yd.setDate(yd.getDate() - 1);
+      const yest = `${yd.getFullYear()}-${String(yd.getMonth() + 1).padStart(2, '0')}-${String(yd.getDate()).padStart(2, '0')}`;
+      curMatch = (dt) => String(dt || '').slice(0, 10) === today;
+      prevMatch = (dt) => String(dt || '').slice(0, 10) === yest;
+      curLabel = L('আজ', 'Today');
+      prevLabel = L('গতকাল', 'Yesterday');
+    } else {
+      const targetYM = curYM || getCurMonthKeySafe();
+      const prevYM = shiftMonthKey(targetYM, -1);
+      curMatch = (dt) => inCycleMonth(dt, targetYM);
+      prevMatch = (dt) => inCycleMonth(dt, prevYM);
+      curLabel = getMonthShortName(targetYM);
+      prevLabel = getMonthShortName(prevYM);
+    }
+
+    let curInc = 0; let curExp = 0; let curCount = 0;
+    let prevInc = 0; let prevExp = 0; let prevCount = 0;
+    baseTx.forEach((t) => {
+      const a = U().safeNum(t.amount);
+      if (curMatch(t.date)) {
+        curCount += 1;
+        if (t.type === 'income') curInc += a;
+        else if (t.type === 'expense') curExp += a;
+      } else if (prevMatch(t.date)) {
+        prevCount += 1;
+        if (t.type === 'income') prevInc += a;
+        else if (t.type === 'expense') prevExp += a;
+      }
+    });
+    curInc = Math.round(curInc * 100) / 100;
+    curExp = Math.round(curExp * 100) / 100;
+    prevInc = Math.round(prevInc * 100) / 100;
+    prevExp = Math.round(prevExp * 100) / 100;
+
+    const calcPct = (cur, prev) => {
+      if (prev <= 0) return null;
+      return Math.round(((cur - prev) / prev) * 100);
+    };
+    return {
+      mode: period,
+      hasPrev: prevCount > 0,
+      curInc, curExp, curCount,
+      prevInc, prevExp, prevCount,
+      incPct: prevCount > 0 ? calcPct(curInc, prevInc) : null,
+      expPct: prevCount > 0 ? calcPct(curExp, prevExp) : null,
+      curLabel, prevLabel
+    };
+  }
+
+  function renderCmpChipHtml(kind, pct, mode, hasPrev, isPriv) {
+    if (mode === 'total') {
+      return `<span class="v351-cmp-chip is-muted">${kind === 'inc' ? L('সব আয়', 'All-time') : L('সব ব্যয়', 'All-time')}</span>`;
+    }
+    if (!hasPrev || pct === null) {
+      return `<span class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('নতুন দিন', 'New day') : L('নতুন মাস', 'New month')}</span>`;
+    }
+    if (pct === 0) {
+      return `<span class="v351-cmp-chip is-muted" data-cmp-open="${kind}">— 0%</span>`;
+    }
+    const isUp = pct > 0;
+    const isGood = kind === 'inc' ? isUp : !isUp;
+    const arrow = isUp ? '↑' : '↓';
+    const absPct = Math.abs(pct) > 999 ? '999%+' : `${Math.abs(pct)}%`;
+    const cls = `${isGood ? 'is-good' : 'is-bad'}${isPriv ? ' is-priv' : ''}`;
+    return `<button type="button" class="v351-cmp-chip ${cls}" data-cmp-open="${kind}" aria-label="${L('তুলনামূলক বিবরণ দেখুন', 'View comparison')}">${arrow} ${absPct}</button>`;
+  }
+
+  function openPeriodComparisonModal(cmp, curYM) {
+    if (!cmp) return;
+    const isPriv = Boolean(S() && S().settings && S().settings.privacyMode);
+    const curNet = Math.round((cmp.curInc - cmp.curExp) * 100) / 100;
+    const prevNet = Math.round((cmp.prevInc - cmp.prevExp) * 100) / 100;
+    const diffInc = Math.round((cmp.curInc - cmp.prevInc) * 100) / 100;
+    const diffExp = Math.round((cmp.curExp - cmp.prevExp) * 100) / 100;
+    const diffNet = Math.round((curNet - prevNet) * 100) / 100;
+    const esc = (s) => U().escapeHtml(String(s || ''));
+
+    let safeDailyTxt = '';
+    if (cmp.mode === 'month') {
+      const targetYM = curYM || getCurMonthKeySafe();
+      const [yy, mm] = targetYM.split('-').map((n) => parseInt(n, 10));
+      const daysInMon = new Date(yy, mm, 0).getDate();
+      const today = U() && typeof U().todayISO === 'function' ? U().todayISO() : localTodayFallback();
+      const dayNow = today.startsWith(targetYM) ? Math.max(1, parseInt(today.slice(8, 10), 10)) : daysInMon;
+      const daysLeft = Math.max(0, daysInMon - dayNow);
+      const safeD = daysLeft > 0 ? Math.max(0, Math.round((cmp.curInc - cmp.curExp) / daysLeft)) : 0;
+      safeDailyTxt = isPriv ? '••••' : fmtAmt(safeD, false);
+    }
+
+    const fmtSigned = (v) => isPriv ? '••••' : `${v >= 0 ? '+' : '-'}${fmtAmt(Math.abs(v), false)}`;
+    U().openModal(
+      L(`${cmp.curLabel} বনাম ${cmp.prevLabel || 'আগের সময়'} তুলনা`, `${cmp.curLabel} vs ${cmp.prevLabel || 'Previous'} Comparison`),
+      `
+        <div class="v351-cmp-modal no-translate">
+          ${!cmp.hasPrev ? `<div class="v351-cmp-note">${L('আগের সময়ের কোনো লেনদেন এখনো নেই—পরের দিন বা মাসে স্বয়ংক্রিয় তুলনা দেখতে পাবেন।', 'No records in the previous period yet — comparisons appear automatically once data exists.')}</div>` : ''}
+          <div class="v351-cmp-table">
+            <div class="v351-cmp-thead">
+              <span>${L('বিবরণ', 'Metric')}</span>
+              <span>${esc(cmp.prevLabel || '—')}</span>
+              <span>${esc(cmp.curLabel)}</span>
+              <span>${L('পার্থক্য', 'Delta')}</span>
+            </div>
+            <div class="v351-cmp-trow">
+              <strong>${L('আয়', 'Income')}</strong>
+              <span>${esc(fmtAmt(cmp.prevInc))}</span>
+              <span class="v303-c-inc">${esc(fmtAmt(cmp.curInc))}</span>
+              <span class="${diffInc >= 0 ? 'v303-c-inc' : 'v303-c-exp'}">${esc(fmtSigned(diffInc))}</span>
+            </div>
+            <div class="v351-cmp-trow">
+              <strong>${L('ব্যয়', 'Expense')}</strong>
+              <span>${esc(fmtAmt(cmp.prevExp))}</span>
+              <span class="v303-c-exp">${esc(fmtAmt(cmp.curExp))}</span>
+              <span class="${diffExp <= 0 ? 'v303-c-inc' : 'v303-c-exp'}">${esc(fmtSigned(diffExp))}</span>
+            </div>
+            <div class="v351-cmp-trow is-total">
+              <strong>${L('নিট সঞ্চয়', 'Net Savings')}</strong>
+              <span>${esc(fmtAmt(prevNet))}</span>
+              <span class="v303-c-rem">${esc(fmtAmt(curNet))}</span>
+              <span class="${diffNet >= 0 ? 'v303-c-inc' : 'v303-c-exp'}">${esc(fmtSigned(diffNet))}</span>
+            </div>
+          </div>
+          ${safeDailyTxt ? `
+            <div class="v351-cmp-safe-box">
+              <span>${L('বাকি দিনের দৈনিক সেফ লিমিট:', 'Safe Daily Limit (remaining days):')}</span>
+              <strong>${esc(safeDailyTxt)}</strong>
+            </div>
+          ` : ''}
+          <div style="font-size:0.74rem;color:var(--text-muted);text-align:center;">
+            ${L('* তুলনাটি শুধু মূল আয়-ব্যয়ের ওপর করা হয়েছে (জের/বকেয়া ছাড়া)।', '* Comparison reflects raw Income & Expense (excluding carryover/dues).')}
+          </div>
+        </div>
+      `
+    );
+  }
+
   function renderCalmSummaryCardOnly() {
     const sumBox = document.getElementById('v303-sum-mount');
     if (!sumBox) return;
@@ -6029,6 +6310,18 @@ window.App = window.App || {};
       if (ins) metaChips.push(ins);
     }
 
+    const cmp = computePeriodComparison(homePeriod, curYM, homeWalletFilter);
+    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, isPriv);
+    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, isPriv);
+    const ratioPct = income > 0 ? Math.min(100, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
+    const ratioRawPct = income > 0 ? Math.round((expense / income) * 100) : 0;
+    const ratioCls = income <= 0 && expense > 0 ? 'is-danger' : (ratioRawPct >= 95 ? 'is-danger' : (ratioRawPct >= 70 ? 'is-warn' : 'is-ok'));
+    const ratioLbl = isPriv
+      ? L('আয়-ব্যয় অনুপাত (প্রাইভেসি অন)', 'Spend ratio (Private)')
+      : (income > 0
+        ? L(`আয়ের ${ratioRawPct}% ব্যয় হয়েছে`, `${ratioRawPct}% of income spent`)
+        : (expense > 0 ? L('এই সময়ে এখনো আয় যুক্ত হয়নি', 'No income logged in this period') : L('কোনো লেনদেন নেই', 'No activity yet')));
+
     sumBox.innerHTML = `
       <div class="v303-sum-card">
         <div class="v303-period-bar" role="tablist">
@@ -6043,15 +6336,24 @@ window.App = window.App || {};
           <div class="v303-sum-col">
             <span class="v303-sum-lbl v303-c-inc">${L('আয়', 'Income')}</span>
             <span class="v303-sum-val v303-c-inc" id="v303-val-inc">${esc(fmtAmt(income))}</span>
+            ${incChipHtml}
           </div>
           <div class="v303-sum-col">
             <span class="v303-sum-lbl v303-c-exp">${L('ব্যয়', 'Expense')}</span>
             <span class="v303-sum-val v303-c-exp" id="v303-val-exp">${esc(fmtAmt(expense))}</span>
+            ${expChipHtml}
           </div>
-          <div class="v303-sum-col">
+          <div class="v303-sum-col is-rem">
             <span class="v303-sum-lbl v303-c-rem">${L('অবশিষ্ট', 'Remaining')}</span>
-            <span class="v303-sum-val v303-c-rem" id="v303-val-rem">${esc(fmtAmt(remaining))}</span>
+            <span class="v303-sum-val v303-c-rem is-rem-big" id="v303-val-rem">${esc(fmtAmt(remaining))}</span>
           </div>
+        </div>
+
+        <div class="v351-ratio-wrap" aria-label="${esc(ratioLbl)}">
+          <div class="v351-ratio-track">
+            <div class="v351-ratio-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
+          </div>
+          <span class="v351-ratio-lbl">${esc(ratioLbl)}</span>
         </div>
 
         <div class="v303-sum-meta" style="justify-content:space-between;">
@@ -6115,7 +6417,18 @@ window.App = window.App || {};
       };
     }
 
+    sumBox.querySelectorAll('[data-cmp-open]').forEach((el) => {
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        U().haptic(7);
+        openPeriodComparisonModal(cmp, curYM);
+      };
+    });
+
     animateSummaryNumbers(income, expense, remaining, isPriv);
+    if (typeof window.__olSyncPinnedHomeOffsets === 'function') {
+      requestAnimationFrame(() => window.__olSyncPinnedHomeOffsets());
+    }
   }
 
   function renderCalmHomeLedger() {
@@ -7656,7 +7969,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.0');
+      : (window.APP_VERSION || '3.5.2');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
@@ -7852,6 +8165,130 @@ window.App = window.App || {};
   /* =========================================================
      8. PUBLIC API & BOOTSTRAP
      ========================================================= */
+
+  /* --- v3.5.1 Pinned Summary Card, Sticky Date Offset & Smart Auto-Hide FAB --- */
+  function installPinnedHomeScrollEngine() {
+    if (window.__olPinnedEngineInstalled) return;
+    window.__olPinnedEngineInstalled = true;
+
+    let lastScrollY = 0;
+    let fabIdleTimer = null;
+    let boundScrollEl = null;
+    let boundLedgerEl = null;
+    let rafSync = 0;
+
+    function detectScrollEl() {
+      const mc = document.getElementById('main-content');
+      if (mc) {
+        const cs = window.getComputedStyle(mc);
+        const oy = cs.overflowY;
+        const canScroll = (oy === 'auto' || oy === 'scroll') && (mc.scrollHeight > mc.clientHeight + 2 || mc.clientHeight < window.innerHeight - 10);
+        if (canScroll) return mc;
+      }
+      return window;
+    }
+
+    function getScrollTop(el) {
+      if (!el || el === window) return window.pageYOffset || document.documentElement.scrollTop || 0;
+      return el.scrollTop || 0;
+    }
+
+    function syncPinnedOffsets() {
+      rafSync = 0;
+      const root = document.documentElement;
+      const topbar = document.getElementById('v30-ctx-topbar');
+      const sumMount = document.getElementById('v303-sum-mount');
+      const tbH = (topbar && topbar.offsetHeight > 0) ? Math.round(topbar.getBoundingClientRect().height) : 58;
+      const sumH = (sumMount && sumMount.offsetHeight > 0) ? Math.round(sumMount.getBoundingClientRect().height) : 206;
+
+      root.style.setProperty('--ol-topbar-h', `${tbH}px`);
+      root.style.setProperty('--ol-sum-h', `${sumH}px`);
+
+      const sc = detectScrollEl();
+      const isMcScroll = sc !== window;
+      root.style.setProperty('--ol-sum-top', isMcScroll ? '0px' : `${tbH}px`);
+      root.style.setProperty('--ol-day-top', `${(isMcScroll ? 0 : tbH) + sumH}px`);
+      attachListeners(sc);
+    }
+
+    function queueSync() {
+      if (!rafSync) rafSync = requestAnimationFrame(syncPinnedOffsets);
+    }
+
+    function onScrollEvent(ev) {
+      const activeTab = (S() && S().activeTab) || document.documentElement.getAttribute('data-active-tab') || 'home';
+      const target = ev && ev.target;
+      const ledgerList = document.getElementById('v303-ledger-list');
+      const isDesktopWide = document.body.classList.contains('v30-web-wide') && window.innerWidth >= 960;
+
+      if (activeTab !== 'home') {
+        document.body.classList.remove('ol-fab-hidden');
+        return;
+      }
+
+      const sumMount = document.getElementById('v303-sum-mount');
+      if (isDesktopWide && target === ledgerList && ledgerList) {
+        if (sumMount) sumMount.classList.toggle('ol-is-stuck', ledgerList.scrollTop > 4);
+        return;
+      }
+
+      const sc = boundScrollEl || detectScrollEl();
+      const y = getScrollTop(sc);
+      if (sumMount) sumMount.classList.toggle('ol-is-stuck', y > 4);
+
+      if (!isDesktopWide) {
+        const delta = y - lastScrollY;
+        if (y < 40) {
+          document.body.classList.remove('ol-fab-hidden');
+        } else if (delta > 8 && y > 80) {
+          document.body.classList.add('ol-fab-hidden');
+        } else if (delta < -6) {
+          document.body.classList.remove('ol-fab-hidden');
+        }
+        if (fabIdleTimer) clearTimeout(fabIdleTimer);
+        fabIdleTimer = setTimeout(() => {
+          document.body.classList.remove('ol-fab-hidden');
+        }, 950);
+      } else {
+        document.body.classList.remove('ol-fab-hidden');
+      }
+      lastScrollY = y;
+    }
+
+    function attachListeners(sc) {
+      if (boundScrollEl !== sc) {
+        if (boundScrollEl) boundScrollEl.removeEventListener('scroll', onScrollEvent);
+        boundScrollEl = sc;
+        boundScrollEl.addEventListener('scroll', onScrollEvent, { passive: true });
+      }
+      const ll = document.getElementById('v303-ledger-list');
+      if (ll && boundLedgerEl !== ll) {
+        if (boundLedgerEl) boundLedgerEl.removeEventListener('scroll', onScrollEvent);
+        boundLedgerEl = ll;
+        boundLedgerEl.addEventListener('scroll', onScrollEvent, { passive: true });
+      }
+    }
+
+    window.addEventListener('resize', queueSync, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(queueSync, 180), { passive: true });
+    window.__olSyncPinnedHomeOffsets = queueSync;
+
+    /* Reset FAB visibility when switching tabs */
+    if (App.UI && typeof App.UI.switchTab === 'function' && !App.UI._olPinTabHook) {
+      App.UI._olPinTabHook = true;
+      const origSwPin = App.UI.switchTab.bind(App.UI);
+      App.UI.switchTab = function (tab) {
+        document.body.classList.remove('ol-fab-hidden');
+        const res = origSwPin(tab);
+        setTimeout(queueSync, 60);
+        return res;
+      };
+    }
+
+    setTimeout(queueSync, 120);
+    setTimeout(queueSync, 600);
+  }
+
   App.Design = {
     setThemeMode: setDisplayThemeMode,
     applyDisplayState: applyFintechDisplayState,
@@ -7861,6 +8298,8 @@ window.App = window.App || {};
     openProfile: openProfileSubpage,
     syncNavLang: syncBottomNavLanguage,
     renderCalmHome: renderCalmHomeLedger,
+    isHomeWidgetEnabled,
+    syncPinnedOffsets: () => { if (typeof window.__olSyncPinnedHomeOffsets === 'function') window.__olSyncPinnedHomeOffsets(); },
     openAccountSettings: openAccountSettingsSubpage,
     openMonthlyReportCard: openMonthlyReportCardOverlay,
     openFeedback: openFeedbackModal,
@@ -7972,6 +8411,7 @@ window.App = window.App || {};
   document.addEventListener('DOMContentLoaded', () => {
     installMobileKeyboardGuard();
     installFintechOnboarding();
+    installPinnedHomeScrollEngine();
 
     if (App.UI && typeof App.UI.applyTheme === 'function') {
       const origApply = App.UI.applyTheme.bind(App.UI);

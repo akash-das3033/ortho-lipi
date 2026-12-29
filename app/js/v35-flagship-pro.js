@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.5.0 — Enterprise Flagship Pro Engine
+   Ortho Lipi v3.5.2 — Enterprise Flagship Pro Engine
    1. Speed Suite: bKash/Nagad/Bank SMS Paste Parser (Double-Entry Fee),
       1-Line Bangla/Banglish NLP + Voice Entry, Smart Forecast, Income Sorter
    2. True PC Desktop Software Layout: Fixed Left Sidebar + 2-Col Home,
@@ -254,7 +254,7 @@ window.App = window.App || {};
       alg: 'AES-256-GCM',
       kdf: 'PBKDF2-SHA256-120000',
       createdAt: new Date().toISOString(),
-      appVersion: window.APP_VERSION || '3.5.0',
+      appVersion: window.APP_VERSION || '3.5.2',
       salt: bytesToBase64(salt),
       iv: bytesToBase64(iv),
       checksum,
@@ -1313,7 +1313,7 @@ window.App = window.App || {};
         try {
           const dump = {};
           for (const st of DB().STORES) dump[st] = await DB().getAll(st);
-          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.0', data: dump }, pass);
+          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.2', data: dump }, pass);
           const content = JSON.stringify(envelope, null, 2);
           const fname = `OrthoLipi-E2EE-Vault-${todayISO()}.olvault`;
           if (U().downloadFile) U().downloadFile(fname, content, 'application/json');
@@ -2205,7 +2205,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
     }
     const activeTab = (S() && S().activeTab) || document.documentElement.getAttribute('data-active-tab') || 'home';
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const ver = window.APP_VERSION || '3.5.0';
+    const ver = window.APP_VERSION || '3.5.2';
 
     const items = [
       { id: 'home', ico: 'home', lbl: L('হোম', 'Home'), k: '1' },
@@ -2344,32 +2344,54 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
   function renderHomeForecastStrip() {
     const calm = document.getElementById('v303-calm-home');
     if (!calm) return;
+    const ledSec = document.getElementById('v308-ledger-section');
+    const searchWrap = ledSec ? ledSec.querySelector('.v303-search-wrap') : null;
+
     let slot = document.getElementById('v35-home-forecast-slot');
     if (!slot) {
       slot = document.createElement('div');
       slot.id = 'v35-home-forecast-slot';
-      const sumMount = document.getElementById('v303-sum-mount');
-      if (sumMount && sumMount.nextSibling) calm.insertBefore(slot, sumMount.nextSibling);
-      else calm.appendChild(slot);
     }
+    /* Always mount cleanly INSIDE #v308-ledger-section right ABOVE .v303-search-wrap */
+    if (ledSec && searchWrap) {
+      if (slot.parentNode !== ledSec || slot.nextElementSibling !== searchWrap) {
+        ledSec.insertBefore(slot, searchWrap);
+      }
+    } else if (ledSec) {
+      if (slot.parentNode !== ledSec) ledSec.insertBefore(slot, ledSec.firstChild);
+    } else if (slot.parentNode !== calm) {
+      calm.appendChild(slot);
+    }
+
+    const cleanHomeOn = document.documentElement.getAttribute('data-home-clean') === 'true';
+    const widgetOn = (App.Design && typeof App.Design.isHomeWidgetEnabled === 'function')
+      ? App.Design.isHomeWidgetEnabled('forecast')
+      : true;
+    if (cleanHomeOn || !widgetOn) {
+      slot.style.display = 'none';
+      slot.innerHTML = '';
+      if (typeof window.__olSyncPinnedHomeOffsets === 'function') requestAnimationFrame(() => window.__olSyncPinnedHomeOffsets());
+      return;
+    }
+    slot.style.display = '';
 
     const a = getCachedAnalytics();
     const isPriv = Boolean(S() && S().settings && S().settings.privacyMode);
     const tone = a.anomalies.length ? 'warn' : (a.projectedNet >= 0 ? 'ok' : 'err');
     const title = isPriv
-      ? L('স্মার্ট বাজেট ফোরকাস্ট (প্রাইভেসি অন)', 'Smart Budget Forecast (Private)')
+      ? L('স্মার্ট বাজেট ফোরকাস্ট (প্রাইভেসি অন)', 'Smart Forecast (Private)')
       : (a.projectedNet >= 0
         ? L(`মাস শেষে সম্ভাব্য উদ্বৃত্ত: ${fmtMoney(a.projectedNet)}`, `Month-end forecast: +${fmtMoney(a.projectedNet)}`)
-        : L(`সতর্কতা: মাস শেষে ${fmtMoney(Math.abs(a.projectedNet))} ঘাটতি হতে পারে`, `Alert: Projected ${fmtMoney(Math.abs(a.projectedNet))} deficit`));
+        : L(`সতর্কতা: মাস শেষে ঘাটতি ${fmtMoney(Math.abs(a.projectedNet))}`, `Alert: Projected deficit ${fmtMoney(Math.abs(a.projectedNet))}`));
     const sub = isPriv
-      ? L('দ্রুত এন্ট্রি বা SMS পার্স করতে ডানের বাটন চাপুন', 'Tap buttons to quick-add or parse SMS')
+      ? L('দ্রুত হিসাব বা SMS পার্স করতে বাটন চাপুন', 'Tap quick actions to log fast')
       : L(`দৈনিক সেফ লিমিট: ${fmtMoney(a.safeDaily)} · অ্যানোমালি: ${a.anomalies.length}টি`, `Safe daily: ${fmtMoney(a.safeDaily)} · Anomalies: ${a.anomalies.length}`);
 
     slot.innerHTML = `
       <div class="v35-forecast-bar">
-        <div class="v35-forecast-left" id="v35-fc-open" style="cursor:pointer;">
+        <div class="v35-forecast-left" id="v35-fc-open" role="button" tabindex="0">
           <span class="v35-fc-dot ${tone}">${svg('trend')}</span>
-          <div style="min-width:0;">
+          <div class="v35-fc-copy">
             <div class="v35-fc-title">${esc(title)}</div>
             <div class="v35-fc-sub">${esc(sub)}</div>
           </div>
@@ -2380,9 +2402,12 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
         </div>
       </div>
     `;
-    document.getElementById('v35-fc-open').onclick = () => openAnalyticsProModal();
-    document.getElementById('v35-fc-nlp').onclick = () => openQuickLineModal();
-    document.getElementById('v35-fc-sms').onclick = () => openSmsParserModal();
+    const fcOpen = document.getElementById('v35-fc-open');
+    const fcNlp = document.getElementById('v35-fc-nlp');
+    const fcSms = document.getElementById('v35-fc-sms');
+    if (fcOpen) fcOpen.onclick = () => openAnalyticsProModal();
+    if (fcNlp) fcNlp.onclick = () => openQuickLineModal();
+    if (fcSms) fcSms.onclick = () => openSmsParserModal();
   }
 
   function injectFlagshipToolsSection() {
@@ -2525,7 +2550,8 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
     openMfsCashOut: openMfsCashOutModal,
     exportMessPortal: exportMessReadOnlyPortal,
     syncWidget: syncAndroidNativeWidget,
-    refreshSidebar: ensureDesktopSidebar
+    refreshSidebar: ensureDesktopSidebar,
+    refreshForecast: renderHomeForecastStrip
   };
 
   document.addEventListener('DOMContentLoaded', () => {
