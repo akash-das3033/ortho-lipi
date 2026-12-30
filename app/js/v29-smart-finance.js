@@ -641,7 +641,7 @@ window.App = window.App || {};
       .filter((cid) => prevCat[cid] > 0)
       .map((cid) => {
         const diffPct = Math.round(((curCat[cid] - prevCat[cid]) / prevCat[cid]) * 100);
-        return { name: S().getCategory(cid).name, cur: curCat[cid], prev: prevCat[cid], diffPct };
+        return { name: (S().getCategory(cid) || {}).name || 'অন্যান্য', cur: curCat[cid], prev: prevCat[cid], diffPct };
       })
       .sort((a, b) => Math.abs(b.diffPct) - Math.abs(a.diffPct))
       .slice(0, 4);
@@ -917,7 +917,7 @@ window.App = window.App || {};
           <div class="tx-item" style="padding:8px 10px;cursor:default;">
             <div class="tx-info">
               <div class="tx-title">${U().formatDateBn(l.date)}</div>
-              <div class="tx-meta">${U().escapeHtml(l.note || 'কিস্তি পরিশোধ')}${l.walletId && S().getWallet && S().getWallet(l.walletId) ? ' • ' + U().escapeHtml(S().getWallet(l.walletId).name) : ''} • এরপর বাকি: ${U().formatMoneyVisible(l.remainingAfter ?? 0)}</div>
+              <div class="tx-meta">${U().escapeHtml(l.note || 'কিস্তি পরিশোধ')}${l.walletId && S().getWallet && S().getWallet(l.walletId) ? ' • ' + U().escapeHtml(((S().getWallet(l.walletId) || {}).name || '')) : ''} • এরপর বাকি: ${U().formatMoneyVisible(l.remainingAfter ?? 0)}</div>
             </div>
             <strong style="color:${isRec ? 'var(--income)' : 'var(--expense)'};">${isRec ? '+' : '-'}${U().formatMoneyVisible(l.amount)}</strong>
           </div>

@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.5.4 — Enterprise Flagship Pro Engine
+   Ortho Lipi v3.5.5 — Enterprise Flagship Pro Engine
    1. Speed Suite: bKash/Nagad/Bank SMS Paste Parser (Double-Entry Fee),
       1-Line Bangla/Banglish NLP + Voice Entry, Smart Forecast, Income Sorter
    2. True PC Desktop Software Layout: Fixed Left Sidebar + 2-Col Home,
@@ -254,7 +254,7 @@ window.App = window.App || {};
       alg: 'AES-256-GCM',
       kdf: 'PBKDF2-SHA256-120000',
       createdAt: new Date().toISOString(),
-      appVersion: window.APP_VERSION || '3.5.4',
+      appVersion: window.APP_VERSION || '3.5.5',
       salt: bytesToBase64(salt),
       iv: bytesToBase64(iv),
       checksum,
@@ -1313,7 +1313,7 @@ window.App = window.App || {};
         try {
           const dump = {};
           for (const st of DB().STORES) dump[st] = await DB().getAll(st);
-          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.4', data: dump }, pass);
+          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.5', data: dump }, pass);
           const content = JSON.stringify(envelope, null, 2);
           const fname = `OrthoLipi-E2EE-Vault-${todayISO()}.olvault`;
           if (U().downloadFile) U().downloadFile(fname, content, 'application/json');
@@ -2205,7 +2205,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
     }
     const activeTab = (S() && S().activeTab) || document.documentElement.getAttribute('data-active-tab') || 'home';
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const ver = window.APP_VERSION || '3.5.4';
+    const ver = window.APP_VERSION || '3.5.5';
 
     const items = [
       { id: 'home', ico: 'home', lbl: L('হোম', 'Home'), k: '1' },

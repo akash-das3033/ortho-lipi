@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.4';
+  const WHATS_NEW_VER = '3.5.5';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.4');
+        : (window.APP_VERSION || '3.5.5');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
+        ico: 'shieldCheck',
+        title: L('স্ট্যাটাস বার, কিবোর্ড ও স্প্ল্যাশ স্ক্রিন জিরো-ওভারল্যাপ ফিক্স', 'Zero-Overlap StatusBar, Keyboard & Splash Fixes'),
+        desc: L('কিবোর্ড খুললে মডাল আর স্ট্যাটাস বারে ঢুকবে না, প্রোফাইল/সেটিংস সাব-পেজ হেডার নিখুঁত সেফ-এরিয়া পাবে এবং স্প্ল্যাশে পুরোনো বার ফ্ল্যাশ করবে না।', 'Fixed keyboard modal & sub-page header collisions with Android StatusBar, plus eliminated splash screen overlay flicker.')
+      },
+      {
         ico: 'sparkles',
-        title: L('এক্সিকিউটিভ ফিনটেক টপ-বার ও ভাসমান সারাংশ কার্ড', 'Executive Top-Bar & Floating Vault Card'),
-        desc: L('আলাদা কমপ্যাক্ট মিডনাইট নেভি/অরোরা এজ-টু-এজ টপ-বার এবং নিচে পরিচ্ছন্ন এলিভেটেড পোর্সেলিন/অবসিডিয়ান সারাংশ কার্ড—কোনো স্ক্রল-লিক ছাড়াই।', 'Compact Midnight Navy/Aurora edge-to-edge top bar paired with an elevated Porcelain/Obsidian summary card and zero scroll-peek.')
+        title: L('হিসাব (Records) ও মেস ম্যানেজার সম্পূর্ণ পলিশ ও i18n ফিক্স', 'Records & Mess Manager Polish + Full i18n Fix'),
+        desc: L('হিসাব ট্যাবে ল্যাগ-মুক্ত স্মুথ সার্চ ও নীল ফোকাস রিং, মেসে ২-লাইন হেডার (কাটা তারিখ/চিপ ফিক্স) এবং ইংরেজি মোডে সব ক্যাটাগরি ও বারের সঠিক অনুবাদ।', 'Smooth flicker-free Records search, 2-row Mess header (zero truncated dates/chips), and complete English translations.')
       },
       {
         ico: 'bolt',
-        title: L('স্মার্ট তুলনামূলক ব্যাজ (২.৪×) ও ব্যয়-সঞ্চয় মিটার', 'Smart Multiplier Chips (2.4×) & Spend/Save Meter'),
-        desc: L('১০০%-এর বেশি হলে বিভ্রান্তিকর ১৪১%/২১৪%-এর বদলে পরিষ্কার ২.৪×/৩.১× মাল্টিপ্লায়ার এবং নিচে ১০০%-এর ভেতরে ব্যয় ও সঞ্চয়ের স্পষ্ট অনুপাত।', 'Replaces confusing >99% jumps with clean 2.4× multipliers and adds a crisp spent vs saved ratio bar.')
-      },
-      {
-        ico: 'shieldCheck',
-        title: L('প্রিমিয়াম ফিনটেক সার্চ পিল ও মিনিমাল লেজার কার্ড', 'Refined Search Pill & Minimal Ledger Cards'),
-        desc: L('সার্চ বক্সের লাল ফোকাস বর্ডার সরিয়ে মসৃণ গ্লাস-ফোকাস সার্চ পিল, নিউট্রাল স্লেট ফিল্টার চিপ এবং আরও পরিচ্ছন্ন লেনদেন কার্ড।', 'Fixed inner red focus outline with a sleek fintech search pill, balanced slate filter chips, and crisp minimalist transaction cards.')
+        title: L('টোস্ট পজিশন, -৳ রিডেবিলিটি ও হাই-কনট্রাস্ট আপডেট বাটন', 'Toast Position, Clear -৳ Numerals & Update Button'),
+        desc: L('টোস্ট নোটিফিকেশন + বাটনের ওপরে পরিষ্কার দেখাবে, -৳ অঙ্ক আরও স্পষ্ট হবে এবং সেটিংসের আপডেট চেক বাটন হাই-কনট্রাস্ট করা হয়েছে।', 'Lifted toast above FAB, improved currency symbol clarity, and upgraded the Settings Check Update button contrast.')
       }
     ];
 
@@ -4768,7 +4768,7 @@ window.App = window.App || {};
         position: fixed;
         left: 14px;
         right: 14px;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 144px);
         z-index: 995;
         background: #1e293b;
         color: #f8fafc;
@@ -5712,7 +5712,9 @@ window.App = window.App || {};
               const catBadge = resolveTxCatBadge(t, catName);
               const badgeSvg = EXTRA_SVG_PATHS[catBadge.ico] || dotSvg;
               const isPrivRow = Boolean(S() && S().settings && S().settings.privacyMode);
-              const amtDisplay = isPrivRow ? fmtAmt(t.amount) : `${isInc ? '+' : (isTrf ? '' : '-')}${fmtAmt(t.amount)}`;
+              const amtDisplayHtml = isPrivRow
+                ? esc(fmtAmt(t.amount))
+                : `${isInc ? '+' : (isTrf ? '' : '-')}<span class="v355-cur-sym">${esc(getCurrencySym())}</span>${esc(fmtPlainNum(t.amount, false))}`;
 
               return `
                 <div class="v303-swipe-item" data-swipe-id="${esc(t.id)}">
@@ -5730,7 +5732,7 @@ window.App = window.App || {};
                       </div>
                     </div>
                     <div class="v303-tx-right">
-                      <div class="v303-tx-amt ${amtCls}">${esc(amtDisplay)}</div>
+                      <div class="v303-tx-amt ${amtCls}">${amtDisplayHtml}</div>
                       <span class="v303-cat-pill">${esc(catName)}</span>
                     </div>
                     <button type="button" class="v303-tx-more" data-tx-more="${esc(t.id)}" aria-label="Options">
@@ -7050,8 +7052,9 @@ window.App = window.App || {};
         #modal-overlay:not(.hidden) {
           align-items: flex-end !important;
           justify-content: center !important;
-          padding: 0 !important;
-          background: rgba(15, 23, 42, 0.45) !important;
+          padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 10px) 0 0 0 !important;
+          box-sizing: border-box !important;
+          background: rgba(15, 23, 42, 0.48) !important;
         }
         #modal-overlay:not(.hidden) > .modal,
         #modal-overlay:not(.hidden) > .modal-content,
@@ -7062,7 +7065,7 @@ window.App = window.App || {};
           max-width: 100% !important;
           margin: 0 !important;
           border-radius: 22px 22px 0 0 !important;
-          max-height: 90dvh !important;
+          max-height: 100% !important;
           display: flex !important;
           flex-direction: column !important;
           overflow: hidden !important;
@@ -7078,9 +7081,10 @@ window.App = window.App || {};
         }
         body.v30-kb-open #modal-overlay:not(.hidden) {
           align-items: flex-end !important;
+          padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 10px) 0 var(--v30-kb-inset, 0px) 0 !important;
         }
         body.v30-kb-open #modal-overlay:not(.hidden) > div {
-          max-height: 92dvh !important;
+          max-height: 100% !important;
         }
       }
 
@@ -8125,7 +8129,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.4');
+      : (window.APP_VERSION || '3.5.5');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

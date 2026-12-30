@@ -720,17 +720,21 @@ window.App = window.App || {};
         : `রেট: <strong style="color:var(--primary);">${money(calc.mealRate)}</strong> • ক্যাশ: <strong style="color:${calc.cashInHand >= 0 ? 'var(--income)' : 'var(--expense)'};">${money(calc.cashInHand)}</strong>`;
 
       const html = `
-        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 10px;margin-bottom:10px;">
-          <div style="min-width:0;cursor:pointer;flex:1;" onclick="App.Mess.openMessSwitcher()">
-            <div style="font-weight:700;font-size:0.94rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;padding:10px 11px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div style="min-width:0;cursor:pointer;flex:1;font-weight:700;font-size:0.96rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" onclick="App.Mess.openMessSwitcher()">
               ${locked ? '🔒 ' : ''}${U().escapeHtml(mState.config.messName || 'আমার মেস')} ▾
             </div>
-            <div class="setting-sub">${headerRateTxt}</div>
+            <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+              <button type="button" class="btn ${mState.guestLock ? 'btn-danger' : 'btn-secondary'} btn-sm" style="padding:4px 8px;min-height:32px;" title="শুধু মেস লক মোড" onclick="App.Mess.toggleGuestLock()">${SVG.lock}</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px;min-height:32px;" title="প্রাইভেসি" onclick="App.Mess.togglePrivacy()">${mState.privacy ? SVG.eyeOff : SVG.eye}</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 9px;min-height:32px;" title="প্রো টুলস" onclick="App.Mess.openProTools()">⋮</button>
+            </div>
           </div>
-          <input type="month" class="form-control" value="${mState.monthKey}" onchange="App.Mess.setMonth(this.value)" style="max-width:118px;min-height:34px;padding:3px 5px;font-size:0.76rem;font-weight:600;" />
-          <button type="button" class="btn ${mState.guestLock ? 'btn-danger' : 'btn-secondary'} btn-sm" style="padding:4px 7px;min-height:34px;" title="শুধু মেস লক মোড" onclick="App.Mess.toggleGuestLock()">${SVG.lock}</button>
-          <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 7px;min-height:34px;" title="প্রাইভেসি" onclick="App.Mess.togglePrivacy()">${mState.privacy ? SVG.eyeOff : SVG.eye}</button>
-          <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px;min-height:34px;" title="প্রো টুলস" onclick="App.Mess.openProTools()">⋮</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div class="setting-sub" style="white-space:nowrap;font-size:0.79rem;">${headerRateTxt}</div>
+            <input type="month" class="form-control" value="${mState.monthKey}" onchange="App.Mess.setMonth(this.value)" style="width:auto;min-width:154px;max-width:180px;min-height:34px;padding:4px 8px;font-size:0.8rem;font-weight:600;flex-shrink:0;" />
+          </div>
         </div>
 
         ${mState.guestLock ? `<div class="card" style="padding:6px 10px;margin-bottom:8px;background:var(--expense-bg);border-color:var(--expense);font-size:0.76rem;display:flex;justify-content:space-between;align-items:center;"><span>🛡️ <strong>শুধু মেস মোড চালু</strong> (ব্যক্তিগত হিসাব লক)</span><button type="button" class="section-action" style="font-size:0.74rem;color:var(--expense);" onclick="App.Mess.promptGuestUnlock()">আনলক</button></div>` : ''}
@@ -1195,7 +1199,7 @@ window.App = window.App || {};
             ['meal', 'মিল বাজার'],
             ['common', 'অন্যান্য'],
             ['specific', 'নির্দিষ্ট'],
-            ['credit', `বাকি (${U().toDigits(calc.monthBazar.filter((x) => x.isCredit && !x.creditPaid).length)})`]
+            ['credit', `${(S().settings && S().settings.appLang === 'en') ? 'Due' : 'দোকান বাকি'} (${U().toDigits(calc.monthBazar.filter((x) => x.isCredit && !x.creditPaid).length)})`]
           ].map(([k, lbl]) => `<button type="button" class="chip ${mState.bazarFilter === k ? 'active' : ''}" onclick="App.Mess.setBazarFilter('${k}')">${lbl}</button>`).join('')}
         </div>
 
@@ -1401,10 +1405,11 @@ window.App = window.App || {};
           </div>
           <div id="mbz-receipt-pv">${pendingReceipt ? `<img src="${pendingReceipt}" style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />` : ''}</div>
 
-          <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.83rem;">
-            <input type="checkbox" id="mbz-credit" ${existing && existing.isCredit ? 'checked' : ''} /> 🏪 দোকান বাকি (খরচে ধরবে কিন্তু এখন ক্যাশ থেকে কাটবে না)
+          <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:0.82rem;line-height:1.35;">
+            <input type="checkbox" id="mbz-credit" style="margin-top:3px;flex-shrink:0;" ${existing && existing.isCredit ? 'checked' : ''} />
+            <span>${(S().settings && S().settings.appLang === 'en') ? 'Shop Credit / Due (counts in expense, not deducted from cash yet)' : 'দোকান বাকি (খরচে ধরবে কিন্তু এখন ক্যাশ থেকে কাটবে না)'}</span>
           </label>
-          ${!existing ? `<label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.83rem;"><input type="checkbox" id="mbz-auto-dep" /> নিজ পকেট থেকে দিলে জমা হিসেবে অটো যুক্ত করুন</label>` : ''}
+          ${!existing ? `<label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:12px;font-size:0.82rem;line-height:1.35;"><input type="checkbox" id="mbz-auto-dep" style="margin-top:3px;flex-shrink:0;" /><span>${(S().settings && S().settings.appLang === 'en') ? 'Paid from own pocket — auto-add as member deposit' : 'নিজ পকেট থেকে দিলে জমা হিসেবে অটো যুক্ত করুন'}</span></label>` : ''}
           <button type="submit" class="btn btn-primary btn-block">খরচ সেভ করুন</button>
         </form>
       `);

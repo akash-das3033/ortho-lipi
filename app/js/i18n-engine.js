@@ -2015,6 +2015,134 @@ window.App = window.App || {};
      ======================================================= */
   const RAW_PHRASES = [
   [
+    "দোকান বাকি (খরচে ধরবে কিন্তু এখন ক্যাশ থেকে কাটবে না)",
+    "Shop Credit (counts in expense, not deducted from cash yet)"
+  ],
+  [
+    "নিজ পকেট থেকে দিলে জমা হিসেবে অটো যুক্ত করুন",
+    "Paid from own pocket — auto-add as member deposit"
+  ],
+  [
+    "পরিবার থেকে প্রাপ্ত",
+    "Family Support"
+  ],
+  [
+    "মোবাইল ও ইন্টারনেট",
+    "Mobile & Internet"
+  ],
+  [
+    "বাসা ভাড়া ও বিল",
+    "Rent & Bills"
+  ],
+  [
+    "বেতন / টিউশনি",
+    "Salary / Tuition"
+  ],
+  [
+    "খাবার ও বাজার",
+    "Food & Grocery"
+  ],
+  [
+    "বোনাস / উপহার",
+    "Bonus / Gift"
+  ],
+  [
+    "ওয়ালেট ট্রান্সফার",
+    "Wallet Transfer"
+  ],
+  [
+    "অন্যান্য ব্যয়",
+    "Other Expense"
+  ],
+  [
+    "অন্যান্য আয়",
+    "Other Income"
+  ],
+  [
+    "দোকান বাকি",
+    "Shop Credit"
+  ],
+  [
+    "নগদ টাকা",
+    "Cash"
+  ],
+  [
+    "যাতায়াত",
+    "Transport"
+  ],
+  [
+    "কেনাকাটা",
+    "Shopping"
+  ],
+  [
+    "পড়াশোনা",
+    "Education"
+  ],
+  [
+    "চিকিৎসা",
+    "Medical"
+  ],
+  [
+    "বৃহস্পতিবার",
+    "Thursday"
+  ],
+  [
+    "মঙ্গলবার",
+    "Tuesday"
+  ],
+  [
+    "রবিবার",
+    "Sunday"
+  ],
+  [
+    "সোমবার",
+    "Monday"
+  ],
+  [
+    "বুধবার",
+    "Wednesday"
+  ],
+  [
+    "শুক্রবার",
+    "Friday"
+  ],
+  [
+    "শনিবার",
+    "Saturday"
+  ],
+  [
+    "ব্যবসা",
+    "Business"
+  ],
+  [
+    "বিকাশ",
+    "bKash"
+  ],
+  [
+    "রকেট",
+    "Rocket"
+  ],
+  [
+    "উপায়",
+    "Upay"
+  ],
+  [
+    "ব্যাংক",
+    "Bank"
+  ],
+  [
+    "নগদ",
+    "Nagad"
+  ],
+  [
+    "ক্যাশ",
+    "Cash"
+  ],
+  [
+    "মেস",
+    "Mess"
+  ],
+  [
     "মাসিক সামারি ছবি কার্ড বানান (হোয়াটসঅ্যাপ শেয়ার)",
     "Create Monthly Summary Card (PNG)"
   ],
@@ -3048,7 +3176,7 @@ window.App = window.App || {};
   ]
 ];
 
-  const COMPILED_PHRASES = RAW_PHRASES.map(([bn, en]) => {
+  const COMPILED_PHRASES = [...RAW_PHRASES].sort((a, b) => b[0].length - a[0].length).map(([bn, en]) => {
     const startsBn = /^[\u0980-\u09FF]/.test(bn);
     const endsBn = /[\u0980-\u09FF]$/.test(bn);
     const left = startsBn ? '(^|[^\u0980-\u09FF])' : '()';
@@ -3060,6 +3188,8 @@ window.App = window.App || {};
      4. GRAMMAR-SAFE DYNAMIC SENTENCE & PLURAL RULES
      ======================================================= */
   const REGEX_RULES = [
+    [/^নিট \((\d+)টি\)$/, (_, n) => `Net (${n})`],
+    [/^সর্বমোট \((\d+)\)$/, (_, n) => `Total (${n})`],
     [/^আরও দেখুন \(আরও (\d+)টি লেনদেন বাকি\)$/, (_, n) => `Load More (${n} more)`],
     [/^হাজিরা সেভ: উপস্থিত (\d+) জন, অনুপস্থিত (\d+) জন$/, (_, p, a) => `Attendance saved: ${p} present, ${a} absent`],
     [/^(\d+) মিনিটের ক্লাস সেভ হয়েছে!$/, (_, n) => `${n}-min class saved!`],

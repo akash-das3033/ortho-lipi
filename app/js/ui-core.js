@@ -656,7 +656,7 @@ window.App = window.App || {};
       const receiptBadge = tx.receiptImage ? `<span title="রিসিট ছবি আছে" style="color:var(--primary);">${IC().render('svg:camera', 'ui-svg ui-svg-sm')}</span>` : '';
 
       const itemHtml = `
-        <div class="tx-item" data-tx-id="${tx.id}" onclick="App.UI.openTransactionModal('${tx.id}')">
+        <div class="tx-item" data-tx-id="${U().escapeHtml(tx.id)}" onclick="App.UI.openTransactionModal('${U().escapeHtml(tx.id)}')">
           <div class="tx-icon ${tx.type}">${iconHtml}</div>
           <div class="tx-info">
             <div class="tx-title">${U().escapeHtml(title)} ${receiptBadge}</div>

@@ -895,7 +895,7 @@ window.App = window.App || {};
         <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:10px;" onclick="App.ToolsSuite.openVaultModal('receipts')">‹ গ্যালারিতে ফিরুন</button>
         <img src="${t.receiptImage}" style="width:100%;border-radius:12px;border:1px solid var(--border);margin-bottom:10px;" />
         <div class="card" style="padding:10px;font-size:0.86rem;">
-          <strong>${U().escapeHtml(t.note || S().getCategory(t.categoryId).name)}</strong>
+          <strong>${U().escapeHtml(t.note || ((S().getCategory(t.categoryId) || {}).name || 'অন্যান্য'))}</strong>
           <div class="setting-sub">${U().formatDateBn(t.date)} • ${U().formatMoneyVisible(t.amount)}</div>
         </div>
         <button type="button" class="btn btn-primary btn-sm btn-block" onclick="App.UI.openTransactionModal('${t.id}')">মূল লেনদেন এডিট করুন</button>
@@ -1265,7 +1265,7 @@ window.App = window.App || {};
           ctx.fillStyle = '#fca5a5'; ctx.font = `700 22px ${FONT}`;
           ctx.fillText('সর্বোচ্চ একক খরচ:', 102, 976);
           ctx.fillStyle = '#ffffff'; ctx.font = `700 30px ${FONT}`;
-          ctx.fillText(`${(biggestTx.note || S().getCategory(biggestTx.categoryId).name).slice(0, 22)} — ${U().formatMoneyVisible(biggestTx.amount)}`, 102, 1028);
+          ctx.fillText(`${(biggestTx.note || ((S().getCategory(biggestTx.categoryId) || {}).name || 'অন্যান্য')).slice(0, 22)} — ${U().formatMoneyVisible(biggestTx.amount)}`, 102, 1028);
         }
       } else if (recapState.card === 2) {
         ctx.fillStyle = '#fde68a'; ctx.font = `700 30px ${FONT}`;

@@ -739,10 +739,10 @@ window.App = window.App || {};
 
     const typeLabels = { income: 'আয়', expense: 'ব্যয়', transfer: 'ট্রান্সফার' };
     allTx.forEach((t, idx) => {
-      const cat = t.type === 'transfer' ? 'ওয়ালেট ট্রান্সফার' : S().getCategory(t.categoryId).name;
+      const cat = t.type === 'transfer' ? 'ওয়ালেট ট্রান্সফার' : ((S().getCategory(t.categoryId) || {}).name || 'অন্যান্য');
       const wal = t.type === 'transfer'
-        ? `${S().getWallet(t.walletId).name} → ${S().getWallet(t.toWalletId).name}`
-        : S().getWallet(t.walletId).name;
+        ? `${(S().getWallet(t.walletId) || {}).name || ''} → ${(S().getWallet(t.toWalletId) || {}).name || ''}`
+        : ((S().getWallet(t.walletId) || {}).name || '');
       const desc = t.note ? `${cat} — ${t.note}` : cat;
 
       ctx.font = `500 22px ${FONT}`;
@@ -1059,8 +1059,8 @@ window.App = window.App || {};
 
     if (scope === 'all' || scope === 'tx') {
       const txHits = S().getAccountTransactions().filter((t) => {
-        const cat = S().getCategory(t.categoryId).name;
-        const wal = S().getWallet(t.walletId).name;
+        const cat = (S().getCategory(t.categoryId) || {}).name || 'অন্যান্য';
+        const wal = (S().getWallet(t.walletId) || {}).name || '';
         const tags = App.Premium ? App.Premium.getTxTags(t).join(' ') : '';
         return normSearch(`${t.note || ''} ${cat} ${wal} ${tags} ${t.amount} ${t.date}`).includes(q);
       }).slice(0, 12);
@@ -1071,7 +1071,7 @@ window.App = window.App || {};
             ${txHits.map((t) => {
               const cat = S().getCategory(t.categoryId);
               const sign = t.type === 'income' ? '+' : t.type === 'expense' ? '-' : '';
-              return `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('tx','${t.id}')">
+              return `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('tx','${U().escapeHtml(t.id)}')">
                 <div class="tx-icon ${t.type}">${IC().render(cat.icon)}</div>
                 <div class="tx-info"><div class="tx-title">${highlightMatch(t.note || cat.name, rawQ)}</div><div class="tx-meta">${highlightMatch(cat.name, rawQ)} • ${U().formatDateBn(t.date)}</div></div>
                 <div class="tx-amount ${t.type}">${sign}${U().formatMoney(t.amount)}</div>
@@ -1088,7 +1088,7 @@ window.App = window.App || {};
         sections.push(`
           <div class="us-section-lbl"><span>টিউশন শিক্ষার্থী</span><span>${stHits.length} জন</span></div>
           <div class="tx-list">
-            ${stHits.map((st) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('tuition','${st.id}')">
+            ${stHits.map((st) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('tuition','${U().escapeHtml(st.id)}')">
               <div class="tx-icon transfer">🎓</div>
               <div class="tx-info"><div class="tx-title">${highlightMatch(st.name, rawQ)}</div><div class="tx-meta">${highlightMatch(st.batchName || 'টিউশন', rawQ)} • ${U().formatMoneyVisible(st.monthlyFee || 0)}</div></div>
               <span class="badge badge-primary">খুলুন</span>
@@ -1105,8 +1105,8 @@ window.App = window.App || {};
         sections.push(`
           <div class="us-section-lbl"><span>মেস ম্যানেজার</span><span>${memHits.length + bzHits.length}টি</span></div>
           <div class="tx-list">
-            ${memHits.map((m) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('mess_members','${m.id}')"><div class="tx-icon income">🍽️</div><div class="tx-info"><div class="tx-title">${highlightMatch(m.name, rawQ)}</div><div class="tx-meta">মেস সদস্য</div></div></div>`).join('')}
-            ${bzHits.map((b) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('mess_bazar','${b.id}')"><div class="tx-icon expense">🛒</div><div class="tx-info"><div class="tx-title">মেস বাজার • ${highlightMatch(b.buyerName || 'ম্যানেজার', rawQ)}</div><div class="tx-meta">${U().formatDateBn(b.date)} • ${U().formatMoneyVisible(b.amount)}</div></div></div>`).join('')}
+            ${memHits.map((m) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('mess_members','${U().escapeHtml(m.id)}')"><div class="tx-icon income">🍽️</div><div class="tx-info"><div class="tx-title">${highlightMatch(m.name, rawQ)}</div><div class="tx-meta">মেস সদস্য</div></div></div>`).join('')}
+            ${bzHits.map((b) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('mess_bazar','${U().escapeHtml(b.id)}')"><div class="tx-icon expense">🛒</div><div class="tx-info"><div class="tx-title">মেস বাজার • ${highlightMatch(b.buyerName || 'ম্যানেজার', rawQ)}</div><div class="tx-meta">${U().formatDateBn(b.date)} • ${U().formatMoneyVisible(b.amount)}</div></div></div>`).join('')}
           </div>
         `);
       }
@@ -1118,7 +1118,7 @@ window.App = window.App || {};
         sections.push(`
           <div class="us-section-lbl"><span>দেনা-পাওনা</span><span>${debtHits.length}টি</span></div>
           <div class="tx-list">
-            ${debtHits.map((d) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('debt','${d.id}')">
+            ${debtHits.map((d) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('debt','${U().escapeHtml(d.id)}')">
               <div class="tx-icon ${d.type === 'receivable' ? 'income' : 'expense'}">${IC().render('svg:debt')}</div>
               <div class="tx-info"><div class="tx-title">${highlightMatch(d.personName, rawQ)}</div><div class="tx-meta">${d.type === 'receivable' ? 'পাওনা' : 'দেনা'}</div></div>
               <div class="tx-amount ${d.type === 'receivable' ? 'income' : 'expense'}">${U().formatMoney(d.amount)}</div>
@@ -1135,8 +1135,8 @@ window.App = window.App || {};
         sections.push(`
           <div class="us-section-lbl"><span>নোট ও টাস্ক</span><span>${noteHits.length + taskHits.length}টি</span></div>
           <div class="tx-list">
-            ${noteHits.map((n) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('note','${n.id}')"><div class="tx-icon transfer">${IC().render('svg:note')}</div><div class="tx-info"><div class="tx-title">${highlightMatch(n.title, rawQ)}</div><div class="tx-meta">${highlightMatch((n.content || '').slice(0, 55), rawQ)}</div></div></div>`).join('')}
-            ${taskHits.map((t) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('task','${t.id}')"><div class="tx-icon income">${IC().render('svg:task')}</div><div class="tx-info"><div class="tx-title">${highlightMatch(t.title, rawQ)}</div><div class="tx-meta">${t.completed ? 'সম্পন্ন' : 'বাকি'}</div></div></div>`).join('')}
+            ${noteHits.map((n) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('note','${U().escapeHtml(n.id)}')"><div class="tx-icon transfer">${IC().render('svg:note')}</div><div class="tx-info"><div class="tx-title">${highlightMatch(n.title, rawQ)}</div><div class="tx-meta">${highlightMatch((n.content || '').slice(0, 55), rawQ)}</div></div></div>`).join('')}
+            ${taskHits.map((t) => `<div class="tx-item" style="padding:9px 11px;" onclick="App.V28.openSearchResult('task','${U().escapeHtml(t.id)}')"><div class="tx-icon income">${IC().render('svg:task')}</div><div class="tx-info"><div class="tx-title">${highlightMatch(t.title, rawQ)}</div><div class="tx-meta">${t.completed ? 'সম্পন্ন' : 'বাকি'}</div></div></div>`).join('')}
           </div>
         `);
       }

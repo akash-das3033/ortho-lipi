@@ -1277,7 +1277,7 @@ window.App = window.App || {};
       name: info.name,
       type: info.type,
       platform: info.platform,
-      appVersion: window.APP_VERSION || '3.5.4',
+      appVersion: window.APP_VERSION || '3.5.5',
       signedInAt: (userSession && userSession.signedInAt) || Date.now(),
       lastSeenAt: Date.now()
     };
@@ -1948,7 +1948,7 @@ window.App = window.App || {};
     return {
       app: 'HisabPro',
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      appVersion: window.APP_VERSION || '3.5.4',
+      appVersion: window.APP_VERSION || '3.5.5',
       updatedAt: Date.now(),
       deviceId: getDeviceId(),
       totalItems,

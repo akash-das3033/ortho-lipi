@@ -179,10 +179,10 @@ window.App = window.App || {};
     const typeMap = { income: 'আয়', expense: 'ব্যয়', transfer: 'ট্রান্সফার' };
 
     const rows = txList.map((t) => {
-      const cat = t.type === 'transfer' ? 'ওয়ালেট ট্রান্সফার' : S().getCategory(t.categoryId).name;
+      const cat = t.type === 'transfer' ? 'ওয়ালেট ট্রান্সফার' : ((S().getCategory(t.categoryId) || {}).name || 'অন্যান্য');
       const wal = t.type === 'transfer'
-        ? `${S().getWallet(t.walletId).name} -> ${S().getWallet(t.toWalletId).name}`
-        : S().getWallet(t.walletId).name;
+        ? `${(S().getWallet(t.walletId) || {}).name || ''} -> ${(S().getWallet(t.toWalletId) || {}).name || ''}`
+        : ((S().getWallet(t.walletId) || {}).name || '');
       const tags = App.Premium ? App.Premium.getTxTags(t).join(' ') : '';
       return [t.date, typeMap[t.type] || t.type, cat, wal, U().safeNum(t.amount), t.note || '', tags]
         .map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',');
@@ -209,8 +209,8 @@ window.App = window.App || {};
         if (txFilter.dateTo && t.date > txFilter.dateTo) return false;
 
         if (q) {
-          const catName = S().getCategory(t.categoryId).name.toLowerCase();
-          const walName = S().getWallet(t.walletId).name.toLowerCase();
+          const catName = String((S().getCategory(t.categoryId) || {}).name || '').toLowerCase();
+          const walName = String((S().getWallet(t.walletId) || {}).name || '').toLowerCase();
           const note = (t.note || '').toLowerCase();
           const tags = (App.Premium ? App.Premium.getTxTags(t).join(' ') : '').toLowerCase();
           const amt = String(t.amount);
@@ -241,10 +241,13 @@ window.App = window.App || {};
       );
 
       el.innerHTML = `
-        <div class="card" style="padding:12px;">
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <input type="search" id="tx-search-input" class="form-control" placeholder="নোট, #ট্যাগ, ক্যাটাগরি বা টাকা খুঁজুন..." value="${U().escapeHtml(txFilter.search)}" style="min-height:40px;" />
-            <button type="button" id="tx-toggle-filter-btn" class="btn ${txFilter.showAdvanced || hasActiveFilters ? 'btn-primary' : 'btn-secondary'} btn-sm" style="flex-shrink:0;">ফিল্টার</button>
+        <div class="card v355-rec-toolbar" style="padding:12px;">
+          <div class="v355-rec-search-row">
+            <div class="v355-rec-search-pill">
+              ${IC().render('svg:search', 'ui-svg ui-svg-sm')}
+              <input type="search" id="tx-search-input" class="v355-rec-search-inp" autocomplete="off" placeholder="নোট, #ট্যাগ, ক্যাটাগরি বা টাকা খুঁজুন..." value="${U().escapeHtml(txFilter.search)}" />
+            </div>
+            <button type="button" id="tx-toggle-filter-btn" class="v355-rec-flt-btn ${txFilter.showAdvanced || hasActiveFilters ? 'is-on' : ''}">ফিল্টার</button>
           </div>
 
           <div class="chip-bar" style="padding-bottom:2px;">
@@ -295,15 +298,15 @@ window.App = window.App || {};
         <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:10px;">
           <div>
             <div class="setting-sub">আয়</div>
-            <div style="font-weight:700;color:var(--income);font-size:0.9rem;">${U().formatMoney(inc)}</div>
+            <div id="tx-sum-inc" style="font-weight:700;color:var(--income);font-size:0.9rem;">${U().formatMoney(inc)}</div>
           </div>
           <div>
             <div class="setting-sub">ব্যয়</div>
-            <div style="font-weight:700;color:var(--expense);font-size:0.9rem;">${U().formatMoney(exp)}</div>
+            <div id="tx-sum-exp" style="font-weight:700;color:var(--expense);font-size:0.9rem;">${U().formatMoney(exp)}</div>
           </div>
           <div>
-            <div class="setting-sub">নিট (${U().toDigits(filtered.length)}টি)</div>
-            <div style="font-weight:700;font-size:0.9rem;">${U().formatMoney(inc - exp)}</div>
+            <div id="tx-sum-cnt" class="setting-sub">নিট (${U().toDigits(filtered.length)}টি)</div>
+            <div id="tx-sum-net" style="font-weight:700;font-size:0.9rem;">${U().formatMoney(inc - exp)}</div>
           </div>
         </div>
 
@@ -318,15 +321,34 @@ window.App = window.App || {};
       `;
 
       const searchInput = document.getElementById('tx-search-input');
-      searchInput.oninput = (e) => {
-        txFilter.search = e.target.value;
-        this.renderTransactions();
-        const fresh = document.getElementById('tx-search-input');
-        if (fresh) {
-          fresh.focus();
-          fresh.setSelectionRange(fresh.value.length, fresh.value.length);
-        }
-      };
+      let txSearchTimer = null;
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          txFilter.search = e.target.value;
+          if (txSearchTimer) clearTimeout(txSearchTimer);
+          txSearchTimer = setTimeout(() => {
+            const listEl = document.getElementById('tx-filtered-list');
+            if (!listEl) return;
+            const flt = this.getFilteredTransactions();
+            let sInc = 0; let sExp = 0;
+            flt.forEach((t) => {
+              if (t.type === 'income') sInc += U().safeNum(t.amount);
+              if (t.type === 'expense') sExp += U().safeNum(t.amount);
+            });
+            const elI = document.getElementById('tx-sum-inc');
+            const elE = document.getElementById('tx-sum-exp');
+            const elN = document.getElementById('tx-sum-net');
+            const elC = document.getElementById('tx-sum-cnt');
+            if (elI) elI.textContent = U().formatMoney(sInc);
+            if (elE) elE.textContent = U().formatMoney(sExp);
+            if (elN) elN.textContent = U().formatMoney(sInc - sExp);
+            if (elC) elC.textContent = `নিট (${U().toDigits(flt.length)}টি)`;
+            listEl.innerHTML = flt.length
+              ? App.UI.renderDateGroupedTxList(flt)
+              : `<div class="card empty-state"><div class="empty-state-text">এই ফিল্টারে কোনো লেনদেন পাওয়া যায়নি।</div></div>`;
+          }, 75);
+        };
+      }
 
       document.getElementById('tx-toggle-filter-btn').onclick = () => {
         txFilter.showAdvanced = !txFilter.showAdvanced;

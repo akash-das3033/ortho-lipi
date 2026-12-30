@@ -549,7 +549,7 @@ window.App = window.App || {};
 
           <div class="form-group">
             <label class="form-label">গোপন রিকভারি প্রশ্ন (পিন ভুলে গেলে কাজে লাগবে)</label>
-            <input type="text" id="pin-rec-q" class="form-control" placeholder="যেমন: আমার প্রিয় রঙ কী?" value="${U().escapeHtml(S().settings.pinRecoveryQuestion || 'আমার প্রিয় রঙ কী?')}" required />
+            <input type="text" id="pin-rec-q" class="form-control" placeholder="${(S().settings && S().settings.appLang === 'en') ? 'e.g. What is my favorite color?' : 'যেমন: আমার প্রিয় রঙ কী?'}" value="${U().escapeHtml((S().settings && S().settings.appLang === 'en' && (!S().settings.pinRecoveryQuestion || S().settings.pinRecoveryQuestion === 'আমার প্রিয় রঙ কী?')) ? 'What is my favorite color?' : (S().settings.pinRecoveryQuestion || 'আমার প্রিয় রঙ কী?'))}" required />
           </div>
 
           <div class="form-group">

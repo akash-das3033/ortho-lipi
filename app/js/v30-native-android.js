@@ -657,7 +657,7 @@ window.App = window.App || {};
     } catch (_) {}
     const webVer = String(window.APP_VERSION || '').trim().replace(/^v/i, '');
     if (nativeVer) { cachedNativeVer = nativeVer; return nativeVer; }
-    return webVer || '3.5.4';
+    return webVer || '3.5.5';
   }
 
   /* Permanently purge any legacy PWA Service Worker & CacheStorage inside Android APK (100% data-safe) */
@@ -833,18 +833,25 @@ window.App = window.App || {};
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         margin-left: 0;
-        padding: 6px 12px;
+        padding: 7px 14px;
         border-radius: 999px;
-        border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
-        background: var(--surface, #ffffff);
-        color: var(--primary, #16a34a);
-        font-size: 0.76rem;
-        font-weight: 500;
+        border: 1px solid rgba(37, 99, 235, 0.34);
+        background: rgba(37, 99, 235, 0.11);
+        color: #1d4ed8;
+        font-size: 0.78rem;
+        font-weight: 700;
         white-space: nowrap;
         cursor: pointer;
+        transition: background 0.15s ease, transform 0.12s ease;
       }
+      html[data-theme="dark"] .v30-chk-upd-pill {
+        border-color: rgba(96, 165, 250, 0.42);
+        background: rgba(59, 130, 246, 0.18);
+        color: #93c5fd;
+      }
+      .v30-chk-upd-pill:active { transform: scale(0.96); }
     `;
     document.head.appendChild(st);
   }

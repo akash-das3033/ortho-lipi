@@ -954,8 +954,8 @@ window.App = window.App || {};
       const autoName = [
         deepState.query,
         deepState.minAmt ? `≥${deepState.minAmt}` : '',
-        deepState.walletId !== 'all' ? (S().getWallet(deepState.walletId).name || '') : '',
-        deepState.categoryId !== 'all' ? (S().getCategory(deepState.categoryId).name || '') : ''
+        deepState.walletId !== 'all' ? (((S().getWallet(deepState.walletId) || {}).name || '')) : '',
+        deepState.categoryId !== 'all' ? (((S().getCategory(deepState.categoryId) || {}).name || '')) : ''
       ].filter(Boolean).join(' · ') || L('কাস্টম ফিল্টার', 'Custom Filter');
       const list = [...getSettingArr('v30SavedFilters'), { id: U().uid('sf'), name: autoName.slice(0, 32), filter: { ...deepState } }];
       await S().saveSetting('v30SavedFilters', list.slice(-12));
