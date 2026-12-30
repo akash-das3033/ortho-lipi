@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/v30-collab-export.css" />
   <link rel="stylesheet" href="css/v30-pwa-perf.css" />
   <link rel="stylesheet" href="css/v35-flagship-pro.css" />
-  <script>window.APP_VERSION = '3.5.4';</script>
+  <script>window.APP_VERSION = '3.5.5';</script>
   <style>
     html[data-theme="dark"] body,
     html[data-theme="dark"] #splash-screen { background: #11151c !important; color: #e2e8f0 !important; }
@@ -44,6 +44,8 @@
     html[data-theme="dark"] #splash-screen { background: #0f172a !important; }
     html[data-theme="dark"][data-amoled="true"] body,
     html[data-theme="dark"][data-amoled="true"] #splash-screen { background: #000000 !important; }
+    #splash-screen, .splash-overlay { z-index: 10060 !important; }
+    #onboarding-screen, .onboarding-overlay { z-index: 10035 !important; }
   </style>
   <script>
     (function(){
