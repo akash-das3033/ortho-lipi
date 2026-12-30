@@ -263,7 +263,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+  padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 10px) 12px 10px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;

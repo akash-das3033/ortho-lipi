@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.5.4 — Executive Fintech Pro Stylesheet
+   Ortho Lipi v3.5.5 — Zero-Bug Executive Fintech Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -618,7 +618,9 @@ html[data-theme="dark"] #v30-ctx-topbar {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42) !important;
 }
 .v303-sub-header {
-  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 2px) !important;
+  min-height: calc(52px + max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px))) !important;
+  padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 8px) 12px 8px !important;
+  box-sizing: border-box !important;
   background: var(--ol-topbar-exec) !important;
   color: #ffffff !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -1463,4 +1465,165 @@ body.ol-fab-hidden .fab {
 html[data-home-clean="true"] #v308-slot-quickDock,
 html[data-home-clean="true"] #v353-type-filter-bar {
   display: none !important;
+}
+
+/* ---------------------------------------------------------
+   9. v3.5.5 GLOBAL ZERO-BUG POLISH (RECORDS, TOAST, SAFE-AREA, FOCUS)
+   --------------------------------------------------------- */
+/* Global calm fintech focus ring — eliminates harsh neon red outline on .form-control:focus */
+.form-control:focus,
+.form-control:focus-visible,
+select.form-control:focus,
+textarea.form-control:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13) !important;
+  outline: none !important;
+}
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-control:focus-visible {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18) !important;
+}
+
+/* Records Tab Sleek Search Pill & Filter Toggle */
+.v355-rec-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.v355-rec-search-pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.v355-rec-search-pill:focus-within {
+  background: var(--surface);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+}
+html[data-theme="dark"] .v355-rec-search-pill:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+.v355-rec-search-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.v355-rec-search-inp,
+.v355-rec-search-inp:focus,
+.v355-rec-search-inp:focus-visible {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0 none transparent !important;
+  outline: 0 none transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 500;
+  padding: 0;
+}
+.v355-rec-flt-btn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.v355-rec-flt-btn.is-on {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+html[data-theme="dark"] .v355-rec-flt-btn.is-on {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Harmonized Executive Slate active chips inside Records, Mess & Feedback (zero clipping/wrapping) */
+#view-transactions .chip-bar,
+.modal-body .chip-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 7px;
+  padding: 2px 1px 6px;
+  scrollbar-width: none;
+}
+#view-transactions .chip-bar::-webkit-scrollbar,
+.modal-body .chip-bar::-webkit-scrollbar {
+  display: none;
+}
+#view-transactions .chip,
+.modal-body .chip {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  min-height: 32px !important;
+  padding: 5px 12px !important;
+  font-size: 0.78rem !important;
+  border-radius: 10px !important;
+}
+#view-transactions .chip.active,
+.modal-body .chip.active {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] #view-transactions .chip.active,
+html[data-theme="dark"] .modal-body .chip.active {
+  background: #f1f5f9 !important;
+  border-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* Lift Toast cleanly ABOVE floating + FAB so FAB never covers notification text */
+#toast-container,
+.toast-container {
+  bottom: calc(var(--nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 86px) !important;
+  width: calc(100% - 28px) !important;
+  max-width: 400px !important;
+}
+
+/* Crystal-clear currency symbol weight so -৳50 never looks like -650 */
+.v355-cur-sym {
+  font-weight: 500;
+  font-size: 0.9em;
+  opacity: 0.88;
+  margin-right: 1.5px;
+}
+
+/* Safe-top protection on Confirm & Report Card overlays */
+#confirm-overlay,
+#v303-report-card-overlay {
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 14px) !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 960px) {
+  body.v30-web-wide #v303-undo-bar {
+    left: calc(244px + (100vw - 244px - 420px) / 2) !important;
+    right: auto !important;
+    width: 420px !important;
+    bottom: 24px !important;
+  }
 }

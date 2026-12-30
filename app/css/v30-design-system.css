@@ -621,6 +621,16 @@ a:focus-visible {
 }
 #pin-lock-screen {
   z-index: 10040 !important;
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 20px) !important;
+}
+#splash-screen,
+.splash-overlay {
+  z-index: 10060 !important;
+}
+#onboarding-screen,
+.onboarding-overlay {
+  z-index: 10035 !important;
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 18px) !important;
 }
 
 /* 15. Spacious Single-Line Top AppBar on Phones */
@@ -706,12 +716,13 @@ a:focus-visible {
 }
 body.v30-kb-open #modal-overlay {
   align-items: flex-start !important;
-  padding: 14px 10px calc(var(--v30-kb-inset) + 14px) !important;
+  padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 10px) 10px calc(var(--v30-kb-inset) + 14px) !important;
   overflow-y: auto !important;
+  box-sizing: border-box !important;
 }
 body.v30-kb-open #modal-sheet {
-  margin-top: 4px !important;
-  max-height: calc(100dvh - var(--v30-kb-inset) - 28px) !important;
+  margin-top: 0 !important;
+  max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) - var(--v30-kb-inset) - 24px) !important;
   border-radius: 18px !important;
 }
 body.v30-kb-open .modal-body {
@@ -720,7 +731,7 @@ body.v30-kb-open .modal-body {
 }
 body.v30-kb-open #onboarding-screen {
   align-items: flex-start !important;
-  padding-top: 16px !important;
+  padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 0px)) + 16px) !important;
   overflow-y: auto !important;
 }
 body.v30-kb-open .onboarding-card {
@@ -737,8 +748,8 @@ body.v30-kb-open .onboarding-card {
   .chip-bar { flex-wrap: wrap; row-gap: 6px; }
   .form-row { grid-template-columns: 1fr; }
 }
-html[data-font="xl"] .modal-sheet .btn,
-html[data-font="xl"] .chip { min-height: 42px; line-height: 1.3; white-space: normal; text-align: center; }
+html[data-font="xl"] .modal-sheet .btn { min-height: 42px; line-height: 1.3; white-space: normal; text-align: center; }
+html[data-font="xl"] .chip { min-height: 36px; line-height: 1.25; white-space: nowrap; flex-shrink: 0; text-align: center; }
 html[data-font="xl"] .tx-title,
 html[data-font="xl"] .setting-title { word-break: break-word; overflow-wrap: anywhere; }
 select.form-control { padding-right: 30px !important; text-overflow: ellipsis; }
