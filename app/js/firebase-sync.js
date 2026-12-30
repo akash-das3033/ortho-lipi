@@ -81,7 +81,7 @@ window.App = window.App || {};
       profession: st.profileProfession || '',
       blood: st.profileBlood || '',
       avatar: avatarThumb,
-      appVersion: window.APP_VERSION || '3.5.3',
+      appVersion: window.APP_VERSION || '3.5.4',
       firstOpened: firstOpened,
       lastActive: new Date().toISOString()
     };

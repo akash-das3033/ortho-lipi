@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.3';
+  const WHATS_NEW_VER = '3.5.4';
 
   function isEn() {
     return Boolean(
@@ -484,7 +484,7 @@ window.App = window.App || {};
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isAmoled ? '#0c1a3e' : (effectiveTheme === 'dark' ? '#0f1f4a' : '#1e3a8a'));
+      metaTheme.setAttribute('content', isAmoled ? '#091020' : (effectiveTheme === 'dark' ? '#0b1326' : '#0f172a'));
     }
 
     const darkBtn = document.getElementById('dark-mode-btn');
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.3');
+        : (window.APP_VERSION || '3.5.4');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1026,18 +1026,18 @@ window.App = window.App || {};
     const items = [
       {
         ico: 'sparkles',
-        title: L('এজ-টু-এজ ইউনিফায়েড ফিনটেক হিরো (জিরো গ্যাপ)', 'Unified Edge-to-Edge Fintech Hero (Zero Gap)'),
-        desc: L('স্ট্যাটাস বার থেকে সারাংশ কার্ড পর্যন্ত একটাই রয়্যাল ব্লু-টিল (লাইট) ও উজ্জ্বল ইন্ডিগো-অরোরা (ডার্ক/AMOLED) ব্যাকগ্রাউন্ড। স্ক্রলে কোনো ফাঁকা বা লেখা উঁকি দেবে না।', 'Seamless status-bar-to-summary Royal Sapphire-Teal (light) and Luminous Indigo Aurora (dark/AMOLED) hero with zero scroll gap.')
+        title: L('এক্সিকিউটিভ ফিনটেক টপ-বার ও ভাসমান সারাংশ কার্ড', 'Executive Top-Bar & Floating Vault Card'),
+        desc: L('আলাদা কমপ্যাক্ট মিডনাইট নেভি/অরোরা এজ-টু-এজ টপ-বার এবং নিচে পরিচ্ছন্ন এলিভেটেড পোর্সেলিন/অবসিডিয়ান সারাংশ কার্ড—কোনো স্ক্রল-লিক ছাড়াই।', 'Compact Midnight Navy/Aurora edge-to-edge top bar paired with an elevated Porcelain/Obsidian summary card and zero scroll-peek.')
       },
       {
         ico: 'bolt',
-        title: L('কুইক অ্যাকশন ডক, ফিল্টার চিপ ও ক্যাটাগরি আইকন', 'Quick Action Dock, Filter Chips & Category Icons'),
-        desc: L('হিরোর নিচেই ১-ট্যাপ + আয়, - ব্যয়, ট্রান্সফার ও SMS পার্স ডক, সার্চের নিচে লাইভ কাউন্ট ফিল্টার চিপ এবং প্রতিটি লেনদেনে আলাদা রঙিন ক্যাটাগরি আইকন।', '4-button 1-tap quick action dock, live count All/Income/Expense filter chips below search, and color-coded category icon badges.')
+        title: L('স্মার্ট তুলনামূলক ব্যাজ (২.৪×) ও ব্যয়-সঞ্চয় মিটার', 'Smart Multiplier Chips (2.4×) & Spend/Save Meter'),
+        desc: L('১০০%-এর বেশি হলে বিভ্রান্তিকর ১৪১%/২১৪%-এর বদলে পরিষ্কার ২.৪×/৩.১× মাল্টিপ্লায়ার এবং নিচে ১০০%-এর ভেতরে ব্যয় ও সঞ্চয়ের স্পষ্ট অনুপাত।', 'Replaces confusing >99% jumps with clean 2.4× multipliers and adds a crisp spent vs saved ratio bar.')
       },
       {
         ico: 'shieldCheck',
-        title: L('স্টার্টআপ ফ্ল্যাশ ফিক্স ও নির্ভুল তুলনামূলক চিপ', 'Launch Flash Fix & Smarter Comparison Chips'),
-        desc: L('অ্যাপ খোলার সময় পুরোনো ডার্ক টপ-বার ফ্ল্যাশ বন্ধ এবং আগের মাসে ব্যয় না থাকলে "নতুন মাস"-এর বদলে সঠিক "আগে ৳০" তথ্য।', 'Eliminated legacy top-bar startup flash and fixed comparison chips to distinguish "New month" from "From ৳0".')
+        title: L('প্রিমিয়াম ফিনটেক সার্চ পিল ও মিনিমাল লেজার কার্ড', 'Refined Search Pill & Minimal Ledger Cards'),
+        desc: L('সার্চ বক্সের লাল ফোকাস বর্ডার সরিয়ে মসৃণ গ্লাস-ফোকাস সার্চ পিল, নিউট্রাল স্লেট ফিল্টার চিপ এবং আরও পরিচ্ছন্ন লেনদেন কার্ড।', 'Fixed inner red focus outline with a sleek fintech search pill, balanced slate filter chips, and crisp minimalist transaction cards.')
       }
     ];
 
@@ -6320,9 +6320,9 @@ window.App = window.App || {};
     };
   }
 
-  function renderCmpChipHtml(kind, pct, mode, hasPrev, curAmt, isPriv) {
+  function renderCmpChipHtml(kind, pct, mode, hasPrev, curAmt, prevAmt, isPriv) {
     if (mode === 'total') {
-      return `<span class="v351-cmp-chip is-muted">${kind === 'inc' ? L('সব আয়', 'All-time') : L('সব ব্যয়', 'All-time')}</span>`;
+      return `<span class="v351-cmp-chip is-muted">${kind === 'inc' ? L('মোট হিসাব', 'All-time') : L('মোট হিসাব', 'All-time')}</span>`;
     }
     if (!hasPrev) {
       return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('নতুন দিন', 'New day') : L('নতুন মাস', 'New month')}</button>`;
@@ -6337,9 +6337,16 @@ window.App = window.App || {};
     const isUp = pct > 0;
     const isGood = kind === 'inc' ? isUp : !isUp;
     const arrow = isUp ? '↑' : '↓';
-    const absPct = Math.abs(pct) > 999 ? '999%+' : `${Math.abs(pct)}%`;
+    let valTxt;
+    if (pct > 99 && prevAmt > 0) {
+      const mult = curAmt / prevAmt;
+      const multStr = mult >= 10 ? `${Math.round(mult)}×` : `${mult.toFixed(1).replace(/\.0$/, '')}×`;
+      valTxt = `${arrow} ${multStr}`;
+    } else {
+      valTxt = `${arrow} ${Math.min(99, Math.abs(pct))}%`;
+    }
     const cls = `${isGood ? 'is-good' : 'is-bad'}${isPriv ? ' is-priv' : ''}`;
-    return `<button type="button" class="v351-cmp-chip ${cls}" data-cmp-open="${kind}" aria-label="${L('তুলনামূলক বিবরণ দেখুন', 'View comparison')}">${arrow} ${absPct}</button>`;
+    return `<button type="button" class="v351-cmp-chip ${cls}" data-cmp-open="${kind}" aria-label="${L('তুলনামূলক বিবরণ দেখুন', 'View comparison')}">${valTxt}</button>`;
   }
 
   function openPeriodComparisonModal(cmp, curYM) {
@@ -6439,80 +6446,84 @@ window.App = window.App || {};
     }
 
     const cmp = computePeriodComparison(homePeriod, curYM, homeWalletFilter);
-    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, cmp.curInc, isPriv);
-    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, cmp.curExp, isPriv);
+    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, cmp.curInc, cmp.prevInc, isPriv);
+    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, cmp.curExp, cmp.prevExp, isPriv);
     const ratioPct = income > 0 ? Math.min(100, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
     const ratioRawPct = income > 0 ? Math.round((expense / income) * 100) : 0;
+    const savedPct = income > 0 ? Math.max(0, 100 - ratioRawPct) : 0;
     const ratioCls = income <= 0 && expense > 0 ? 'is-danger' : (ratioRawPct >= 95 ? 'is-danger' : (ratioRawPct >= 70 ? 'is-warn' : 'is-ok'));
-    const ratioLbl = isPriv
-      ? L('আয়-ব্যয় অনুপাত (প্রাইভেসি অন)', 'Spend ratio (Private)')
+    const ratioLeftLbl = isPriv
+      ? L('আয়-ব্যয় অনুপাত', 'Spend ratio')
       : (income > 0
-        ? L(`আয়ের ${ratioRawPct}% ব্যয় হয়েছে`, `${ratioRawPct}% of income spent`)
-        : (expense > 0 ? L('এই সময়ে এখনো আয় যুক্ত হয়নি', 'No income logged in this period') : L('কোনো লেনদেন নেই', 'No activity yet')));
+        ? (ratioRawPct > 100 ? L('আয়ের চেয়ে বেশি ব্যয়', 'Over income') : L(`${ratioRawPct}% ব্যয়`, `${ratioRawPct}% spent`))
+        : (expense > 0 ? L('আয় এখনো যুক্ত হয়নি', 'No income yet') : L('কোনো লেনদেন নেই', 'No activity yet')));
+    const ratioRightLbl = isPriv
+      ? '••••'
+      : (income > 0
+        ? (ratioRawPct > 100 ? L(`+${ratioRawPct - 100}% ঘাটতি`, `+${ratioRawPct - 100}% over`) : L(`${savedPct}% সঞ্চয়`, `${savedPct}% saved`))
+        : '');
 
+    const remNegCls = remaining < 0 ? ' is-neg' : '';
     sumBox.innerHTML = `
-      <div class="v353-hero-lower">
-        <div class="v353-sum-fx-clip" aria-hidden="true">
-          <span class="v353-hero-arc is-a"></span>
-          <span class="v353-hero-arc is-b"></span>
+      <div class="v354-vault-card v303-sum-card">
+        <div class="v303-period-bar" role="tablist">
+          <button type="button" class="v303-period-btn ${homePeriod === 'today' ? 'active' : ''}" data-hp="today">${L('আজ', 'Today')}</button>
+          <button type="button" class="v303-period-btn ${homePeriod === 'month' ? 'active' : ''}" data-hp="month" id="v304-month-pill-btn">
+            <span>${esc(monthBtnText)}</span><span class="v304-caret">▾</span>
+          </button>
+          <button type="button" class="v303-period-btn ${homePeriod === 'total' ? 'active' : ''}" data-hp="total">${L('মোট', 'Total')}</button>
         </div>
-        <div class="v303-sum-card v353-hero-card">
-          <div class="v303-period-bar" role="tablist">
-            <button type="button" class="v303-period-btn ${homePeriod === 'today' ? 'active' : ''}" data-hp="today">${L('আজ', 'Today')}</button>
-            <button type="button" class="v303-period-btn ${homePeriod === 'month' ? 'active' : ''}" data-hp="month" id="v304-month-pill-btn">
-              <span>${esc(monthBtnText)}</span><span class="v304-caret">▾</span>
+
+        <div class="v354-bal-row">
+          <div class="v354-bal-main">
+            <div class="v354-bal-lbl">${L('অবশিষ্ট ব্যালেন্স', 'Remaining Balance')}</div>
+            <div class="v354-bal-val${remNegCls}" id="v303-val-rem">${esc(fmtAmt(remaining))}</div>
+          </div>
+          <div class="v354-bal-actions">
+            <button type="button" class="v303-card-pill-btn" id="v303-open-mcard" aria-label="${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}">
+              ${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}
+              <span>${L('কার্ড', 'Card')}</span>
             </button>
-            <button type="button" class="v303-period-btn ${homePeriod === 'total' ? 'active' : ''}" data-hp="total">${L('মোট', 'Total')}</button>
+            <button type="button" class="v303-mini-icon-btn" id="v303-home-eye" aria-label="${isPriv ? L('ব্যালেন্স দেখান', 'Show Balance') : L('ব্যালেন্স লুকান', 'Hide Balance')}">
+              ${makeSvg(isPriv ? EXTRA_SVG_PATHS.eyeOff : EXTRA_SVG_PATHS.eyeCheck, '')}
+            </button>
           </div>
-
-          <div class="v353-bal-row">
-            <div class="v353-bal-main">
-              <div class="v353-bal-lbl">${L('অবশিষ্ট ব্যালেন্স', 'Remaining Balance')}</div>
-              <div class="v353-bal-val" id="v303-val-rem">${esc(fmtAmt(remaining))}</div>
-            </div>
-            <div class="v353-bal-actions">
-              <button type="button" class="v303-card-pill-btn" id="v303-open-mcard" aria-label="${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}">
-                ${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}
-                <span>${L('কার্ড', 'Card')}</span>
-              </button>
-              <button type="button" class="v303-mini-icon-btn" id="v303-home-eye" aria-label="${isPriv ? L('ব্যালেন্স দেখান', 'Show Balance') : L('ব্যালেন্স লুকান', 'Hide Balance')}">
-                ${makeSvg(isPriv ? EXTRA_SVG_PATHS.eyeOff : EXTRA_SVG_PATHS.eyeCheck, '')}
-              </button>
-            </div>
-          </div>
-
-          <div class="v353-io-strip">
-            <div class="v353-io-box is-inc">
-              <span class="v353-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowDownLeft, '')}</span>
-              <div class="v353-io-copy">
-                <span class="v353-io-lbl">${L('আয়', 'Income')}</span>
-                <span class="v353-io-val" id="v303-val-inc">${esc(fmtAmt(income))}</span>
-              </div>
-              <div class="v353-io-chip">${incChipHtml}</div>
-            </div>
-            <div class="v353-io-box is-exp">
-              <span class="v353-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowUpRight, '')}</span>
-              <div class="v353-io-copy">
-                <span class="v353-io-lbl">${L('ব্যয়', 'Expense')}</span>
-                <span class="v353-io-val" id="v303-val-exp">${esc(fmtAmt(expense))}</span>
-              </div>
-              <div class="v353-io-chip">${expChipHtml}</div>
-            </div>
-          </div>
-
-          <div class="v351-ratio-wrap" aria-label="${esc(ratioLbl)}">
-            <div class="v351-ratio-track">
-              <div class="v351-ratio-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
-            </div>
-            <span class="v351-ratio-lbl">${esc(ratioLbl)}</span>
-          </div>
-
-          ${metaChips.length ? `
-            <div class="v353-meta-row">
-              ${metaChips.map((c) => `<span class="v303-meta-chip">${esc(c)}</span>`).join('')}
-            </div>
-          ` : ''}
         </div>
+
+        <div class="v354-io-grid">
+          <div class="v354-io-tile is-inc">
+            <div class="v354-io-top">
+              <span class="v354-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowDownLeft, '')}</span>
+              <span class="v354-io-lbl">${L('আয়', 'Income')}</span>
+              ${incChipHtml}
+            </div>
+            <div class="v354-io-val" id="v303-val-inc">${esc(fmtAmt(income))}</div>
+          </div>
+          <div class="v354-io-tile is-exp">
+            <div class="v354-io-top">
+              <span class="v354-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowUpRight, '')}</span>
+              <span class="v354-io-lbl">${L('ব্যয়', 'Expense')}</span>
+              ${expChipHtml}
+            </div>
+            <div class="v354-io-val" id="v303-val-exp">${esc(fmtAmt(expense))}</div>
+          </div>
+        </div>
+
+        <div class="v354-meter-wrap" aria-label="${esc(ratioLeftLbl)}">
+          <div class="v354-meter-head">
+            <span class="v354-meter-l">${esc(ratioLeftLbl)}</span>
+            ${ratioRightLbl ? `<span class="v354-meter-r ${ratioCls}">${esc(ratioRightLbl)}</span>` : ''}
+          </div>
+          <div class="v354-meter-track">
+            <div class="v354-meter-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
+          </div>
+        </div>
+
+        ${metaChips.length ? `
+          <div class="v354-meta-row">
+            ${metaChips.map((c) => `<span class="v303-meta-chip">${esc(c)}</span>`).join('')}
+          </div>
+        ` : ''}
       </div>
     `;
 
@@ -6615,7 +6626,7 @@ window.App = window.App || {};
           <div id="v308-ledger-section" style="display:flex;flex-direction:column;gap:12px;">
             <div class="v303-search-wrap">
               ${makeSvg(EXTRA_SVG_PATHS.search, '')}
-              <input type="text" id="v303-home-search" autocomplete="off" placeholder="${L('খুঁজুন (নোট, ক্যাটাগরি, টাকা)...', 'Search...')}" />
+              <input type="text" id="v303-home-search" autocomplete="off" placeholder="${L('লেনদেন, নোট বা ক্যাটাগরি খুঁজুন...', 'Search transactions, notes, categories...')}" />
               <button type="button" class="v303-search-clear" id="v303-home-search-clr" aria-label="Clear">×</button>
             </div>
             <div id="v353-type-filter-bar" class="v353-flt-bar" role="tablist" aria-label="Filter transactions"></div>
@@ -6648,7 +6659,7 @@ window.App = window.App || {};
 
       calmRoot.style.display = '';
       const sInp = document.getElementById('v303-home-search');
-      if (sInp) sInp.placeholder = L('খুঁজুন (নোট, ক্যাটাগরি, টাকা)...', 'Search...');
+      if (sInp) sInp.placeholder = L('লেনদেন, নোট বা ক্যাটাগরি খুঁজুন...', 'Search transactions, notes, categories...');
 
       const sumEl = document.getElementById('v303-sum-mount');
       if (sumEl) sumEl.style.display = isHomeWidgetEnabled('summary') ? '' : 'none';
@@ -8114,7 +8125,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.3');
+      : (window.APP_VERSION || '3.5.4');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
