@@ -35,7 +35,7 @@
 }
 
 /* ২. পারফরম্যান্স / লাইট মোড (পুরোনো ফোনের জন্য জিরো অ্যানিমেশন) */
-[data-perf="lite"] *:not(#v310-topbar-fx):not(.v310-sub-fx):not(.v310-fx-light):not(.v310-fx-dark):not(.v310-snow):not(.v310-star):not(.v310-meteor):not(.v310-aurora-glow):not(.v352-mote):not(.v352-mist-ribbon):not(.v352-sun-halo):not(.v352-bird):not(.v352-aurora-band):not(.v352-micro-star):not(.v352-hero-star):not(.v352-lake-ripple):not(.v352-meteor),
+[data-perf="lite"] *:not(#v310-topbar-fx):not(.v310-sub-fx):not(.v310-fx-light):not(.v310-fx-dark):not(.v310-snow):not(.v310-star):not(.v310-meteor):not(.v310-aurora-glow):not(.v352-mote):not(.v352-mist-ribbon):not(.v352-sun-halo):not(.v352-bird):not(.v352-aurora-band):not(.v352-micro-star):not(.v352-hero-star):not(.v352-lake-ripple):not(.v352-meteor):not(.v353-glint):not(.v353-orb):not(.v353-aurora-ribbon),
 [data-perf="lite"] *::before,
 [data-perf="lite"] *::after {
   animation: none !important;
