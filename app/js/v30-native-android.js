@@ -217,21 +217,31 @@ window.App = window.App || {};
     if (!sb) return;
 
     const root = document.documentElement;
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    const isAmoled = root.getAttribute('data-amoled') === 'true';
-    const bgHex = isAmoled ? '#090d16' : (isDark ? '#151e30' : '#e8f1ff');
-    /* Capacitor 6 StatusBar: LIGHT = dark icons on light bg, DARK = light icons on dark bg */
-    const barStyle = isDark ? 'DARK' : 'LIGHT';
+    /* Both Light (Royal Sapphire-Teal) & Dark/AMOLED (Midnight Indigo Aurora) heroes are deep vibrant gradients -> crisp white icons */
+    const applySafeTopDp = () => {
+      try {
+        const dp = (window.OrthoWidget && typeof window.OrthoWidget.getStatusBarDp === 'function')
+          ? Number(window.OrthoWidget.getStatusBarDp()) || 0
+          : 0;
+        if (dp > 0 && dp <= 64) {
+          root.style.setProperty('--ol-native-sat', `${dp}px`);
+          if (typeof window.__olSyncPinnedHomeOffsets === 'function') {
+            requestAnimationFrame(() => window.__olSyncPinnedHomeOffsets());
+          }
+        }
+      } catch (_) {}
+    };
 
     try {
       if (typeof sb.setOverlaysWebView === 'function') {
-        sb.setOverlaysWebView({ overlay: false }).catch(() => {});
+        sb.setOverlaysWebView({ overlay: true }).then(applySafeTopDp).catch(() => {});
       }
       if (typeof sb.setBackgroundColor === 'function') {
-        sb.setBackgroundColor({ color: bgHex }).catch(() => {});
+        sb.setBackgroundColor({ color: '#00000000' }).catch(() => {});
       }
       if (typeof sb.setStyle === 'function') {
-        sb.setStyle({ style: barStyle }).catch(() => {});
+        /* Capacitor 6 StatusBar: DARK = crisp white icons over rich dark/colored hero */
+        sb.setStyle({ style: 'DARK' }).catch(() => {});
       }
     } catch (_) {}
   }
@@ -647,7 +657,7 @@ window.App = window.App || {};
     } catch (_) {}
     const webVer = String(window.APP_VERSION || '').trim().replace(/^v/i, '');
     if (nativeVer) { cachedNativeVer = nativeVer; return nativeVer; }
-    return webVer || '3.5.2';
+    return webVer || '3.5.3';
   }
 
   /* Permanently purge any legacy PWA Service Worker & CacheStorage inside Android APK (100% data-safe) */

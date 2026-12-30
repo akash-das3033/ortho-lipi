@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.2';
+  const WHATS_NEW_VER = '3.5.3';
 
   function isEn() {
     return Boolean(
@@ -484,7 +484,7 @@ window.App = window.App || {};
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isAmoled ? '#090d16' : (effectiveTheme === 'dark' ? '#151e30' : '#e8f1ff'));
+      metaTheme.setAttribute('content', isAmoled ? '#0c1a3e' : (effectiveTheme === 'dark' ? '#0f1f4a' : '#1e3a8a'));
     }
 
     const darkBtn = document.getElementById('dark-mode-btn');
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.2');
+        : (window.APP_VERSION || '3.5.3');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1026,18 +1026,18 @@ window.App = window.App || {};
     const items = [
       {
         ico: 'sparkles',
-        title: L('পিন্ড সারাংশ কার্ড, ইনলাইন তুলনা ও স্টিকি ডেট হেডার', 'Pinned Summary Card, Inline % Chips & Sticky Headers'),
-        desc: L('মোবাইলে সারাংশ কার্ড স্থির রেখে মসৃণ লেনদেন স্ক্রল, আয়/ব্যয়ের নিচে ↑/↓ % তুলনামূলক চিপ (ট্যাপে বিস্তারিত), রেশিও বার, সফট-টিন্টেড কার্ড ও স্ক্রলে অটো-হাইড + বাটন।', 'Rock-solid pinned summary card with scroll shadow, semantic ↑/↓ % comparison chips, spend ratio bar, soft-tinted rows & auto-hide FAB.')
-      },
-      {
-        ico: 'moon',
-        title: L('সিনেমাটিক লাইট ও ডার্ক টপ-বার সিনারি (ক্রপ-মুক্ত)', 'Cinema Light & Dark Top-Bar Scenery (Crop-Free)'),
-        desc: L('লাইট মোডে সোনালি ভোর, কুয়াশা, পাখি ও লাইট মোটস; ডার্ক/AMOLED মোডে অরোরা, বাঁকা চাঁদ, হ্রদে ঢেউ, মাইক্রো-স্টার ও মৃদু উল্কাপাত—ফোন ও পিসি সব স্ক্রিনে নিখুঁত।', 'Golden Dawn with drifting mist, birds & bokeh motes in light mode, and Aurora Crescent Lake with micro-starfield, shimmering ripples & sleek meteors in dark mode.')
+        title: L('এজ-টু-এজ ইউনিফায়েড ফিনটেক হিরো (জিরো গ্যাপ)', 'Unified Edge-to-Edge Fintech Hero (Zero Gap)'),
+        desc: L('স্ট্যাটাস বার থেকে সারাংশ কার্ড পর্যন্ত একটাই রয়্যাল ব্লু-টিল (লাইট) ও উজ্জ্বল ইন্ডিগো-অরোরা (ডার্ক/AMOLED) ব্যাকগ্রাউন্ড। স্ক্রলে কোনো ফাঁকা বা লেখা উঁকি দেবে না।', 'Seamless status-bar-to-summary Royal Sapphire-Teal (light) and Luminous Indigo Aurora (dark/AMOLED) hero with zero scroll gap.')
       },
       {
         ico: 'bolt',
-        title: L('সার্চ বারের ওপরে ফোরকাস্ট বার ও উইজেট কাস্টমাইজ টগল', 'Forecast Above Search & Custom Widget Toggle'),
-        desc: L('১-লাইন ও SMS বার এখন সার্চ বারের ঠিক ওপরে পরিষ্কার ২-লাইনে সাজানো। সেটিংস → হোম উইজেট কাস্টমাইজ থেকে যেকোনো সময় অন বা অফ করা যাবে।', 'Quick Forecast bar sits cleanly above Search without truncation and can be toggled on/off anytime inside Customize Home Widgets.')
+        title: L('কুইক অ্যাকশন ডক, ফিল্টার চিপ ও ক্যাটাগরি আইকন', 'Quick Action Dock, Filter Chips & Category Icons'),
+        desc: L('হিরোর নিচেই ১-ট্যাপ + আয়, - ব্যয়, ট্রান্সফার ও SMS পার্স ডক, সার্চের নিচে লাইভ কাউন্ট ফিল্টার চিপ এবং প্রতিটি লেনদেনে আলাদা রঙিন ক্যাটাগরি আইকন।', '4-button 1-tap quick action dock, live count All/Income/Expense filter chips below search, and color-coded category icon badges.')
+      },
+      {
+        ico: 'shieldCheck',
+        title: L('স্টার্টআপ ফ্ল্যাশ ফিক্স ও নির্ভুল তুলনামূলক চিপ', 'Launch Flash Fix & Smarter Comparison Chips'),
+        desc: L('অ্যাপ খোলার সময় পুরোনো ডার্ক টপ-বার ফ্ল্যাশ বন্ধ এবং আগের মাসে ব্যয় না থাকলে "নতুন মাস"-এর বদলে সঠিক "আগে ৳০" তথ্য।', 'Eliminated legacy top-bar startup flash and fixed comparison chips to distinguish "New month" from "From ৳0".')
       }
     ];
 
@@ -2607,145 +2607,113 @@ window.App = window.App || {};
 
   function buildTopBarAmbientHTML(compact = false) {
     const p = compact ? 'c' : 'm';
-    const birdSvg = '<svg viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 Q6.5 1.5 12 6.2 Q17.5 1.5 22 7"/></svg>';
     const heroStarSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.2l2.1 8.1 8.1 2.1-8.1 2.1L12 21.6l-2.1-8.1-8.1-2.1 8.1-2.1z"/></svg>';
 
-    /* Light Mode Layer 1: Wide edge-to-edge horizon ridges (never clips vertically at any aspect ratio!) */
-    const dawnRidgeSvg = `<svg class="v352-horizon-svg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+    /* Light Mode: Luminous translucent wave arcs on rich Royal Blue-Azure-Teal gradient */
+    const lightWaveSvg = `<svg class="v353-wave-svg" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
       + `<defs>`
-      + `<linearGradient id="olDawnRid1_${p}" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0%" stop-color="#87acd1" stop-opacity="0.46"/>`
-      + `<stop offset="100%" stop-color="#c3daf0" stop-opacity="0.22"/>`
+      + `<linearGradient id="olW1_${p}" x1="0" y1="0" x2="1" y2="0">`
+      + `<stop offset="0%" stop-color="#93c5fd" stop-opacity="0.16"/>`
+      + `<stop offset="52%" stop-color="#67e8f9" stop-opacity="0.22"/>`
+      + `<stop offset="100%" stop-color="#99f6e4" stop-opacity="0.14"/>`
       + `</linearGradient>`
-      + `<linearGradient id="olDawnRid2_${p}" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0%" stop-color="#5d83ab" stop-opacity="0.48"/>`
-      + `<stop offset="100%" stop-color="#8baed0" stop-opacity="0.4"/>`
-      + `</linearGradient>`
-      + `<linearGradient id="olDawnRid3_${p}" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0%" stop-color="#486b91" stop-opacity="0.34"/>`
-      + `<stop offset="100%" stop-color="#3c5e82" stop-opacity="0.42"/>`
+      + `<linearGradient id="olW2_${p}" x1="0" y1="0" x2="1" y2="0">`
+      + `<stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>`
+      + `<stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.16"/>`
+      + `<stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>`
       + `</linearGradient>`
       + `</defs>`
-      + `<path d="M0 32 Q115 6 245 26 T520 16 Q660 2 800 24 T1065 10 Q1145 8 1200 22 L1200 60 L0 60 Z" fill="url(#olDawnRid1_${p})"/>`
-      + `<path d="M0 44 Q130 20 275 36 T555 30 Q715 16 865 36 T1110 24 Q1165 24 1200 34 L1200 60 L0 60 Z" fill="url(#olDawnRid2_${p})"/>`
-      + `<path d="M0 52 Q210 38 430 49 T860 44 T1200 49 L1200 60 L0 60 Z" fill="url(#olDawnRid3_${p})"/>`
+      + `<path d="M0 44 Q180 8 380 38 T780 28 T1200 36 L1200 72 L0 72 Z" fill="url(#olW1_${p})"/>`
+      + `<path d="M0 58 Q220 26 460 52 T920 42 T1200 50 L1200 72 L0 72 Z" fill="url(#olW2_${p})"/>`
       + `</svg>`;
 
-    /* Light Mode: Golden Dust Motes / Morning Bokeh (NO mismatched blue snowflakes!) */
-    const motes = compact ? [
-      { l: 14, b: 14, s: 3.5, d: 7.4, dl: 0.4, w: false },
-      { l: 29, b: 22, s: 4.5, d: 8.6, dl: 2.8, w: true },
-      { l: 48, b: 10, s: 3.0, d: 6.8, dl: 1.5, w: true },
-      { l: 69, b: 18, s: 4.0, d: 8.2, dl: 3.9, w: false },
-      { l: 84, b: 14, s: 3.5, d: 7.6, dl: 1.1, w: true },
-      { l: 92, b: 24, s: 2.5, d: 6.4, dl: 4.5, w: false }
+    /* Soft floating glass bokeh orbs strictly inside upper-mid sky (never clips bottom!) */
+    const orbs = compact ? [
+      { l: 16, b: 36, s: 5, d: 7.4, dl: 0.4, w: false },
+      { l: 42, b: 44, s: 6.5, d: 8.8, dl: 2.2, w: true },
+      { l: 74, b: 32, s: 4.5, d: 7.0, dl: 1.4, w: false }
     ] : [
-      { l: 7, b: 12, s: 3.5, d: 7.8, dl: 0.3, w: true },
-      { l: 15, b: 24, s: 2.5, d: 6.4, dl: 3.1, w: false },
-      { l: 23, b: 10, s: 5.0, d: 9.2, dl: 1.4, w: true },
-      { l: 31, b: 20, s: 3.0, d: 7.0, dl: 4.2, w: false },
-      { l: 39, b: 8, s: 4.0, d: 8.4, dl: 2.0, w: true },
-      { l: 47, b: 18, s: 2.5, d: 6.6, dl: 5.1, w: false },
-      { l: 55, b: 12, s: 4.5, d: 8.8, dl: 0.9, w: true },
-      { l: 62, b: 22, s: 3.5, d: 7.5, dl: 3.6, w: true },
-      { l: 69, b: 8, s: 5.5, d: 9.6, dl: 2.4, w: true },
-      { l: 76, b: 18, s: 3.0, d: 7.2, dl: 5.5, w: false },
-      { l: 83, b: 10, s: 4.0, d: 8.1, dl: 1.7, w: true },
-      { l: 89, b: 24, s: 2.5, d: 6.8, dl: 4.0, w: false },
-      { l: 94, b: 14, s: 3.5, d: 7.9, dl: 2.9, w: true },
-      { l: 42, b: 28, s: 2.5, d: 6.5, dl: 0.6, w: false }
+      { l: 8, b: 30, s: 5.5, d: 7.6, dl: 0.5, w: false },
+      { l: 21, b: 46, s: 3.5, d: 6.4, dl: 3.1, w: true },
+      { l: 36, b: 34, s: 7.0, d: 9.2, dl: 1.3, w: false },
+      { l: 48, b: 50, s: 4.0, d: 7.2, dl: 4.0, w: true },
+      { l: 61, b: 32, s: 6.0, d: 8.5, dl: 2.1, w: false },
+      { l: 75, b: 44, s: 3.8, d: 6.8, dl: 4.8, w: true },
+      { l: 88, b: 34, s: 5.5, d: 8.1, dl: 1.0, w: false }
     ];
 
-    const birds = compact ? [
-      { t: 26, s: 12, d: 28, dl: 4 }
-    ] : [
-      { t: 22, s: 14, d: 34, dl: 5 },
-      { t: 31, s: 11, d: 42, dl: 18 },
-      { t: 17, s: 10, d: 38, dl: 26 }
-    ];
-
-    /* Dark & AMOLED Layer 1: Wide edge-to-edge mountain ridges + mirror lake base */
-    const nightRidgeSvg = `<svg class="v352-horizon-svg v352-night-horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+    /* Dark & AMOLED Mode: Vivid Indigo-Violet-Cyan Aurora with rim-lit mountains */
+    const nightRidgeSvg = `<svg class="v353-wave-svg" viewBox="0 0 1200 66" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
       + `<defs>`
-      + `<linearGradient id="olNtLake_${p}" x1="0" y1="0" x2="0" y2="1">`
-      + `<stop offset="0%" stop-color="#112340"/>`
-      + `<stop offset="100%" stop-color="#050b16"/>`
+      + `<linearGradient id="olRim_${p}" x1="0" y1="0" x2="1" y2="0">`
+      + `<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>`
+      + `<stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.58"/>`
+      + `<stop offset="80%" stop-color="#a78bfa" stop-opacity="0.46"/>`
+      + `<stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16"/>`
+      + `</linearGradient>`
+      + `<linearGradient id="olPeak_${p}" x1="0" y1="0" x2="0" y2="1">`
+      + `<stop offset="0%" stop-color="#1e356d" stop-opacity="0.55"/>`
+      + `<stop offset="100%" stop-color="#11224a" stop-opacity="0.28"/>`
       + `</linearGradient>`
       + `</defs>`
-      + `<path d="M0 36 Q110 8 235 28 T505 18 Q655 2 815 28 T1070 14 Q1145 10 1200 24 L1200 44 L0 44 Z" fill="#0b152a" fill-opacity="0.92"/>`
-      + `<path d="M0 40 Q150 18 310 34 T650 28 Q835 14 1010 34 T1200 28 L1200 45 L0 45 Z" fill="#070e1d"/>`
-      + `<rect x="0" y="42" width="1200" height="18" fill="url(#olNtLake_${p})"/>`
-      + `<rect x="0" y="42" width="1200" height="1" fill="#38bdf8" fill-opacity="0.16"/>`
+      + `<path d="M0 44 Q130 14 275 36 T580 22 Q730 8 890 34 T1200 26 L1200 66 L0 66 Z" fill="url(#olPeak_${p})"/>`
+      + `<path d="M0 44 Q130 14 275 36 T580 22 Q730 8 890 34 T1200 26" fill="none" stroke="url(#olRim_${p})" stroke-width="1.6"/>`
+      + `<path d="M0 56 Q200 32 420 50 T860 44 T1200 52 L1200 66 L0 66 Z" fill="#16285a" fill-opacity="0.46"/>`
       + `</svg>`;
 
-    /* Square viewBox crescent moon — never stretches or crops on any device width! */
     const crescentMoonSvg = `<svg class="v352-moon-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false">`
       + `<defs>`
       + `<mask id="olCresc_${p}">`
       + `<rect width="36" height="36" fill="#ffffff"/>`
-      + `<circle cx="24" cy="14" r="11.5" fill="#000000"/>`
+      + `<circle cx="24" cy="14" r="11.2" fill="#000000"/>`
       + `</mask>`
       + `<linearGradient id="olMoonFill_${p}" x1="0" y1="0" x2="1" y2="1">`
-      + `<stop offset="0%" stop-color="#f8fafc"/>`
-      + `<stop offset="100%" stop-color="#cbd5e1"/>`
+      + `<stop offset="0%" stop-color="#ffffff"/>`
+      + `<stop offset="100%" stop-color="#bae6fd"/>`
       + `</linearGradient>`
       + `</defs>`
-      + `<circle cx="17" cy="18" r="11.5" fill="url(#olMoonFill_${p})" mask="url(#olCresc_${p})"/>`
+      + `<circle cx="17" cy="18" r="11.2" fill="url(#olMoonFill_${p})" mask="url(#olCresc_${p})"/>`
       + `</svg>`;
 
-    /* Layered Micro-Starfield (20 pinpoint stars + 5 delicate 4-point hero stars) */
     const microStars = compact ? [
-      { l: 6, t: 22, s: 1.8, d: 3.8, dl: 0.4, c: 'b' }, { l: 15, t: 48, s: 1.5, d: 4.5, dl: 1.8, c: 'w' },
-      { l: 24, t: 18, s: 2.0, d: 3.4, dl: 2.6, c: 'g' }, { l: 38, t: 44, s: 1.5, d: 5.0, dl: 0.9, c: 'w' },
-      { l: 52, t: 14, s: 1.8, d: 4.1, dl: 3.1, c: 'b' }, { l: 64, t: 40, s: 1.6, d: 3.9, dl: 1.2, c: 'w' },
-      { l: 84, t: 24, s: 2.0, d: 4.6, dl: 2.0, c: 'g' }, { l: 92, t: 50, s: 1.5, d: 3.6, dl: 0.6, c: 'b' }
+      { l: 8, t: 24, s: 1.9, d: 3.6, dl: 0.4, c: 'w' }, { l: 20, t: 46, s: 1.6, d: 4.4, dl: 1.8, c: 'b' },
+      { l: 33, t: 20, s: 2.0, d: 3.2, dl: 2.5, c: 'g' }, { l: 55, t: 18, s: 1.8, d: 4.0, dl: 1.1, c: 'w' },
+      { l: 67, t: 42, s: 1.6, d: 3.8, dl: 2.9, c: 'b' }, { l: 88, t: 26, s: 2.0, d: 4.5, dl: 0.6, c: 'g' }
     ] : [
-      { l: 4, t: 18, s: 1.8, d: 4.2, dl: 0.3, c: 'w' }, { l: 9, t: 44, s: 1.5, d: 3.6, dl: 1.7, c: 'b' },
-      { l: 14, t: 12, s: 2.2, d: 4.8, dl: 2.4, c: 'g' }, { l: 19, t: 36, s: 1.6, d: 3.9, dl: 0.9, c: 'w' },
-      { l: 24, t: 54, s: 1.5, d: 4.4, dl: 3.2, c: 'b' }, { l: 29, t: 16, s: 2.0, d: 5.1, dl: 1.1, c: 'w' },
-      { l: 34, t: 42, s: 1.7, d: 3.5, dl: 2.8, c: 'w' }, { l: 39, t: 10, s: 1.9, d: 4.6, dl: 0.5, c: 'b' },
-      { l: 45, t: 28, s: 1.5, d: 4.0, dl: 3.7, c: 'g' }, { l: 50, t: 50, s: 1.8, d: 3.7, dl: 1.5, c: 'w' },
-      { l: 55, t: 14, s: 2.1, d: 4.9, dl: 2.2, c: 'b' }, { l: 60, t: 38, s: 1.5, d: 4.3, dl: 0.8, c: 'w' },
-      { l: 64, t: 12, s: 1.6, d: 3.8, dl: 3.4, c: 'w' }, { l: 75, t: 52, s: 1.8, d: 4.5, dl: 1.9, c: 'b' },
-      { l: 80, t: 18, s: 2.0, d: 4.1, dl: 2.7, c: 'g' }, { l: 84, t: 42, s: 1.5, d: 5.0, dl: 0.6, c: 'w' },
-      { l: 88, t: 14, s: 2.2, d: 3.6, dl: 3.0, c: 'b' }, { l: 92, t: 34, s: 1.6, d: 4.7, dl: 1.3, c: 'w' },
-      { l: 95, t: 52, s: 1.5, d: 4.2, dl: 2.1, c: 'g' }, { l: 97, t: 22, s: 1.8, d: 3.9, dl: 3.8, c: 'w' }
+      { l: 5, t: 20, s: 1.8, d: 4.0, dl: 0.3, c: 'w' }, { l: 11, t: 48, s: 1.6, d: 3.6, dl: 1.7, c: 'b' },
+      { l: 17, t: 16, s: 2.2, d: 4.6, dl: 2.4, c: 'g' }, { l: 23, t: 38, s: 1.7, d: 3.9, dl: 0.9, c: 'w' },
+      { l: 30, t: 18, s: 2.0, d: 5.0, dl: 1.1, c: 'w' }, { l: 36, t: 46, s: 1.8, d: 3.5, dl: 2.8, c: 'b' },
+      { l: 43, t: 14, s: 2.0, d: 4.4, dl: 0.5, c: 'w' }, { l: 50, t: 32, s: 1.6, d: 4.1, dl: 3.2, c: 'g' },
+      { l: 57, t: 18, s: 2.1, d: 4.8, dl: 2.0, c: 'b' }, { l: 64, t: 42, s: 1.7, d: 4.2, dl: 0.8, c: 'w' },
+      { l: 74, t: 48, s: 1.9, d: 4.4, dl: 1.9, c: 'b' }, { l: 81, t: 20, s: 2.1, d: 3.9, dl: 2.7, c: 'g' },
+      { l: 88, t: 38, s: 1.6, d: 4.7, dl: 0.6, c: 'w' }, { l: 94, t: 22, s: 2.2, d: 3.7, dl: 3.0, c: 'b' }
     ];
 
     const heroStars = compact ? [
-      { l: 18, t: 28, s: 7, d: 4.2, dl: 0.6, g: false },
-      { l: 56, t: 24, s: 6.5, d: 5.0, dl: 2.1, g: true },
-      { l: 87, t: 34, s: 6, d: 4.6, dl: 1.2, g: false }
+      { l: 22, t: 28, s: 7.5, d: 4.0, dl: 0.6, g: false },
+      { l: 61, t: 24, s: 6.5, d: 4.8, dl: 2.1, g: true }
     ] : [
-      { l: 11, t: 22, s: 7.5, d: 4.4, dl: 0.5, g: false },
-      { l: 27, t: 32, s: 6.5, d: 5.2, dl: 2.1, g: true },
-      { l: 47, t: 16, s: 8.0, d: 4.8, dl: 1.3, g: false },
-      { l: 61, t: 26, s: 6.5, d: 5.5, dl: 3.2, g: true },
-      { l: 86, t: 26, s: 7.5, d: 4.6, dl: 0.9, g: false }
+      { l: 13, t: 24, s: 8.0, d: 4.2, dl: 0.5, g: false },
+      { l: 33, t: 30, s: 6.5, d: 5.0, dl: 2.0, g: true },
+      { l: 52, t: 18, s: 8.5, d: 4.6, dl: 1.2, g: false },
+      { l: 86, t: 28, s: 7.5, d: 4.4, dl: 0.9, g: true }
     ];
 
     const lightHtml = `<div class="v310-fx-light">`
-      + `<div class="v352-sun-anchor"><span class="v352-sun-halo"></span><span class="v352-sun-disc"></span></div>`
-      + dawnRidgeSvg
-      + `<div class="v352-mist-ribbon"></div>`
-      + birds.map((b) => `<span class="v352-bird" style="top:${b.t}%;width:${b.s}px;animation-duration:${b.d}s !important;animation-delay:-${b.dl}s !important;">${birdSvg}</span>`).join('')
-      + motes.map((m) => `<span class="v352-mote${m.w ? ' is-warm' : ''}" style="left:${m.l}%;bottom:${m.b}%;width:${m.s}px;height:${m.s}px;animation-duration:${m.d}s !important;animation-delay:-${m.dl}s !important;"></span>`).join('')
+      + `<div class="v353-glint"></div>`
+      + lightWaveSvg
+      + orbs.map((m) => `<span class="v353-orb${m.w ? ' is-warm' : ''}" style="left:${m.l}%;bottom:${m.b}%;width:${m.s}px;height:${m.s}px;animation-duration:${m.d}s !important;animation-delay:-${m.dl}s !important;"></span>`).join('')
       + `</div>`;
 
     const darkHtml = `<div class="v310-fx-dark">`
-      + `<div class="v352-aurora-band is-a"></div>`
-      + `<div class="v352-aurora-band is-b"></div>`
+      + `<div class="v353-aurora-ribbon is-a"></div>`
+      + `<div class="v353-aurora-ribbon is-b"></div>`
       + microStars.map((st) => `<span class="v352-micro-star is-${st.c}" style="left:${st.l}%;top:${st.t}%;width:${st.s}px;height:${st.s}px;animation-duration:${st.d}s !important;animation-delay:-${st.dl}s !important;"></span>`).join('')
       + heroStars.map((st) => `<span class="v352-hero-star${st.g ? ' is-gold' : ''}" style="left:${st.l}%;top:${st.t}%;width:${st.s}px;height:${st.s}px;animation-duration:${st.d}s !important;animation-delay:-${st.dl}s !important;">${heroStarSvg}</span>`).join('')
-      + `<span class="v352-meteor" style="left:14%;top:12%;animation-duration:8.8s !important;animation-delay:-2.1s !important;"></span>`
-      + `<span class="v352-meteor" style="left:54%;top:16%;animation-duration:11.6s !important;animation-delay:-7.4s !important;"></span>`
+      + `<span class="v352-meteor" style="left:16%;top:18%;animation-duration:8.8s !important;animation-delay:-2.1s !important;"></span>`
+      + `<span class="v352-meteor" style="left:52%;top:22%;animation-duration:11.6s !important;animation-delay:-7.4s !important;"></span>`
       + `<div class="v352-moon-anchor"><span class="v352-moon-halo"></span>${crescentMoonSvg}</div>`
       + nightRidgeSvg
-      + `<div class="v352-lake-shimmer">`
-      + `<span class="v352-lake-ripple is-r1"></span>`
-      + `<span class="v352-lake-ripple is-r2"></span>`
-      + `<span class="v352-lake-ripple is-r3"></span>`
-      + `</div>`
       + `</div>`;
 
     return lightHtml + darkHtml;
@@ -4350,6 +4318,7 @@ window.App = window.App || {};
   let homeMonthYM = '';
   let homeSearchQuery = '';
   let homeWalletFilter = 'all';
+  let homeTypeFilter = 'all';
   let homeRenderLimit = 70;
   let homeObserver = null;
   let isHomeReorg = false;
@@ -5508,9 +5477,9 @@ window.App = window.App || {};
 
     /* Apply Live Search filter */
     const q = homeSearchQuery.trim().toLowerCase();
-    let visibleTx = periodTx;
+    let searchTx = periodTx;
     if (q) {
-      visibleTx = periodTx.filter((t) => {
+      searchTx = periodTx.filter((t) => {
         const note = String(t.note || '').toLowerCase();
         const cat = ((S().getCategory && S().getCategory(t.categoryId)) || {}).name || '';
         const wal = ((S().getWallet && S().getWallet(t.walletId)) || {}).name || '';
@@ -5520,6 +5489,18 @@ window.App = window.App || {};
       });
     }
 
+    /* Live counts for 1-tap type filter chips (computed post-search, pre-type-filter) */
+    const typeCounts = { all: searchTx.length, income: 0, expense: 0, transfer: 0 };
+    searchTx.forEach((t) => {
+      if (t.type === 'income') typeCounts.income += 1;
+      else if (t.type === 'expense') typeCounts.expense += 1;
+      else if (t.type === 'transfer') typeCounts.transfer += 1;
+    });
+
+    let visibleTx = (homeTypeFilter && homeTypeFilter !== 'all')
+      ? searchTx.filter((t) => t.type === homeTypeFilter)
+      : searchTx;
+
     visibleTx = visibleTx.slice().sort((a, b) => {
       const da = String(a.date || '');
       const db = String(b.date || '');
@@ -5527,14 +5508,142 @@ window.App = window.App || {};
       return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
     });
 
-    return { income, expense, remaining, carryOverAmt, duesRec, duesPay, walletInitTotal, visibleTx };
+    return { income, expense, remaining, carryOverAmt, duesRec, duesPay, walletInitTotal, visibleTx, typeCounts };
+  }
+
+  function resolveTxCatBadge(t, catName) {
+    if (t.type === 'transfer') return { ico: 'swapArrows', tone: 'blue' };
+    const hay = `${catName || ''} ${t.note || ''}`.toLowerCase();
+    if (/(খাবার|বাজার|নাস্তা|চকলেট|চা|কফি|হোটেল|রেস্টুরেন্ট|ভাত|বিরিয়ানি|মিল|food|grocery|meal|tea|coffee|snack|lunch|dinner|breakfast)/.test(hay)) {
+      return { ico: 'utensils', tone: 'amber' };
+    }
+    if (/(পড়াশোনা|টিউশন|টিউশনি|কলেজ|স্কুল|বই|খাতা|কলম|ফর্ম|পরীক্ষা|এডমিশন|admission|tuition|study|book|exam|fee|course|edu)/.test(hay)) {
+      return { ico: 'gradCap', tone: 'violet' };
+    }
+    if (/(যাতায়াত|ভাড়া|রিকশা|বাস|ট্রেন|সিএনজি|বাইক|তেল|অটো|ticket|transport|bus|train|uber|pathao|fuel|travel|ride)/.test(hay) && !/(বাসা\s*ভাড়া|রুম\s*ভাড়া|house\s*rent|room\s*rent)/.test(hay)) {
+      return { ico: 'luggage', tone: 'cyan' };
+    }
+    if (/(বাসা|রুম|মেস|বিদ্যুৎ|গ্যাস|পানি|ওয়াইফাই|বিল|rent|bill|electric|gas|water|wifi|utility|mess)/.test(hay)) {
+      return { ico: 'landmark', tone: 'indigo' };
+    }
+    if (/(মোবাইল|ইন্টারনেট|রিচার্জ|সিম|মিনিট|এমবি|mobile|internet|recharge|data|sim|net|gp|robi|teletalk)/.test(hay)) {
+      return { ico: 'phone', tone: 'sky' };
+    }
+    if (/(চিকিৎসা|ওষুধ|ডাক্তার|হাসপাতাল|টেস্ট|মেডিকেল|medical|health|doctor|medicine|hospital|pharmacy)/.test(hay)) {
+      return { ico: 'activity', tone: 'rose' };
+    }
+    if (/(কেনাকাটা|শপিং|জামা|শার্ট|প্যান্ট|জুতা|পোশাক|shop|shopping|cloth|shoe|dress|gift|market)/.test(hay)) {
+      return { ico: 'store', tone: 'pink' };
+    }
+    if (/(পরিবার|মা|বাবা|ভাই|বোন|বাসা\s*থেকে|family|mom|dad|mother|father|brother|sister|parent)/.test(hay)) {
+      return { ico: 'users', tone: 'teal' };
+    }
+    if (/(বেতন|আয়|বোনাস|উপহার|salary|payroll|bonus|earning|wage|stipend)/.test(hay)) {
+      return { ico: 'briefcase', tone: 'emerald' };
+    }
+    if (/(ব্যবসা|দোকান|বিক্রি|লাভ|ক্যাশব্যাক|business|profit|sale|cashback|commission)/.test(hay)) {
+      return { ico: 'coins', tone: 'emerald' };
+    }
+    return t.type === 'income'
+      ? { ico: 'banknote', tone: 'emerald' }
+      : { ico: 'receipt', tone: 'rose' };
+  }
+
+  function renderLedgerTypeFilterChips(typeCounts) {
+    const bar = document.getElementById('v353-type-filter-bar');
+    if (!bar) return;
+    const c = typeCounts || { all: 0, income: 0, expense: 0, transfer: 0 };
+    const chips = [
+      { id: 'all', label: L('সব', 'All'), n: c.all },
+      { id: 'income', label: L('আয়', 'Income'), n: c.income },
+      { id: 'expense', label: L('ব্যয়', 'Expense'), n: c.expense }
+    ];
+    if (c.transfer > 0 || homeTypeFilter === 'transfer') {
+      chips.push({ id: 'transfer', label: L('ট্রান্সফার', 'Transfer'), n: c.transfer });
+    }
+    bar.innerHTML = chips.map((ch) => `
+      <button type="button" class="v353-flt-chip is-${ch.id}${homeTypeFilter === ch.id ? ' active' : ''}" data-tf="${ch.id}">
+        <span>${ch.label}</span><span class="v353-flt-cnt">${ch.n}</span>
+      </button>
+    `).join('');
+    bar.querySelectorAll('[data-tf]').forEach((btn) => {
+      btn.onclick = () => {
+        U().haptic(6);
+        const tf = btn.getAttribute('data-tf') || 'all';
+        homeTypeFilter = (homeTypeFilter === tf && tf !== 'all') ? 'all' : tf;
+        homeRenderLimit = 70;
+        renderCalmLedgerListOnly();
+      };
+    });
+  }
+
+  function openQuickTxByType(type) {
+    U().haptic(8);
+    if (App.UI && typeof App.UI.openTransactionModal === 'function') {
+      App.UI.openTransactionModal();
+      if (type === 'income' || type === 'expense' || type === 'transfer') {
+        setTimeout(() => {
+          const seg = document.querySelector(`#tx-form .segment-btn[data-type="${type}"]`);
+          if (seg) seg.click();
+        }, 90);
+      }
+      return;
+    }
+    if (App.Core && typeof App.Core.openTxModal === 'function') App.Core.openTxModal(type);
+    else if (App.UI && typeof App.UI.openTxModal === 'function') App.UI.openTxModal(type);
+    else document.querySelector('.fab, #fab-add, #add-tx-fab')?.click();
+  }
+
+  function renderQuickActionDock() {
+    const dock = document.getElementById('v308-slot-quickDock');
+    if (!dock) return;
+    const cleanHome = document.documentElement.getAttribute('data-home-clean') === 'true';
+    if (cleanHome || !isHomeWidgetEnabled('quickDock')) {
+      dock.style.display = 'none';
+      dock.innerHTML = '';
+      return;
+    }
+    dock.style.display = '';
+    dock.innerHTML = `
+      <div class="v353-qdock">
+        <button type="button" class="v353-qbtn is-inc" data-qd="income">
+          <span class="v353-qico">${makeSvg(EXTRA_SVG_PATHS.arrowDownLeft, '')}</span>
+          <span class="v353-qlbl">${L('আয়', 'Income')}</span>
+        </button>
+        <button type="button" class="v353-qbtn is-exp" data-qd="expense">
+          <span class="v353-qico">${makeSvg(EXTRA_SVG_PATHS.arrowUpRight, '')}</span>
+          <span class="v353-qlbl">${L('ব্যয়', 'Expense')}</span>
+        </button>
+        <button type="button" class="v353-qbtn is-trf" data-qd="transfer">
+          <span class="v353-qico">${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')}</span>
+          <span class="v353-qlbl">${L('ট্রান্সফার', 'Transfer')}</span>
+        </button>
+        <button type="button" class="v353-qbtn is-sms" data-qd="sms">
+          <span class="v353-qico">${makeSvg(EXTRA_SVG_PATHS.message, '')}</span>
+          <span class="v353-qlbl">${L('SMS পার্স', 'SMS Parse')}</span>
+        </button>
+      </div>
+    `;
+    dock.querySelectorAll('[data-qd]').forEach((b) => {
+      b.onclick = () => {
+        const act = b.getAttribute('data-qd');
+        if (act === 'sms') {
+          U().haptic(8);
+          if (App.V35 && typeof App.V35.openSmsParser === 'function') App.V35.openSmsParser();
+          else openQuickTxByType('expense');
+          return;
+        }
+        openQuickTxByType(act);
+      };
+    });
   }
 
   function renderCalmLedgerListOnly() {
     const listBox = document.getElementById('v303-ledger-list');
     if (!listBox) return;
 
-    const { visibleTx } = computeLedgerSummaryAndRows();
+    const { visibleTx, typeCounts } = computeLedgerSummaryAndRows();
+    renderLedgerTypeFilterChips(typeCounts);
     const esc = (s) => U().escapeHtml(String(s || ''));
 
     if (!visibleTx.length) {
@@ -5544,7 +5653,7 @@ window.App = window.App || {};
             ${makeSvg(EXTRA_SVG_PATHS.clipboard, '')}
           </div>
           <div style="font-size:0.92rem;font-weight:500;color:var(--text);">
-            ${homeSearchQuery.trim() ? L('খুঁজে পাওয়া যায়নি', 'No matching records') : L('এই সময়ে কোনো লেনদেন নেই', 'No transactions in this period')}
+            ${(homeSearchQuery.trim() || homeTypeFilter !== 'all') ? L('খুঁজে পাওয়া যায়নি', 'No matching records') : L('এই সময়ে কোনো লেনদেন নেই', 'No transactions in this period')}
           </div>
           <div style="font-size:0.78rem;">
             ${homeSearchQuery.trim() ? L('অন্য শব্দ লিখে চেষ্টা করুন', 'Try a different keyword') : L('নিচের + বাটনে চাপ দিয়ে নতুন হিসাব লিখুন', 'Tap the + button below to add an entry')}
@@ -5600,6 +5709,10 @@ window.App = window.App || {};
               const dotCls = isInc ? 'inc' : (isTrf ? 'trf' : 'exp');
               const dotSvg = isInc ? EXTRA_SVG_PATHS.plusSmall : (isTrf ? EXTRA_SVG_PATHS.swapArrows : EXTRA_SVG_PATHS.minusSmall);
               const amtCls = isInc ? 'v303-c-inc' : (isTrf ? 'v303-c-rem' : 'v303-c-exp');
+              const catBadge = resolveTxCatBadge(t, catName);
+              const badgeSvg = EXTRA_SVG_PATHS[catBadge.ico] || dotSvg;
+              const isPrivRow = Boolean(S() && S().settings && S().settings.privacyMode);
+              const amtDisplay = isPrivRow ? fmtAmt(t.amount) : `${isInc ? '+' : (isTrf ? '' : '-')}${fmtAmt(t.amount)}`;
 
               return `
                 <div class="v303-swipe-item" data-swipe-id="${esc(t.id)}">
@@ -5608,16 +5721,16 @@ window.App = window.App || {};
                     <div class="v303-sw-act v303-sw-del"><span>${L('মুছুন', 'Delete')}</span>${makeSvg(EXTRA_SVG_PATHS.trash, '')}</div>
                   </div>
                   <div class="v303-tx-row is-${dotCls}" data-tx-id="${esc(t.id)}">
+                    <span class="v353-cat-ico tone-${catBadge.tone}" aria-hidden="true">${makeSvg(badgeSvg, '')}</span>
                     <div class="v303-tx-left">
                       <div class="v303-tx-title">${esc(title)}</div>
                       <div class="v303-tx-sub">
-                        <span class="v303-type-dot ${dotCls}">${makeSvg(dotSvg, '')}</span>
                         ${timeStr ? `<span>${esc(timeStr)}</span>` : ''}
-                        ${walName ? `<span>· ${esc(walName)}</span>` : ''}
+                        ${walName ? `<span>${timeStr ? '· ' : ''}${esc(walName)}</span>` : ''}
                       </div>
                     </div>
                     <div class="v303-tx-right">
-                      <div class="v303-tx-amt ${amtCls}">${esc(fmtAmt(t.amount))}</div>
+                      <div class="v303-tx-amt ${amtCls}">${esc(amtDisplay)}</div>
                       <span class="v303-cat-pill">${esc(catName)}</span>
                     </div>
                     <button type="button" class="v303-tx-more" data-tx-more="${esc(t.id)}" aria-label="Options">
@@ -5721,6 +5834,7 @@ window.App = window.App || {};
   const HOME_WIDGETS_KEY = 'ortholipi_v308_home_widgets';
   const DEFAULT_HOME_WIDGETS = [
     { id: 'summary', bn: 'মোট ব্যালেন্স ও সারাংশ কার্ড', en: 'Total Balance & Summary Card', on: true },
+    { id: 'quickDock', bn: 'কুইক অ্যাকশন ডক (+আয় / -ব্যয় / ট্রান্সফার / SMS)', en: 'Quick Action Dock (Add / Transfer / SMS)', on: true },
     { id: 'insight', bn: 'স্মার্ট ইনসাইট ও সঞ্চয় তথ্য', en: 'Smart Insight & Savings', on: true },
     { id: 'wallets', bn: 'ওয়ালেট সমূহ', en: 'Wallets Strip', on: true },
     { id: 'quickEntry', bn: 'কুইক এন্ট্রি শর্টকাট (+আয় / -ব্যয়)', en: 'Quick Entry Shortcuts', on: false },
@@ -5747,7 +5861,16 @@ window.App = window.App || {};
       }
     });
     DEFAULT_HOME_WIDGETS.forEach((def) => {
-      if (!seen.has(def.id)) out.push(Object.assign({}, def));
+      if (!seen.has(def.id)) {
+        const item = Object.assign({}, def);
+        if (def.id === 'quickDock') {
+          const sIdx = out.findIndex((x) => x.id === 'summary');
+          if (sIdx >= 0) out.splice(sIdx + 1, 0, item);
+          else out.unshift(item);
+        } else {
+          out.push(item);
+        }
+      }
     });
     return out;
   }
@@ -6006,6 +6129,7 @@ window.App = window.App || {};
     if (!calmRoot) return;
     const slotMap = {
       summary: document.getElementById('v303-sum-mount'),
+      quickDock: document.getElementById('v308-slot-quickDock'),
       wallets: document.getElementById('v308-slot-wallets'),
       quickEntry: document.getElementById('v308-slot-quickEntry'),
       budget: document.getElementById('v308-slot-budget'),
@@ -6053,12 +6177,12 @@ window.App = window.App || {};
         walMount.innerHTML = `
           <div class="v304-wallet-strip">
             <button type="button" class="v304-wal-pill ${homeWalletFilter === 'all' ? 'active' : ''}" data-wf="all">
-              <span class="v304-wal-name">${L('সব ওয়ালেট', 'All Wallets')}</span>
+              <span class="v304-wal-name"><span class="v353-wal-ico">${makeSvg(EXTRA_SVG_PATHS.layoutGrid, '')}</span>${L('সব ওয়ালেট', 'All Wallets')}</span>
               <span class="v304-wal-bal">${esc(fmtAmt(totalBal))}</span>
             </button>
             ${walItems.map((w) => `
               <button type="button" class="v304-wal-pill ${homeWalletFilter === w.id ? 'active' : ''}" data-wf="${esc(w.id)}">
-                <span class="v304-wal-name">${esc(w.name)}</span>
+                <span class="v304-wal-name"><span class="v353-wal-ico">${makeSvg(EXTRA_SVG_PATHS.walletMini, '')}</span>${esc(w.name)}</span>
                 <span class="v304-wal-bal">${esc(fmtAmt(w.bal))}</span>
               </button>
             `).join('')}
@@ -6196,15 +6320,19 @@ window.App = window.App || {};
     };
   }
 
-  function renderCmpChipHtml(kind, pct, mode, hasPrev, isPriv) {
+  function renderCmpChipHtml(kind, pct, mode, hasPrev, curAmt, isPriv) {
     if (mode === 'total') {
       return `<span class="v351-cmp-chip is-muted">${kind === 'inc' ? L('সব আয়', 'All-time') : L('সব ব্যয়', 'All-time')}</span>`;
     }
-    if (!hasPrev || pct === null) {
-      return `<span class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('নতুন দিন', 'New day') : L('নতুন মাস', 'New month')}</span>`;
+    if (!hasPrev) {
+      return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('নতুন দিন', 'New day') : L('নতুন মাস', 'New month')}</button>`;
+    }
+    if (pct === null) {
+      const zeroTxt = curAmt > 0 ? L('আগে ৳০', 'From ৳0') : '— 0%';
+      return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${zeroTxt}</button>`;
     }
     if (pct === 0) {
-      return `<span class="v351-cmp-chip is-muted" data-cmp-open="${kind}">— 0%</span>`;
+      return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">— 0%</button>`;
     }
     const isUp = pct > 0;
     const isGood = kind === 'inc' ? isUp : !isUp;
@@ -6311,8 +6439,8 @@ window.App = window.App || {};
     }
 
     const cmp = computePeriodComparison(homePeriod, curYM, homeWalletFilter);
-    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, isPriv);
-    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, isPriv);
+    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, cmp.curInc, isPriv);
+    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, cmp.curExp, isPriv);
     const ratioPct = income > 0 ? Math.min(100, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
     const ratioRawPct = income > 0 ? Math.round((expense / income) * 100) : 0;
     const ratioCls = income <= 0 && expense > 0 ? 'is-danger' : (ratioRawPct >= 95 ? 'is-danger' : (ratioRawPct >= 70 ? 'is-warn' : 'is-ok'));
@@ -6323,54 +6451,67 @@ window.App = window.App || {};
         : (expense > 0 ? L('এই সময়ে এখনো আয় যুক্ত হয়নি', 'No income logged in this period') : L('কোনো লেনদেন নেই', 'No activity yet')));
 
     sumBox.innerHTML = `
-      <div class="v303-sum-card">
-        <div class="v303-period-bar" role="tablist">
-          <button type="button" class="v303-period-btn ${homePeriod === 'today' ? 'active' : ''}" data-hp="today">${L('আজ', 'Today')}</button>
-          <button type="button" class="v303-period-btn ${homePeriod === 'month' ? 'active' : ''}" data-hp="month" id="v304-month-pill-btn">
-            <span>${esc(monthBtnText)}</span><span class="v304-caret">▾</span>
-          </button>
-          <button type="button" class="v303-period-btn ${homePeriod === 'total' ? 'active' : ''}" data-hp="total">${L('মোট', 'Total')}</button>
+      <div class="v353-hero-lower">
+        <div class="v353-sum-fx-clip" aria-hidden="true">
+          <span class="v353-hero-arc is-a"></span>
+          <span class="v353-hero-arc is-b"></span>
         </div>
-
-        <div class="v303-sum-grid">
-          <div class="v303-sum-col">
-            <span class="v303-sum-lbl v303-c-inc">${L('আয়', 'Income')}</span>
-            <span class="v303-sum-val v303-c-inc" id="v303-val-inc">${esc(fmtAmt(income))}</span>
-            ${incChipHtml}
-          </div>
-          <div class="v303-sum-col">
-            <span class="v303-sum-lbl v303-c-exp">${L('ব্যয়', 'Expense')}</span>
-            <span class="v303-sum-val v303-c-exp" id="v303-val-exp">${esc(fmtAmt(expense))}</span>
-            ${expChipHtml}
-          </div>
-          <div class="v303-sum-col is-rem">
-            <span class="v303-sum-lbl v303-c-rem">${L('অবশিষ্ট', 'Remaining')}</span>
-            <span class="v303-sum-val v303-c-rem is-rem-big" id="v303-val-rem">${esc(fmtAmt(remaining))}</span>
-          </div>
-        </div>
-
-        <div class="v351-ratio-wrap" aria-label="${esc(ratioLbl)}">
-          <div class="v351-ratio-track">
-            <div class="v351-ratio-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
-          </div>
-          <span class="v351-ratio-lbl">${esc(ratioLbl)}</span>
-        </div>
-
-        <div class="v303-sum-meta" style="justify-content:space-between;">
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;flex:1;">
-            ${metaChips.length
-              ? metaChips.map((c) => `<span class="v303-meta-chip">${esc(c)}</span>`).join('')
-              : `<span class="v303-meta-chip">${esc(getMonthYearLabel(curYM))}</span>`}
-          </div>
-          <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button type="button" class="v303-card-pill-btn" id="v303-open-mcard" aria-label="${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}">
-              ${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}
-              <span>${L('কার্ড', 'Card')}</span>
+        <div class="v303-sum-card v353-hero-card">
+          <div class="v303-period-bar" role="tablist">
+            <button type="button" class="v303-period-btn ${homePeriod === 'today' ? 'active' : ''}" data-hp="today">${L('আজ', 'Today')}</button>
+            <button type="button" class="v303-period-btn ${homePeriod === 'month' ? 'active' : ''}" data-hp="month" id="v304-month-pill-btn">
+              <span>${esc(monthBtnText)}</span><span class="v304-caret">▾</span>
             </button>
-            <button type="button" class="v303-mini-icon-btn" id="v303-home-eye" aria-label="${isPriv ? L('ব্যালেন্স দেখান', 'Show Balance') : L('ব্যালেন্স লুকান', 'Hide Balance')}">
-              ${makeSvg(isPriv ? EXTRA_SVG_PATHS.eyeOff : EXTRA_SVG_PATHS.eyeCheck, '')}
-            </button>
+            <button type="button" class="v303-period-btn ${homePeriod === 'total' ? 'active' : ''}" data-hp="total">${L('মোট', 'Total')}</button>
           </div>
+
+          <div class="v353-bal-row">
+            <div class="v353-bal-main">
+              <div class="v353-bal-lbl">${L('অবশিষ্ট ব্যালেন্স', 'Remaining Balance')}</div>
+              <div class="v353-bal-val" id="v303-val-rem">${esc(fmtAmt(remaining))}</div>
+            </div>
+            <div class="v353-bal-actions">
+              <button type="button" class="v303-card-pill-btn" id="v303-open-mcard" aria-label="${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}">
+                ${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}
+                <span>${L('কার্ড', 'Card')}</span>
+              </button>
+              <button type="button" class="v303-mini-icon-btn" id="v303-home-eye" aria-label="${isPriv ? L('ব্যালেন্স দেখান', 'Show Balance') : L('ব্যালেন্স লুকান', 'Hide Balance')}">
+                ${makeSvg(isPriv ? EXTRA_SVG_PATHS.eyeOff : EXTRA_SVG_PATHS.eyeCheck, '')}
+              </button>
+            </div>
+          </div>
+
+          <div class="v353-io-strip">
+            <div class="v353-io-box is-inc">
+              <span class="v353-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowDownLeft, '')}</span>
+              <div class="v353-io-copy">
+                <span class="v353-io-lbl">${L('আয়', 'Income')}</span>
+                <span class="v353-io-val" id="v303-val-inc">${esc(fmtAmt(income))}</span>
+              </div>
+              <div class="v353-io-chip">${incChipHtml}</div>
+            </div>
+            <div class="v353-io-box is-exp">
+              <span class="v353-io-ico">${makeSvg(EXTRA_SVG_PATHS.arrowUpRight, '')}</span>
+              <div class="v353-io-copy">
+                <span class="v353-io-lbl">${L('ব্যয়', 'Expense')}</span>
+                <span class="v353-io-val" id="v303-val-exp">${esc(fmtAmt(expense))}</span>
+              </div>
+              <div class="v353-io-chip">${expChipHtml}</div>
+            </div>
+          </div>
+
+          <div class="v351-ratio-wrap" aria-label="${esc(ratioLbl)}">
+            <div class="v351-ratio-track">
+              <div class="v351-ratio-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
+            </div>
+            <span class="v351-ratio-lbl">${esc(ratioLbl)}</span>
+          </div>
+
+          ${metaChips.length ? `
+            <div class="v353-meta-row">
+              ${metaChips.map((c) => `<span class="v303-meta-chip">${esc(c)}</span>`).join('')}
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -6465,17 +6606,19 @@ window.App = window.App || {};
         calmRoot.className = 'no-translate';
         calmRoot.innerHTML = `
           <div id="v303-sum-mount"></div>
+          <div id="v308-slot-quickDock"></div>
           <div id="v308-slot-wallets"></div>
           <div id="v308-slot-quickEntry"></div>
           <div id="v308-slot-budget"></div>
           <div id="v308-slot-dues"></div>
           <div id="v308-slot-notes"></div>
-          <div id="v308-ledger-section" style="display:flex;flex-direction:column;gap:13px;">
+          <div id="v308-ledger-section" style="display:flex;flex-direction:column;gap:12px;">
             <div class="v303-search-wrap">
               ${makeSvg(EXTRA_SVG_PATHS.search, '')}
               <input type="text" id="v303-home-search" autocomplete="off" placeholder="${L('খুঁজুন (নোট, ক্যাটাগরি, টাকা)...', 'Search...')}" />
               <button type="button" class="v303-search-clear" id="v303-home-search-clr" aria-label="Clear">×</button>
             </div>
+            <div id="v353-type-filter-bar" class="v353-flt-bar" role="tablist" aria-label="Filter transactions"></div>
             <div id="v303-ledger-list"></div>
           </div>
         `;
@@ -6513,10 +6656,12 @@ window.App = window.App || {};
       if (ledSec) ledSec.style.display = isHomeWidgetEnabled('ledger') ? 'flex' : 'none';
 
       renderCalmSummaryCardOnly();
+      renderQuickActionDock();
       renderWalletsAndNotesStrip();
       renderExtraWidgetsIntoCalmHome();
       renderCalmLedgerListOnly();
       applyHomeWidgetsOrder(calmRoot);
+      if (App.V35 && typeof App.V35.refreshForecast === 'function') App.V35.refreshForecast();
 
       if (!homeObserver) {
         homeObserver = new MutationObserver(() => {
@@ -7969,7 +8114,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.2');
+      : (window.APP_VERSION || '3.5.3');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
@@ -8198,11 +8343,20 @@ window.App = window.App || {};
       const root = document.documentElement;
       const topbar = document.getElementById('v30-ctx-topbar');
       const sumMount = document.getElementById('v303-sum-mount');
+      const mc = document.getElementById('main-content');
+      if (mc) {
+        const mcs = window.getComputedStyle(mc);
+        const pl = parseFloat(mcs.paddingLeft) || 14;
+        const pr = parseFloat(mcs.paddingRight) || 14;
+        root.style.setProperty('--ol-mc-pl', `${pl}px`);
+        root.style.setProperty('--ol-mc-pr', `${pr}px`);
+      }
       const tbH = (topbar && topbar.offsetHeight > 0) ? Math.round(topbar.getBoundingClientRect().height) : 58;
-      const sumH = (sumMount && sumMount.offsetHeight > 0) ? Math.round(sumMount.getBoundingClientRect().height) : 206;
+      const sumH = (sumMount && sumMount.offsetHeight > 0) ? Math.round(sumMount.getBoundingClientRect().height) : 184;
 
       root.style.setProperty('--ol-topbar-h', `${tbH}px`);
       root.style.setProperty('--ol-sum-h', `${sumH}px`);
+      root.style.setProperty('--ol-hero-total-h', `${tbH + sumH}px`);
 
       const sc = detectScrollEl();
       const isMcScroll = sc !== window;
@@ -8309,6 +8463,7 @@ window.App = window.App || {};
         homeMonthYM = '';
         homeSearchQuery = '';
         homeWalletFilter = 'all';
+        homeTypeFilter = 'all';
         homeRenderLimit = 70;
         prevSummaryNums = { inc: null, exp: null, rem: null };
         lastUndoTx = null;
@@ -8409,6 +8564,10 @@ window.App = window.App || {};
   syncPageVis();
 
   document.addEventListener('DOMContentLoaded', () => {
+    try {
+      document.documentElement.setAttribute('data-v303-ctx-bar', 'on');
+      updateContextTopBar();
+    } catch (_) {}
     installMobileKeyboardGuard();
     installFintechOnboarding();
     installPinnedHomeScrollEngine();
