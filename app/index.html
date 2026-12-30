@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light" data-accent="emerald" data-font="md">
+<html lang="bn" data-theme="light" data-accent="emerald" data-font="md" data-v303-ctx-bar="on">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#1e3a8a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/v30-collab-export.css" />
   <link rel="stylesheet" href="css/v30-pwa-perf.css" />
   <link rel="stylesheet" href="css/v35-flagship-pro.css" />
-  <script>window.APP_VERSION = '3.5.2';</script>
+  <script>window.APP_VERSION = '3.5.3';</script>
   <style>
     html[data-theme="dark"] body,
     html[data-theme="dark"] #splash-screen { background: #11151c !important; color: #e2e8f0 !important; }
@@ -38,13 +38,20 @@
     html[data-boot-pin-pending="true"] #fab-add,
     html[data-boot-pin-pending="true"] #fab-quick-add,
     html[data-boot-pin-pending="true"] .fab { opacity: 0 !important; pointer-events: none !important; }
+    html[data-v303-ctx-bar="on"] #app-bar,
+    html[data-v303-ctx-bar="on"] header:not(#v30-ctx-topbar):not(.v303-sub-header) { display: none !important; }
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] #splash-screen { background: #0f172a !important; }
+    html[data-theme="dark"][data-amoled="true"] body,
+    html[data-theme="dark"][data-amoled="true"] #splash-screen { background: #000000 !important; }
   </style>
   <script>
     (function(){
       try {
+        var r = document.documentElement;
+        r.setAttribute('data-v303-ctx-bar', 'on');
         var b = JSON.parse(localStorage.getItem('ortholipi_fast_boot_v1') || 'null');
         if (!b || typeof b !== 'object') return;
-        var r = document.documentElement;
         if (b.theme === 'dark' || b.theme === 'light') r.setAttribute('data-theme', b.theme);
         if (b.amoled) r.setAttribute('data-amoled', 'true');
         if (b.accent) r.setAttribute('data-accent', b.accent);
@@ -62,7 +69,7 @@
           document.title = 'Ortho Lipi — Personal Finance Manager';
         }
         var mt = document.querySelector('meta[name="theme-color"]');
-        if (mt) mt.setAttribute('content', b.amoled ? '#090d16' : (b.theme === 'dark' ? '#151e30' : '#e8f1ff'));
+        if (mt) mt.setAttribute('content', b.amoled ? '#0c1a3e' : (b.theme === 'dark' ? '#0f1f4a' : '#1e3a8a'));
       } catch (_) {}
     })();
   </script>
