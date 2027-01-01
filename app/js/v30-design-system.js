@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.6.0';
+  const WHATS_NEW_VER = '3.6.1';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.6.0');
+        : (window.APP_VERSION || '3.6.1');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'utensils',
-        title: L('Excel-স্টাইল ইন্টারেক্টিভ মাসিক মিল ম্যাট্রিক্স ও লাইভ সিমুলেটর', 'Interactive Monthly Meal Matrix & Live Rate Simulator'),
-        desc: L('মিল খাতার যেকোনো সেলে ট্যাপ করলেই (0→1→2→2.5→3) মিল ও মিল-রেট লাইভ আপডেট হবে। সাথে আছে টার্গেট রেট সিমুলেটর ও দৈনিক সেফ বাজার লিমিট।', 'Tap any cell in the sticky monthly meal grid to edit live, plus project target meal rates & daily safe bazar budgets.')
+        ico: 'search',
+        title: L('বিশ্বমানের সেটিংস হাব: ইউনিভার্সাল সার্চ ও ৩-পিল লাইভ ড্যাশবোর্ড', 'World-Class Settings Hub: Live Search & 3-Pill Status'),
+        desc: L('সেটিংসের ওপরেই বাংলা/ইংরেজি লাইভ সার্চ (২২+ অপশন), রিয়েল-টাইম সিঙ্ক/সিকিউরিটি/ভল্ট স্ট্যাটাস পিল এবং প্রতিটি সারিতে লাইভ স্টেট ব্যাজ।', 'Instant bilingual settings search (22+ actions), real-time Sync/Security/Vault status bar, and dynamic state badges on every row.')
       },
       {
-        ico: 'activity',
-        title: L('বাজার দর রাডার (Inflation Tracker) ও স্মার্ট বাজার চেকলিস্ট', 'Bazar Price Inflation Radar & Smart Shopping Checklist'),
-        desc: L('চাল, তেল, ডিমের দাম কত % বাড়ল-কমল তা অটো ট্র্যাক করুন এবং বাজারের চেকলিস্ট টিক দিয়ে ১-ট্যাপেই মেস বাজার এন্ট্রিতে কনভার্ট করুন।', 'Track item price inflation across months and convert checked market shopping lists into Mess Bazar entries in 1 tap.')
+        ico: 'swapArrows',
+        title: L('ফেসবুক/ইউটিউব-স্টাইল কুইক অ্যাকাউন্ট সুইচার ও অ্যাকাউন্টস সেন্টার', 'Meta/Google-Grade Account Switcher & Accounts Center'),
+        desc: L('প্রোফাইল হেডার থেকেই ১-ট্যাপে সংরক্ষিত অ্যাকাউন্ট সুইচ (আনসিঙ্কড ডেটা সেফটি গার্ডসহ), অ্যাক্টিভ ডিভাইস ম্যানেজার ও আপগ্রেডেড লগইন অভিজ্ঞতা।', '1-tap saved account switcher right from Settings header with unsynced safety guards, active device sessions & polished Auth Center.')
       },
       {
-        ico: 'shieldCheck',
-        title: L('অটো ফেয়ার ডিউটি রোস্টার ও অফিশিয়াল A4 PDF অডিট স্টেটমেন্ট', 'Auto Fair Duty Roster & Official A4 PDF Audit Statement'),
-        desc: L('ছুটিতে থাকা সদস্য বাদ দিয়ে ১-ক্লিকেই পুরো মাসের বাজার ডিউটি রোস্টার তৈরি করুন এবং ম্যানেজার-সাক্ষীর স্বাক্ষরসহ A4 প্রিন্টেবল PDF রিপোর্ট নিন।', 'Auto-generate fair bazar duty rotations skipping members on leave, and print/download official signed A4 PDF statements.')
+        ico: 'idCard',
+        title: L('ডিজিটাল ফিন্যান্সিয়াল আইডেন্টিটি প্রোফাইল ও স্ক্যানযোগ্য QR কার্ড', 'Digital Financial Identity Profile & Scannable QR Card'),
+        desc: L('মাসিক আয়ের লক্ষ্য, সঞ্চয়ের টার্গেট %, ডিফল্ট বিকাশ/নগদ পেমেন্ট নম্বর, লগিং স্ট্রিক ব্যাজ এবং ১-ট্যাপে শেয়ারযোগ্য ডিজিটাল কন্টাক্ট/ইমার্জেন্সি QR কার্ড।', 'Monthly income/savings goals, default bKash/Nagad payment number, live streak badges, and 1-tap shareable Digital Contact QR card.')
       }
     ];
 
@@ -2132,7 +2132,12 @@ window.App = window.App || {};
       birthday: st.profileBirthday || ext.birthday || '',
       district: st.profileDistrict || ext.district || '',
       profession: st.profileProfession || ext.profession || '',
-      blood: st.profileBlood || ext.blood || ''
+      blood: st.profileBlood || ext.blood || '',
+      bio: (st.profileBio && st.profileBio !== 'আমার ব্যক্তিগত হিসাব খাতা') ? st.profileBio : (ext.bio || ''),
+      incomeGoal: st.profileIncomeGoal !== undefined ? String(st.profileIncomeGoal || '') : String(ext.incomeGoal || ''),
+      savingsGoalPct: st.profileSavingsGoalPct !== undefined ? String(st.profileSavingsGoalPct || '') : String(ext.savingsGoalPct || ''),
+      paymentNumber: st.profilePaymentNumber || ext.paymentNumber || '',
+      emergencyPhone: st.profileEmergencyPhone || ext.emergencyPhone || ''
     };
   }
 
@@ -2171,6 +2176,11 @@ window.App = window.App || {};
       if (patch.district !== undefined) saveMap.push(['profileDistrict', patch.district]);
       if (patch.profession !== undefined) saveMap.push(['profileProfession', patch.profession]);
       if (patch.blood !== undefined) saveMap.push(['profileBlood', patch.blood]);
+      if (patch.bio !== undefined) saveMap.push(['profileBio', patch.bio]);
+      if (patch.incomeGoal !== undefined) saveMap.push(['profileIncomeGoal', patch.incomeGoal]);
+      if (patch.savingsGoalPct !== undefined) saveMap.push(['profileSavingsGoalPct', patch.savingsGoalPct]);
+      if (patch.paymentNumber !== undefined) saveMap.push(['profilePaymentNumber', patch.paymentNumber]);
+      if (patch.emergencyPhone !== undefined) saveMap.push(['profileEmergencyPhone', patch.emergencyPhone]);
 
       Promise.all(saveMap.map(([k, v]) => S().saveSetting(k, v).catch(() => {}))).then(() => {
         if (App.CloudSync && typeof App.CloudSync.markDirty === 'function') {
@@ -2981,7 +2991,7 @@ window.App = window.App || {};
         <input type="hidden" id="v303-prof-inp" value="${esc(currentVal)}" />
       `;
     } else {
-      const inpType = type === 'tel' ? 'tel' : (type === 'email' ? 'email' : 'text');
+      const inpType = type === 'tel' ? 'tel' : (type === 'email' ? 'email' : ((type === 'number' || type === 'percent') ? 'number' : 'text'));
       inputHtml = `<input type="${inpType}" id="v303-prof-inp" class="form-control" value="${esc(currentVal)}" placeholder="${esc(title)}" style="margin:8px 0 14px;" />`;
     }
 
@@ -3016,6 +3026,13 @@ window.App = window.App || {};
             if (dEl && mEl && yEl) {
               val = `${yEl.value}-${String(mEl.value).padStart(2, '0')}-${String(dEl.value).padStart(2, '0')}`;
             }
+          }
+          if (type === 'percent' && val !== '') {
+            const n = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+            val = String(n);
+          } else if (type === 'number' && val !== '') {
+            const n = Math.max(0, Math.round((Number(val) || 0) * 100) / 100);
+            val = String(n);
           }
           const patch = {};
           patch[field] = val;
@@ -3240,8 +3257,111 @@ window.App = window.App || {};
     }, 30);
   }
 
+  function openDigitalIdentityCardModal() {
+    const p = getProfileExt();
+    const esc = (s) => U().escapeHtml(String(s || ''));
+    const displayName = p.name || L('ব্যবহারকারী', 'Ortho Lipi User');
+    const profText = p.profession ? trDistrictOrProf(p.profession, PRESET_PROFESSIONS) : '';
+    const distText = p.district ? trDistrictOrProf(p.district, BD_DISTRICTS_64) : '';
+    const initial = displayName.slice(0, 1).toUpperCase();
+    const vcardLines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${displayName}`,
+      p.phone ? `TEL;TYPE=CELL:${p.phone}` : '',
+      p.email ? `EMAIL:${p.email}` : '',
+      distText ? `ADR:;;;${distText};;;Bangladesh` : '',
+      profText ? `TITLE:${profText}` : '',
+      (p.blood || p.paymentNumber) ? `NOTE:${[p.blood ? `Blood: ${p.blood}` : '', p.paymentNumber ? `Pay: ${p.paymentNumber}` : '', p.emergencyPhone ? `ICE: ${p.emergencyPhone}` : ''].filter(Boolean).join(' | ')}` : '',
+      'END:VCARD'
+    ].filter(Boolean).join('\n');
+
+    U().openModal(
+      L('ডিজিটাল কন্টাক্ট ও ইমার্জেন্সি কার্ড', 'Digital Contact & Emergency Card'),
+      `
+        <div class="v361-idcard-wrap no-translate">
+          <div class="v361-idcard">
+            <div class="v361-idc-top">
+              <div class="v361-idc-av">${renderAvatarInner(p, initial)}</div>
+              <div class="v361-idc-head">
+                <strong>${esc(displayName)}</strong>
+                <span>${esc([profText, distText].filter(Boolean).join(' · ') || L('অর্থলিপি ভেরিফায়েড সদস্য', 'Ortho Lipi Member'))}</span>
+              </div>
+              ${p.blood ? `<span class="v361-idc-blood">${esc(p.blood)}</span>` : ''}
+            </div>
+
+            <div class="v361-idc-qrbox">
+              <canvas id="v361-idc-qr" width="164" height="164"></canvas>
+              <small>${L('যেকোনো ফোনের ক্যামেরা দিয়ে স্ক্যান করে কন্টাক্ট সেভ করুন', 'Scan with any camera to save contact card')}</small>
+            </div>
+
+            <div class="v361-idc-grid">
+              ${p.phone ? `<div><span>${L('ফোন', 'Phone')}</span><strong>${esc(p.phone)}</strong></div>` : ''}
+              ${p.paymentNumber ? `<div><span>${L('বিকাশ / নগদ পেমেন্ট', 'Payment No')}</span><strong>${esc(p.paymentNumber)}</strong></div>` : ''}
+              ${p.emergencyPhone ? `<div><span>${L('জরুরি যোগাযোগ (ICE)', 'Emergency (ICE)')}</span><strong>${esc(p.emergencyPhone)}</strong></div>` : ''}
+              ${p.email ? `<div><span>${L('ইমেইল', 'Email')}</span><strong>${esc(p.email)}</strong></div>` : ''}
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="v361-idc-share">${makeSvg(EXTRA_SVG_PATHS.share2, '')} ${L('কার্ড শেয়ার', 'Share Info')}</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v361-idc-copy">${makeSvg(EXTRA_SVG_PATHS.copy, '')} ${p.paymentNumber ? L('পেমেন্ট নম্বর কপি', 'Copy Pay No') : L('তথ্য কপি', 'Copy Info')}</button>
+          </div>
+        </div>
+      `
+    );
+
+    setTimeout(() => {
+      const cv = document.getElementById('v361-idc-qr');
+      if (cv && App.CollabExport && typeof App.CollabExport.drawQrToCanvas === 'function') {
+        let drawn = false;
+        try { drawn = Boolean(App.CollabExport.drawQrToCanvas(cv, vcardLines)); } catch (_) {}
+        if (!drawn) {
+          const compact = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${displayName.slice(0, 24)}`,
+            p.phone ? `TEL:${p.phone}` : '',
+            p.email ? `EMAIL:${p.email}` : '',
+            'END:VCARD'
+          ].filter(Boolean).join('\n');
+          try { drawn = Boolean(App.CollabExport.drawQrToCanvas(cv, compact)); } catch (_) {}
+        }
+        if (!drawn && cv.parentElement) cv.parentElement.style.display = 'none';
+      } else if (cv && cv.parentElement) {
+        cv.parentElement.style.display = 'none';
+      }
+      const shareTextBody = [
+        `🪪 ${displayName}`,
+        profText ? `${L('পেশা:', 'Role:')} ${profText}` : '',
+        distText ? `${L('জেলা:', 'District:')} ${distText}` : '',
+        p.phone ? `${L('ফোন:', 'Phone:')} ${p.phone}` : '',
+        p.paymentNumber ? `${L('বিকাশ/নগদ:', 'Payment:')} ${p.paymentNumber}` : '',
+        p.blood ? `${L('রক্তের গ্রুপ:', 'Blood:')} ${p.blood}` : '',
+        p.emergencyPhone ? `${L('জরুরি নম্বর:', 'Emergency:')} ${p.emergencyPhone}` : ''
+      ].filter(Boolean).join('\n');
+
+      const sh = document.getElementById('v361-idc-share');
+      if (sh) {
+        sh.onclick = async () => {
+          if (navigator.share) {
+            try { await navigator.share({ title: displayName, text: shareTextBody }); return; } catch (_) {}
+          }
+          copyTextSafe(shareTextBody, L('কন্টাক্ট কার্ড', 'Contact Card'));
+        };
+      }
+      const cp = document.getElementById('v361-idc-copy');
+      if (cp) {
+        cp.onclick = () => {
+          if (p.paymentNumber) copyTextSafe(p.paymentNumber, L('পেমেন্ট নম্বর', 'Payment Number'));
+          else copyTextSafe(shareTextBody, L('কন্টাক্ট তথ্য', 'Contact Info'));
+        };
+      }
+    }, 35);
+  }
+
   function openProfileSubpage() {
-    openSettingsSubpage('profile', L('প্রোফাইল', 'Profile'), (body) => {
+    openSettingsSubpage('profile', L('প্রোফাইল ও আইডেন্টিটি', 'Profile & Identity'), (body) => {
       const p = getProfileExt();
       const pct = computeProfileCompletion(p);
       const displayName = p.name || L('ব্যবহারকারী', 'User');
@@ -3250,26 +3370,110 @@ window.App = window.App || {};
       const genderLabel = p.gender === 'Male' ? L('পুরুষ', 'Male')
         : (p.gender === 'Female' ? L('নারী', 'Female') : (p.gender ? L('অন্যান্য', 'Other') : ''));
 
+      const streak = (S() && typeof S().getLoggingStreak === 'function') ? Number(S().getLoggingStreak() || 0) : 0;
+      const accCount = (S() && Array.isArray(S().accounts)) ? S().accounts.length : 1;
+      const txCount = (S() && Array.isArray(S().transactions)) ? S().transactions.length : 0;
+      const sym = getCurrencySym();
+
       body.innerHTML = `
-        <div class="v303-prof-hero">
-          <button type="button" class="v308-prof-av-btn" id="v308-change-photo-btn" aria-label="${L('ছবি পরিবর্তন', 'Change Photo')}">
-            <div class="v303-avatar">${renderAvatarInner(p, initial)}</div>
-            <span class="v308-cam-badge">${makeSvg(EXTRA_SVG_PATHS.cameraIcon, '')}</span>
-          </button>
-          <div style="min-width:0;flex:1;">
-            <div class="v303-prof-name">${esc(displayName)}</div>
-            <div class="v303-prof-pills">
-              <span class="v303-badge-soft v303-badge-info">${L('অর্থলিপি সদস্য', 'Ortho Lipi')}</span>
-              <span class="v303-badge-soft">${pct}%</span>
-            </div>
-            <button type="button" id="v308-change-photo-link"
-              style="margin-top:6px;border:none;background:transparent;padding:0;color:#2563eb;font-size:0.78rem;font-weight:500;cursor:pointer;">
-              ${L('প্রোফাইল ছবি পরিবর্তন করুন', 'Change profile photo')}
+        <!-- Executive Gradient Digital ID Banner -->
+        <div class="v361-prof-banner">
+          <div class="v361-pb-top">
+            <button type="button" class="v308-prof-av-btn v361-pb-av" id="v308-change-photo-btn" aria-label="${L('ছবি পরিবর্তন', 'Change Photo')}">
+              <div class="v303-avatar">${renderAvatarInner(p, initial)}</div>
+              <span class="v308-cam-badge">${makeSvg(EXTRA_SVG_PATHS.cameraIcon, '')}</span>
             </button>
+            <div class="v361-pb-copy">
+              <div class="v361-pb-name">
+                <span>${esc(displayName)}</span>
+                ${p.emailLocked ? `<span class="v361-ver-chip">✓ ${L('ভেরিফায়েড', 'Verified')}</span>` : ''}
+              </div>
+              <div class="v361-pb-bio">${esc(p.bio || (p.profession ? trDistrictOrProf(p.profession, PRESET_PROFESSIONS) : L('আপনার ফিন্যান্সিয়াল প্রোফাইল সাজান', 'Personalize your financial profile')))}</div>
+              <div class="v361-pb-acts">
+                <button type="button" class="v361-pb-btn" id="v308-change-photo-link">${L('ছবি বদলান', 'Edit Photo')}</button>
+                <button type="button" class="v361-pb-btn is-qr" id="v361-open-idcard">${makeSvg(EXTRA_SVG_PATHS.idCard, '')} ${L('ডিজিটাল QR কার্ড', 'Contact QR')}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="v361-pb-prog">
+            <div class="v361-pb-track"><div class="v361-pb-fill" style="width:${pct}%;"></div></div>
+            <span>${L(`প্রোফাইল ${pct}% সম্পূর্ণ`, `${pct}% complete`)}</span>
+          </div>
+
+          <div class="v361-pb-stats">
+            <div><span>${L('লগিং স্ট্রিক', 'Streak')}</span><strong>${streak} ${L('দিন', 'd')}</strong></div>
+            <div><span>${L('হিসাব খাতা', 'Ledgers')}</span><strong>${accCount}</strong></div>
+            <div><span>${L('মোট লেনদেন', 'Records')}</span><strong>${txCount}</strong></div>
           </div>
         </div>
 
+        <!-- Financial Identity Section (NEW in v3.6.1) -->
+        <div class="v361-sec-lbl">${L('ফিন্যান্সিয়াল আইডেন্টিটি ও লক্ষ্য', 'Financial Identity & Goals')}</div>
         <div class="v303-group">
+          <div class="v303-row" id="v361-ed-payno" role="button" tabindex="0">
+            <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.creditCard, '')}</span>
+            <div class="v303-row-main">
+              ${p.paymentNumber
+                ? `<span class="v303-field-lbl">${L('ডিফল্ট পেমেন্ট নম্বর (বিকাশ/নগদ/ব্যাংক)', 'Default Payment Number')}</span><span class="v303-field-val">${esc(p.paymentNumber)}</span>`
+                : `<span class="v303-field-placeholder">${L('বিকাশ / নগদ পেমেন্ট নম্বর যোগ করুন', 'Add bKash / Nagad payment number')}</span>`}
+            </div>
+            ${p.paymentNumber ? `<button type="button" class="v303-copy-btn" id="v361-copy-payno" aria-label="Copy">${makeSvg(EXTRA_SVG_PATHS.copy, '')}</button>` : `<span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>`}
+          </div>
+
+          <button type="button" class="v303-row" id="v361-ed-incgoal">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.trendUp, '')}</span>
+            <div class="v303-row-main">
+              ${Number(p.incomeGoal) > 0
+                ? `<span class="v303-field-lbl">${L('মাসিক আয়ের লক্ষ্য', 'Monthly Income Goal')}</span><span class="v303-field-val">${esc(sym)}${esc(Number(p.incomeGoal).toLocaleString('en-IN'))}</span>`
+                : `<span class="v303-field-placeholder">${L('মাসিক আয়ের লক্ষ্য সেট করুন', 'Set monthly income target')}</span>`}
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v361-ed-savegoal">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.coins, '')}</span>
+            <div class="v303-row-main">
+              ${Number(p.savingsGoalPct) > 0
+                ? `<span class="v303-field-lbl">${L('মাসিক সঞ্চয়ের লক্ষ্য', 'Monthly Savings Target')}</span><span class="v303-field-val">${esc(p.savingsGoalPct)}%</span>`
+                : `<span class="v303-field-placeholder">${L('সঞ্চয়ের লক্ষ্য (%) সেট করুন (যেমন: 25%)', 'Set savings rate goal (e.g. 25%)')}</span>`}
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v361-ed-ice">
+            <span class="v303-row-ico v303-ico-rose">${makeSvg(EXTRA_SVG_PATHS.shieldCheck, '')}</span>
+            <div class="v303-row-main">
+              ${p.emergencyPhone
+                ? `<span class="v303-field-lbl">${L('জরুরি যোগাযোগ (ICE)', 'Emergency Contact (ICE)')}</span><span class="v303-field-val">${esc(p.emergencyPhone)}</span>`
+                : `<span class="v303-field-placeholder">${L('জরুরি যোগাযোগের নম্বর যোগ করুন', 'Add emergency contact phone')}</span>`}
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
+
+        <!-- Contact & Account Email -->
+        <div class="v361-sec-lbl">${L('ব্যক্তিগত ও যোগাযোগের তথ্য', 'Personal & Contact Info')}</div>
+        <div class="v303-group">
+          <button type="button" class="v303-row" id="v303-ed-name">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.user, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-field-lbl">${L('পুরো নাম', 'Full Name')}</span>
+              <span class="v303-field-val">${esc(displayName)}</span>
+            </div>
+            <span class="v303-copy-btn">${makeSvg(EXTRA_SVG_PATHS.edit, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v361-ed-bio">
+            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.feather, '')}</span>
+            <div class="v303-row-main">
+              ${p.bio
+                ? `<span class="v303-field-lbl">${L('সংক্ষিপ্ত পরিচিতি / বায়ো', 'Short Bio')}</span><span class="v303-field-val">${esc(p.bio)}</span>`
+                : `<span class="v303-field-placeholder">${L('সংক্ষিপ্ত পরিচিতি লিখুন', 'Add a short tagline or bio')}</span>`}
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
           <button type="button" class="v303-row" id="v303-ed-phone">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.phone, '')}</span>
             <div class="v303-row-main">
@@ -3279,6 +3483,7 @@ window.App = window.App || {};
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
+
           <div class="v303-row" id="v303-ed-email" style="${p.emailLocked ? 'cursor:default;' : ''}">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.mail, '')}</span>
             <div class="v303-row-main">
@@ -3292,17 +3497,7 @@ window.App = window.App || {};
             </div>
             ${p.email ? `<button type="button" class="v303-copy-btn" id="v303-copy-email" aria-label="Copy">${makeSvg(EXTRA_SVG_PATHS.copy, '')}</button>` : `<span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>`}
           </div>
-        </div>
 
-        <div class="v303-group">
-          <button type="button" class="v303-row" id="v303-ed-name">
-            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.user, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-field-lbl">${L('পুরো নাম', 'Full Name')}</span>
-              <span class="v303-field-val">${esc(displayName)}</span>
-            </div>
-            <span class="v303-copy-btn">${makeSvg(EXTRA_SVG_PATHS.edit, '')}</span>
-          </button>
           <button type="button" class="v303-row" id="v303-ed-gender">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.users, '')}</span>
             <div class="v303-row-main">
@@ -3313,6 +3508,7 @@ window.App = window.App || {};
             </div>
             <span class="v303-copy-btn">${makeSvg(EXTRA_SVG_PATHS.edit, '')}</span>
           </button>
+
           <button type="button" class="v303-row" id="v303-ed-dob">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.calendar, '')}</span>
             <div class="v303-row-main">
@@ -3323,6 +3519,7 @@ window.App = window.App || {};
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
+
           <button type="button" class="v303-row" id="v303-ed-district">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.mapPin, '')}</span>
             <div class="v303-row-main">
@@ -3332,6 +3529,7 @@ window.App = window.App || {};
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
+
           <button type="button" class="v303-row" id="v303-ed-prof">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.briefcase, '')}</span>
             <div class="v303-row-main">
@@ -3341,6 +3539,7 @@ window.App = window.App || {};
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
+
           <button type="button" class="v303-row" id="v303-ed-blood">
             <span class="v303-row-ico v303-ico-rose">${makeSvg(EXTRA_SVG_PATHS.droplet, '')}</span>
             <div class="v303-row-main">
@@ -3352,51 +3551,41 @@ window.App = window.App || {};
           </button>
         </div>
 
+        <!-- Clean Accounts Center Bridge (No duplicate switch/logout clutter!) -->
+        <div class="v361-sec-lbl">${L('অ্যাকাউন্ট ও সেশন', 'Accounts & Sessions')}</div>
         <div class="v303-group">
-          ${p.emailLocked ? `
-            <button type="button" class="v303-row" id="v311-prof-switch">
-              <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')}</span>
-              <div class="v303-row-main">
-                <span class="v303-row-title">${L('অন্য অ্যাকাউন্টে সুইচ করুন', 'Switch Account')}</span>
-                <span class="v303-row-sub">${L('এই অ্যাকাউন্ট সেভ রেখে অন্য জিমেইলে লগইন করুন', 'Save this account & log in to another Gmail')}</span>
-              </div>
-              <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-            </button>
-            <button type="button" class="v303-row" id="v311-prof-logout">
-              <span class="v303-row-ico v303-ico-rose">${makeSvg(EXTRA_SVG_PATHS.door, '')}</span>
-              <div class="v303-row-main">
-                <span class="v303-row-title" style="color:var(--expense);">${L('লগআউট করুন', 'Sign Out')}</span>
-                <span class="v303-row-sub">${L('সব ডেটা ক্লাউডে নিরাপদ থাকবে', 'All data & profile remain safe in the cloud')}</span>
-              </div>
-            </button>
-          ` : `
-            <button type="button" class="v303-row" id="v311-prof-login">
-              <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</span>
-              <div class="v303-row-main">
-                <span class="v303-row-title">${L('জিমেইল / অ্যাকাউন্টে লগইন করুন', 'Sign In to Cloud Account')}</span>
-                <span class="v303-row-sub">${L('অন্য অ্যাকাউন্টের ডেটা ও প্রোফাইল ফিরে পেতে লগইন করুন', 'Sign in to sync & switch accounts anytime')}</span>
-              </div>
-              <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-            </button>
-          `}
+          <button type="button" class="v303-row" id="v361-prof-switcher">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${p.emailLocked ? L('অ্যাকাউন্ট সুইচার ও অ্যাক্টিভ ডিভাইস', 'Account Switcher & Devices') : L('ক্লাউড অ্যাকাউন্টে লগইন করুন', 'Sign In to Cloud Account')}</span>
+              <span class="v303-row-sub">${p.emailLocked ? L('অন্য অ্যাকাউন্টে সুইচ, ডিভাইস ম্যানেজ ও নিরাপদ লগআউট', 'Switch Gmail, manage logged-in devices & safe sign out') : L('ডেটা সিঙ্ক ও সব ডিভাইসে একসাথে ব্যবহার করুন', 'Sync across phone & PC with zero data loss')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
         </div>
       `;
 
       document.getElementById('v308-change-photo-btn').onclick = () => openProfilePhotoPicker();
       document.getElementById('v308-change-photo-link').onclick = () => openProfilePhotoPicker();
+      document.getElementById('v361-open-idcard').onclick = () => openDigitalIdentityCardModal();
+
+      const cpPay = document.getElementById('v361-copy-payno');
+      if (cpPay) cpPay.onclick = (e) => { e.stopPropagation(); copyTextSafe(p.paymentNumber, L('পেমেন্ট নম্বর', 'Payment Number')); };
+      document.getElementById('v361-ed-payno').onclick = () => openProfileFieldEditor('paymentNumber', L('ডিফল্ট পেমেন্ট নম্বর', 'Default Payment Number'), p.paymentNumber, 'tel');
+      document.getElementById('v361-ed-incgoal').onclick = () => openProfileFieldEditor('incomeGoal', L('মাসিক আয়ের লক্ষ্য (৳)', 'Monthly Income Goal'), p.incomeGoal, 'number');
+      document.getElementById('v361-ed-savegoal').onclick = () => openProfileFieldEditor('savingsGoalPct', L('সঞ্চয়ের লক্ষ্য (%)', 'Savings Goal (%)'), p.savingsGoalPct, 'percent');
+      document.getElementById('v361-ed-ice').onclick = () => openProfileFieldEditor('emergencyPhone', L('জরুরি যোগাযোগ (ICE)', 'Emergency Phone (ICE)'), p.emergencyPhone, 'tel');
+      document.getElementById('v361-ed-bio').onclick = () => openProfileFieldEditor('bio', L('সংক্ষিপ্ত পরিচিতি / বায়ো', 'Short Bio'), p.bio, 'text');
+
       const cpEm = document.getElementById('v303-copy-email');
-      if (cpEm) {
-        cpEm.onclick = (e) => { e.stopPropagation(); copyTextSafe(p.email, L('ইমেইল', 'Email')); };
-      }
+      if (cpEm) cpEm.onclick = (e) => { e.stopPropagation(); copyTextSafe(p.email, L('ইমেইল', 'Email')); };
       document.getElementById('v303-ed-phone').onclick = () => openProfileFieldEditor('phone', L('ফোন নম্বর', 'Phone Number'), p.phone, 'tel');
       document.getElementById('v303-ed-email').onclick = () => {
         if (p.emailLocked) {
           U().toast(L('লগইন করা ইমেইল পরিবর্তনযোগ্য নয়', 'Signed-in account email cannot be edited'));
           return;
         }
-        if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
-          App.CloudAuth.openAuthModal('signin');
-        }
+        if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') App.CloudAuth.openAuthModal('signin');
       };
       document.getElementById('v303-ed-name').onclick = () => openProfileFieldEditor('name', L('পুরো নাম', 'Full Name'), p.name, 'text');
       document.getElementById('v303-ed-gender').onclick = () => openProfileFieldEditor('gender', L('লিঙ্গ', 'Gender'), p.gender, 'gender');
@@ -3423,30 +3612,17 @@ window.App = window.App || {};
           });
         }, 30);
       };
-      const swAccBtn = document.getElementById('v311-prof-switch');
-      if (swAccBtn) {
-        swAccBtn.onclick = () => {
-          closeSettingsSubpage();
-          if (App.CloudAuth && typeof App.CloudAuth.switchAccount === 'function') App.CloudAuth.switchAccount();
-        };
-      }
-      const loAccBtn = document.getElementById('v311-prof-logout');
-      if (loAccBtn) {
-        loAccBtn.onclick = () => {
-          closeSettingsSubpage();
-          if (App.CloudAuth && typeof App.CloudAuth.signOut === 'function') App.CloudAuth.signOut();
-        };
-      }
-      const liAccBtn = document.getElementById('v311-prof-login');
-      if (liAccBtn) {
-        liAccBtn.onclick = () => {
-          if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') App.CloudAuth.openAuthModal('signin');
-        };
-      }
+
+      document.getElementById('v361-prof-switcher').onclick = () => {
+        if (App.CloudAuth && typeof App.CloudAuth.openQuickAccountSwitcher === 'function') {
+          App.CloudAuth.openQuickAccountSwitcher();
+        } else if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
+          App.CloudAuth.openAuthModal('signin');
+        }
+      };
     });
   }
 
-  /* --- Native Appearance & Display Sub-Page --- */
   function openAppearanceSubpage() {
     openSettingsSubpage('appearance', L('ডিজাইন ও থিম', 'Appearance & Theme'), (body) => {
       const st = (S() && S().settings) || {};
@@ -3975,203 +4151,369 @@ window.App = window.App || {};
     }, 30);
   }
 
+  function openCloudBucketSmart() {
+    if (settingsBuckets.cloud.length) {
+      openLegacyBucketSubpage('cloud', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
+    } else if (App.CloudAuth && typeof App.CloudAuth.openAccountCenterModal === 'function' && App.CloudAuth.isSignedIn()) {
+      App.CloudAuth.openAccountCenterModal();
+    } else if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
+      App.CloudAuth.openAuthModal('signin');
+    } else {
+      openLegacyBucketSubpage('account', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
+    }
+  }
+
+  function openHealthBucketSmart() {
+    const hc = settingsBuckets.health[0];
+    if (hc) {
+      const btns = hc.querySelectorAll('button, [onclick]');
+      if (btns.length === 1 && typeof btns[0].click === 'function') {
+        btns[0].click();
+        return;
+      }
+      openLegacyBucketSubpage('health', L('হেলথ ও রিপেয়ার', 'Health & Diagnostics'));
+    } else if (!triggerLegacyAction(['হেলথ', 'health', 'diagnostic', 'রিপেয়ার'])) {
+      openLegacyBucketSubpage('account', L('হেলথ ও রিপেয়ার', 'Health & Diagnostics'));
+    }
+  }
+
+  function buildSettingsSearchIndex() {
+    const signedIn = Boolean(App.CloudAuth && typeof App.CloudAuth.isSignedIn === 'function' && App.CloudAuth.isSignedIn());
+    return [
+      { id: 'profile', title: L('প্রোফাইল ও ফিন্যান্সিয়াল আইডেন্টিটি', 'Profile & Financial Identity'), sub: L('ছবি, নাম, জেলা, আয়/সঞ্চয় লক্ষ্য, পেমেন্ট নম্বর', 'Photo, name, goals, payment no'), kw: 'profile name photo bio district blood payment income goal প্রোফাইল ছবি নাম জেলা রক্ত পেমেন্ট আয় সঞ্চয়', ico: 'user', tone: 'blue', run: () => openProfileSubpage() },
+      { id: 'qr_id', title: L('ডিজিটাল কন্টাক্ট ও ইমার্জেন্সি QR কার্ড', 'Digital Contact & Emergency QR Card'), sub: L('স্ক্যানযোগ্য কন্টাক্ট কার্ড ও জরুরি তথ্য শেয়ার', 'Scannable vCard QR & ICE info'), kw: 'qr card contact emergency blood share কার্ড কন্টাক্ট জরুরি', ico: 'idCard', tone: 'emerald', run: () => openDigitalIdentityCardModal() },
+      { id: 'switcher', title: L('অ্যাকাউন্ট সুইচার ও লগইন', 'Quick Account Switcher & Login'), sub: L('অন্য জিমেইলে সুইচ, সংরক্ষিত অ্যাকাউন্ট ও লগআউট', 'Switch Gmail, saved accounts & safe sign out'), kw: 'switch account login sign in out gmail google লগইন লগআউট সুইচ অ্যাকাউন্ট জিমেইল', ico: 'swapArrows', tone: 'teal', run: () => (App.CloudAuth && App.CloudAuth.openQuickAccountSwitcher ? App.CloudAuth.openQuickAccountSwitcher() : openProfileSubpage()) },
+      { id: 'devices', title: L('লগইন করা ডিভাইসসমূহ', "Active Devices (Where You're Logged In)"), sub: L('ফোন ও পিসি সেশন দেখুন বা রিমুভ করুন', 'View or sign out phone & PC sessions'), kw: 'devices session logged in phone pc ডিভাইস সেশন ফোন পিসি', ico: 'phone', tone: 'emerald', run: () => (signedIn && App.CloudAuth && App.CloudAuth.openDevicesView ? App.CloudAuth.openDevicesView() : (App.CloudAuth && App.CloudAuth.openAuthModal ? App.CloudAuth.openAuthModal('signin') : openCloudBucketSmart())) },
+      { id: 'methods', title: L('লগইন মাধ্যম ও পাসওয়ার্ড', 'Sign-In Methods & Password'), sub: L('Google লিংক, পাসওয়ার্ড পরিবর্তন ও ইমেইল ভেরিফিকেশন', 'Google link, change password & verify email'), kw: 'password google link email verify methods পাসওয়ার্ড গুগল লিংক ইমেইল', ico: 'keyLock', tone: 'violet', run: () => (signedIn && App.CloudAuth && App.CloudAuth.openSignInMethodsView ? App.CloudAuth.openSignInMethodsView() : (App.CloudAuth && App.CloudAuth.openAuthModal ? App.CloudAuth.openAuthModal('signin') : openCloudBucketSmart())) },
+      { id: 'cloud', title: L('ক্লাউড সিঙ্ক ও Google Drive ব্যাকআপ', 'Cloud Sync & Google Drive Backup'), sub: L('অটো সিঙ্ক, Drive ব্যাকআপ, রিস্টোর ও এক্সপোর্ট', 'Auto sync, Drive 15GB backup & restore'), kw: 'cloud sync backup restore drive json export ক্লাউড সিঙ্ক ব্যাকআপ রিস্টোর ড্রাইভ এক্সপোর্ট', ico: 'cloud', tone: 'teal', run: () => openCloudBucketSmart() },
+      { id: 'e2ee', title: L('AES-256 এনক্রিপ্টেড ভল্ট', 'AES-256 Encrypted Vault'), sub: L('পাসওয়ার্ড-লকড জিরো-নলেজ ব্যাকআপ ফাইল', 'Password-protected encrypted backup'), kw: 'encrypt vault aes e2ee password backup ভল্ট এনক্রিপ্ট পাসওয়ার্ড', ico: 'shieldCheck', tone: 'violet', run: () => (App.V35 && App.V35.openE2eeVault ? App.V35.openE2eeVault() : openCloudBucketSmart()) },
+      { id: 'ledgers', title: L('হিসাব খাতা ও অ্যাকাউন্ট সেটিংস', 'Ledgers & Account Settings'), sub: L('একাধিক খাতা, জের, বকেয়া, কারেন্সি ও অফলাইন সুইচ', 'Multi-ledger, carry-forward, currency & offline'), kw: 'ledger account currency wallet offline carry forward খাতা হিসাব মুদ্রা ওয়ালেট অফলাইন জের', ico: 'sliders', tone: 'blue', run: () => openAccountSettingsSubpage() },
+      { id: 'wallets', title: L('ওয়ালেট ম্যানেজার (ক্যাশ/বিকাশ/ব্যাংক)', 'Wallets Manager'), sub: L('নতুন ওয়ালেট যোগ বা শুরুর ব্যালেন্স আপডেট', 'Add wallets or adjust opening balance'), kw: 'wallet bkash nagad cash bank balance ওয়ালেট বিকাশ নগদ ব্যাংক ব্যালেন্স', ico: 'walletMini', tone: 'emerald', run: () => (App.UI && App.UI.openWalletsModal ? App.UI.openWalletsModal() : openAccountSettingsSubpage()) },
+      { id: 'appearance', title: L('ডিজাইন, থিম ও ফন্ট', 'Appearance, Theme & Typography'), sub: L('লাইট, ডার্ক, AMOLED, অ্যাকসেন্ট, ফন্ট ও উইজেট', 'Light, Dark, AMOLED, accent, font & widgets'), kw: 'theme dark light amoled color accent font size widget থিম ডার্ক লাইট রঙ ফন্ট উইজেট ডিজাইন', ico: 'palette', tone: 'violet', run: () => openAppearanceSubpage() },
+      { id: 'language', title: L('ভাষা নির্বাচন (বাংলা / English)', 'Language (Bengali / English)'), sub: L('অ্যাপের ভাষা পরিবর্তন করুন', 'Switch app interface language'), kw: 'language bangla english translate ভাষা বাংলা ইংরেজি', ico: 'globe', tone: 'amber', run: () => openLanguageSubpage() },
+      { id: 'currency', title: L('মুদ্রা ও এক্সচেঞ্জ কনভার্টার', 'Currency & Live Converter'), sub: L('৳ BDT, $ USD, ₹ INR, € EUR কনভার্টার', 'Switch currency symbol & convert rates'), kw: 'currency bdt usd taka symbol dollar মুদ্রা টাকা ডলার', ico: 'coins', tone: 'amber', run: () => (App.V35 && App.V35.openCurrency ? App.V35.openCurrency() : openAccountSettingsSubpage()) },
+      { id: 'security', title: L('পিন লক, ফিঙ্গারপ্রিন্ট ও প্রাইভেসি', 'PIN Lock, Biometric & Privacy'), sub: L('৪-সংখ্যার পিন, বায়োমেট্রিক ও ডিকয় পিন', '4-digit PIN, fingerprint & decoy vault'), kw: 'pin lock fingerprint biometric privacy decoy security পিন লক ফিঙ্গারপ্রিন্ট প্রাইভেসি সিকিউরিটি', ico: 'shieldCheck', tone: 'emerald', run: () => openSecuritySubpage() },
+      { id: 'health', title: L('হেলথ, স্পিড ও ডেটাবেস রিপেয়ার', 'Health, Speed & Diagnostics'), sub: L('অটো-রিপেয়ার, অপ্টিমাইজার ও ক্র্যাশ লগ', 'Self-healer, storage & crash logs'), kw: 'health speed repair diagnostic storage cache crash হেলথ স্পিড রিপেয়ার ক্যাশ স্টোরেজ', ico: 'activity', tone: 'teal', run: () => openHealthBucketSmart() },
+      { id: 'reminders', title: L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Daily Reminders & Privacy Policy'), sub: L('নোটিফিকেশন সময় ও প্রাইভেসি পলিসি', 'Daily alert time & privacy policy'), kw: 'reminder notification alert time policy রিমাইন্ডার নোটিফিকেশন সময় নীতিমালা', ico: 'bell', tone: 'amber', run: () => openLegacyBucketSubpage('reminders', L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy')) },
+      { id: 'mcard', title: L('মাসিক রিপোর্ট কার্ড (শেয়ার)', 'Monthly Report Card'), sub: L('আয়-ব্যয় ও সঞ্চয়ের ছবি সেভ বা শেয়ার', 'Save or share monthly summary PNG'), kw: 'report card monthly summary share png রিপোর্ট কার্ড মাসিক শেয়ার', ico: 'sparkles', tone: 'blue', run: () => openMonthlyReportCardOverlay() },
+      { id: 'whatsnew', title: L('নতুন কী আছে (Release Notes)', "What's New in Ortho Lipi"), sub: L('সর্বশেষ আপডেটের নতুন ফিচারসমূহ', 'Explore latest version highlights'), kw: 'whats new version update changelog আপডেট ভার্সন নতুন', ico: 'rocket', tone: 'violet', run: () => openWhatsNewModal() },
+      { id: 'share', title: L('বন্ধুদের সাথে অ্যাপ শেয়ার করুন', 'Share App with Friends'), sub: L('অফিশিয়াল ডাউনলোড লিংক পাঠান', 'Share official download link'), kw: 'share app friend apk link শেয়ার বন্ধু লিংক', ico: 'share2', tone: 'emerald', run: () => shareLatestOneClickApkLink() },
+      { id: 'feedback', title: L('মতামত, বাগ রিপোর্ট ও সাপোর্ট', 'Feedback, Bug Report & Support'), sub: L('সরাসরি ডেভেলপারকে জানান', 'Send feedback or contact developer'), kw: 'feedback bug support contact developer মতামত বাগ রিপোর্ট সাপোর্ট ডেভেলপার', ico: 'message', tone: 'violet', run: () => openFeedbackModal() }
+    ];
+  }
+
   function renderCalmSettingsHubOnly() {
     const hub = document.getElementById('v30-settings-hub');
     if (!hub) return;
 
     const st = (S() && S().settings) || {};
     const p = getProfileExt();
-    const uid = getLocalUserId();
     const pct = computeProfileCompletion(p);
     const displayName = p.name || L('ব্যবহারকারী', 'User');
     const initial = displayName.slice(0, 1).toUpperCase();
     const esc = (s) => U().escapeHtml(String(s || ''));
 
     const signedIn = Boolean(App.CloudAuth && typeof App.CloudAuth.isSignedIn === 'function' && App.CloudAuth.isSignedIn());
+    const syncSt = (App.CloudSync && typeof App.CloudSync.getStatus === 'function') ? (App.CloudSync.getStatus() || {}) : {};
+    const pendCnt = Number(syncSt.pendingChanges || 0);
+    const savedCount = (App.CloudAuth && typeof App.CloudAuth.getSavedAccounts === 'function') ? App.CloudAuth.getSavedAccounts().length : 0;
+
     const themeMode = st.themeMode || (st.theme === 'dark' ? 'dark' : 'light');
     const themeLabel = themeMode === 'amoled' ? 'AMOLED'
       : (themeMode === 'dark' ? L('ডার্ক', 'Dark')
         : (themeMode === 'system' ? L('অটো', 'Auto') : L('লাইট', 'Light')));
+    const curAcc = (S() && Array.isArray(S().accounts))
+      ? (S().accounts.find((a) => a.id === S().activeAccountId) || S().accounts[0])
+      : null;
+    const activeLedgerName = (curAcc && curAcc.name) ? curAcc.name : L('মূল খাতা', 'Main Ledger');
+    const curSym = getCurrencySym();
 
-    const secScore = (st.pinEnabled ? 40 : 0) + (st.biometricEnabled ? 30 : 0) + (signedIn ? 30 : 0);
+    const secScore = Math.min(100,
+      (st.pinEnabled ? 35 : 0)
+      + (st.biometricEnabled ? 25 : 0)
+      + (signedIn ? 25 : 0)
+      + (st.pinRecoveryQuestion && st.pinRecoveryAnswer ? 15 : 0)
+    );
+    const totalTx = (S() && Array.isArray(S().transactions)) ? S().transactions.length : 0;
+    const syncShortLbl = !signedIn
+      ? L('অফলাইন', 'Local')
+      : (!navigator.onLine ? L('অফলাইন', 'Offline') : (pendCnt > 0 ? L(`${pendCnt} পেন্ডিং`, `${pendCnt} pending`) : L('সিঙ্কড', 'Synced')));
+    const syncToneCls = !signedIn ? 'is-muted' : (!navigator.onLine || pendCnt > 0 ? 'is-warn' : 'is-ok');
 
     hub.innerHTML = `
-      <!-- Group 1: Profile & Cloud Sync -->
-      <div class="v303-group">
-        <button type="button" class="v303-row" id="v303-hub-profile">
-          <div class="v303-avatar">${renderAvatarInner(p, initial)}</div>
-          <div class="v303-row-main">
-            <div class="v303-row-line">
-              <span class="v303-row-title">${esc(displayName)}</span>
-              <span class="v303-badge-soft">${pct}%</span>
-            </div>
-            <span class="v303-row-sub">${esc(p.email || L('প্রোফাইল ছবি ও ব্যক্তিগত তথ্য সাজান', 'Edit photo, district & personal info'))}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
-
-        <button type="button" class="v303-row" id="v303-hub-cloud">
-          <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</span>
-          <div class="v303-row-main">
-            <div class="v303-row-line">
-              <span class="v303-row-title">${L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup')}</span>
-              <span class="v303-badge-soft ${signedIn ? 'v303-badge-ok' : 'v303-badge-info'}">${signedIn ? L('চালু', 'Active') : L('লগইন', 'Sign in')}</span>
-            </div>
-            <span class="v303-row-sub">${L('Google Drive ব্যাকআপ, রিস্টোর ও এক্সপোর্ট', 'Google Drive backup, restore & export')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+      <!-- 0. Universal Settings Search Bar -->
+      <div class="v361-hub-search-wrap">
+        <div class="v361-hub-search-pill">
+          ${makeSvg(EXTRA_SVG_PATHS.search, '')}
+          <input type="search" id="v361-set-search" class="v361-hub-search-inp" autocomplete="off"
+            placeholder="${L('সেটিংস খুঁজুন (পিন, ড্রাইভ, ফন্ট, ভাষা, খাতা)...', 'Search settings (PIN, Drive, font, language)...')}" />
+          <button type="button" id="v361-set-search-clr" class="v303-search-clear" aria-label="Clear">×</button>
+        </div>
+        <div id="v361-set-search-res" class="v361-search-res hidden"></div>
       </div>
 
-      <!-- Group 2: Account Settings, Appearance & Language -->
-      <div class="v303-group">
-        <button type="button" class="v303-row" id="v303-hub-account">
-          <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.sliders, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('অ্যাকাউন্ট ও অ্যাপ সেটিংস', 'Account Settings')}</span>
-            <span class="v303-row-sub">${L('খাতা, কারেন্সি, অফলাইন সুইচ ও ব্যবহারবিধি', 'Ledgers, wallets, preferences & guide')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
-
-        <button type="button" class="v303-row" id="v303-hub-appearance">
-          <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.palette, '')}</span>
-          <div class="v303-row-main">
-            <div class="v303-row-line">
-              <span class="v303-row-title">${L('ডিজাইন, থিম ও ফন্ট', 'Appearance & Font')}</span>
-              <span class="v303-badge-soft v303-badge-info">${esc(themeLabel)}</span>
+      <div id="v361-hub-default-body">
+        <!-- 1. Meta/YouTube-Style Identity Hero Card + 1-Tap Account Switcher -->
+        <div class="v361-id-hero">
+          <button type="button" class="v361-idh-main" id="v303-hub-profile">
+            <div class="v303-avatar v361-idh-av">
+              ${renderAvatarInner(p, initial)}
+              <i class="v361-sw-dot ${signedIn ? (navigator.onLine ? 'is-on' : 'is-warn') : 'is-off'}"></i>
             </div>
-            <span class="v303-row-sub">${L('আইস-গ্রে, ডার্ক, AMOLED ও ফন্ট সাইজ', 'Theme mode, accent color & typography')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
-
-        <button type="button" class="v303-row" id="v303-hub-lang">
-          <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('ভাষা (বাংলা)', 'Language (English)')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
-      </div>
-
-      <!-- Group 3: Security & Diagnostics -->
-      <div class="v303-group">
-        <button type="button" class="v303-row" id="v303-hub-security">
-          <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.shieldCheck, '')}</span>
-          <div class="v303-row-main">
-            <div class="v303-row-line">
-              <span class="v303-row-title">${L('লগইন ও সিকিউরিটি', 'Login & Security')}</span>
-              ${secScore > 0 ? `<span class="v303-badge-soft ${secScore >= 70 ? 'v303-badge-ok' : ''}">${secScore}%</span>` : ''}
+            <div class="v361-idh-copy">
+              <div class="v361-idh-title">
+                <span>${esc(displayName)}</span>
+                <span class="v303-badge-soft">${pct}%</span>
+              </div>
+              <div class="v361-idh-sub">${esc(p.email || L('প্রোফাইল, লক্ষ্য ও ডিজিটাল QR কার্ড সাজান', 'Edit profile, goals & digital QR card'))}</div>
             </div>
-            <span class="v303-row-sub">${L('পিন লক, ফিঙ্গারপ্রিন্ট ও প্রাইভেসি', 'PIN lock, fingerprint & privacy vault')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+          </button>
+          <button type="button" class="v361-idh-switch" id="v361-hub-switcher" title="${L('অ্যাকাউন্ট সুইচ করুন', 'Switch Account')}" aria-label="${L('অ্যাকাউন্ট সুইচ করুন', 'Switch Account')}">
+            ${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')}
+            ${savedCount > 1 ? `<span>${savedCount}</span>` : ''}
+          </button>
+        </div>
 
-        <button type="button" class="v303-row" id="v303-hub-health">
-          <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.activity, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('হেলথ, স্পিড ও ডেটাবেস রিপেয়ার', 'Health, Speed & Diagnostics')}</span>
-            <span class="v303-row-sub">${L('অটো-রিপেয়ার, অপ্টিমাইজার ও ক্র্যাশ লগ', 'Self-healer, optimizer & crash log')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
-      </div>
+        <!-- 2. Live 3-Pill Status Dashboard -->
+        <div class="v361-status-strip">
+          <button type="button" class="v361-st-pill ${syncToneCls}" id="v361-pill-sync">
+            <span class="v361-stp-k">${L('ক্লাউড সিঙ্ক', 'Cloud Sync')}</span>
+            <strong class="v361-stp-v">${esc(syncShortLbl)}</strong>
+          </button>
+          <button type="button" class="v361-st-pill ${secScore >= 60 ? 'is-ok' : 'is-warn'}" id="v361-pill-sec">
+            <span class="v361-stp-k">${L('সিকিউরিটি', 'Security')}</span>
+            <strong class="v361-stp-v">${secScore}%</strong>
+          </button>
+          <button type="button" class="v361-st-pill is-info" id="v361-pill-data">
+            <span class="v361-stp-k">${L('মোট হিসাব', 'Records')}</span>
+            <strong class="v361-stp-v">${totalTx}</strong>
+          </button>
+        </div>
 
-      <!-- Group 4: Reminders, Share & About -->
-      <div class="v303-group">
-        <button type="button" class="v303-row" id="v303-hub-reminders">
-          <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.bell, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy')}</span>
-            <span class="v303-row-sub">${L('নোটিফিকেশন সময়, নীতিমালা ও ডেভেলপার', 'Daily alert time, privacy & developer')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+        <!-- Group 1: Cloud, Devices & Accounts Center -->
+        <div class="v303-group">
+          <button type="button" class="v303-row" id="v303-hub-cloud">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup')}</span>
+                <span class="v303-badge-soft ${signedIn ? 'v303-badge-ok' : 'v303-badge-info'}">${signedIn ? esc(syncShortLbl) : L('লগইন', 'Sign in')}</span>
+              </div>
+              <span class="v303-row-sub">${L('Google Drive ব্যাকআপ, রিস্টোর ও AES-256 ভল্ট', 'Google Drive backup, restore & encrypted vault')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
 
-        <button type="button" class="v303-row" id="v303-hub-share">
-          <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.share2, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('বন্ধুদের সাথে অ্যাপ শেয়ার করুন', 'Share App with Friends')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+          <button type="button" class="v303-row" id="v361-hub-devices">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.phone, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('অ্যাকাউন্ট সুইচার ও ডিভাইসসমূহ', 'Accounts & Logged-In Devices')}</span>
+                ${savedCount > 0 ? `<span class="v303-badge-soft">${savedCount}</span>` : ''}
+              </div>
+              <span class="v303-row-sub">${L('জিমেইল সুইচ, সক্রিয় সেশন ও লগইন মাধ্যম', 'Switch Gmail, manage sessions & sign-in methods')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
 
-        <button type="button" class="v303-row" id="v310-hub-rating">
-          <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.star, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('রেটিং, রিভিউ ও সাপোর্ট', 'Ratings, Reviews & Support')}</span>
-            <span class="v303-row-sub">${L('রেটিং দিন • ফিচার ভোট • সরাসরি যোগাযোগ', 'Rate app • Vote features • Contact developer')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+        <!-- Group 2: Account Settings, Appearance & Language -->
+        <div class="v303-group">
+          <button type="button" class="v303-row" id="v303-hub-account">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.sliders, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('অ্যাকাউন্ট ও অ্যাপ সেটিংস', 'Account & Ledger Settings')}</span>
+                <span class="v303-badge-soft">${esc(activeLedgerName.slice(0, 14))}</span>
+              </div>
+              <span class="v303-row-sub">${L('খাতা, কারেন্সি, অফলাইন সুইচ ও ব্যবহারবিধি', 'Ledgers, wallets, preferences & guide')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
 
-        <button type="button" class="v303-row" id="v303-hub-mcard">
-          <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.award || EXTRA_SVG_PATHS.sparkles, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}</span>
-            <span class="v303-row-sub">${L('আয়-ব্যয় ও সঞ্চয়ের ছবি সেভ বা শেয়ার করুন', 'Save or share a clean monthly summary card')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+          <button type="button" class="v303-row" id="v303-hub-appearance">
+            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.palette, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('ডিজাইন, থিম ও ফন্ট', 'Appearance & Font')}</span>
+                <span class="v303-badge-soft v303-badge-info">${esc(themeLabel)}</span>
+              </div>
+              <span class="v303-row-sub">${L('লাইট, ডার্ক, AMOLED, রঙ ও ফন্ট সাইজ', 'Theme mode, accent color & typography')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
 
-        <button type="button" class="v303-row" id="v303-hub-feedback">
-          <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.message, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('মতামত ও বাগ রিপোর্ট', 'Feedback & Bug Report')}</span>
-            <span class="v303-row-sub">${L('পরামর্শ দিন বা কোনো সমস্যা সরাসরি জানান', 'Share ideas or report an issue directly')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+          <button type="button" class="v303-row" id="v303-hub-lang">
+            <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('ভাষা ও মুদ্রা', 'Language & Region')}</span>
+                <span class="v303-badge-soft">${isEn() ? 'English' : 'বাংলা'} · ${esc(curSym)}</span>
+              </div>
+              <span class="v303-row-sub">${L('বাংলা / English ও সংখ্যার ফরম্যাট', 'Interface language & currency format')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
 
-        <button type="button" class="v303-row" id="v303-hub-dev">
-          <span class="v303-row-ico v303-ico-slate">${makeSvg(EXTRA_SVG_PATHS.infoCircle, '')}</span>
-          <div class="v303-row-main">
-            <span class="v303-row-title">${L('ডেভেলপার পরিচিতি ও সাপোর্ট', 'About Developer & Support')}</span>
-          </div>
-          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-        </button>
+        <!-- Group 3: Security & Diagnostics -->
+        <div class="v303-group">
+          <button type="button" class="v303-row" id="v303-hub-security">
+            <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.shieldCheck, '')}</span>
+            <div class="v303-row-main">
+              <div class="v303-row-line">
+                <span class="v303-row-title">${L('লগইন ও সিকিউরিটি', 'Login & Security')}</span>
+                ${secScore > 0 ? `<span class="v303-badge-soft ${secScore >= 60 ? 'v303-badge-ok' : ''}">${secScore}%</span>` : ''}
+              </div>
+              <span class="v303-row-sub">${L('পিন লক, ফিঙ্গারপ্রিন্ট ও প্রাইভেসি', 'PIN lock, fingerprint & privacy vault')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-health">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.activity, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('হেলথ, স্পিড ও ডেটাবেস রিপেয়ার', 'Health, Speed & Diagnostics')}</span>
+              <span class="v303-row-sub">${L('অটো-রিপেয়ার, অপ্টিমাইজার ও ক্র্যাশ লগ', 'Self-healer, optimizer & crash log')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
+
+        <!-- Group 4: Reminders, Share & About -->
+        <div class="v303-group">
+          <button type="button" class="v303-row" id="v303-hub-reminders">
+            <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.bell, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy')}</span>
+              <span class="v303-row-sub">${L('নোটিফিকেশন সময়, নীতিমালা ও ডেভেলপার', 'Daily alert time, privacy & developer')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-share">
+            <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.share2, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('বন্ধুদের সাথে অ্যাপ শেয়ার করুন', 'Share App with Friends')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v310-hub-rating">
+            <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.star, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('রেটিং, রিভিউ ও সাপোর্ট', 'Ratings, Reviews & Support')}</span>
+              <span class="v303-row-sub">${L('রেটিং দিন • ফিচার ভোট • সরাসরি যোগাযোগ', 'Rate app • Vote features • Contact developer')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-mcard">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.award || EXTRA_SVG_PATHS.sparkles, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}</span>
+              <span class="v303-row-sub">${L('আয়-ব্যয় ও সঞ্চয়ের ছবি সেভ বা শেয়ার করুন', 'Save or share a clean monthly summary card')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-feedback">
+            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.message, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('মতামত ও বাগ রিপোর্ট', 'Feedback & Bug Report')}</span>
+              <span class="v303-row-sub">${L('পরামর্শ দিন বা কোনো সমস্যা সরাসরি জানান', 'Share ideas or report an issue directly')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-dev">
+            <span class="v303-row-ico v303-ico-slate">${makeSvg(EXTRA_SVG_PATHS.infoCircle, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ডেভেলপার পরিচিতি ও সাপোর্ট', 'About Developer & Support')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
       </div>
     `;
 
+    /* Universal Settings Search Binding */
+    const sInp = document.getElementById('v361-set-search');
+    const sClr = document.getElementById('v361-set-search-clr');
+    const sRes = document.getElementById('v361-set-search-res');
+    const defBody = document.getElementById('v361-hub-default-body');
+    const sIndex = buildSettingsSearchIndex();
+
+    const runSettingsSearch = () => {
+      const q = String((sInp && sInp.value) || '').trim().toLowerCase();
+      if (sClr) sClr.classList.toggle('show', Boolean(q));
+      if (!q) {
+        if (sRes) { sRes.classList.add('hidden'); sRes.innerHTML = ''; }
+        if (defBody) defBody.classList.remove('hidden');
+        return;
+      }
+      if (defBody) defBody.classList.add('hidden');
+      const hits = sIndex.filter((it) => `${it.title} ${it.sub} ${it.kw}`.toLowerCase().includes(q));
+      if (!sRes) return;
+      sRes.classList.remove('hidden');
+      if (!hits.length) {
+        sRes.innerHTML = `<div class="v361-sr-empty">${L(`"${q}" নামে কোনো সেটিংস পাওয়া যায়নি`, `No settings matched "${q}"`)}</div>`;
+        return;
+      }
+      sRes.innerHTML = `<div class="v303-group">${hits.map((it, idx) => `
+        <button type="button" class="v303-row" data-sr-idx="${idx}">
+          <span class="v303-row-ico v303-ico-${it.tone}">${makeSvg(EXTRA_SVG_PATHS[it.ico] || EXTRA_SVG_PATHS.sliders, '')}</span>
+          <div class="v303-row-main">
+            <span class="v303-row-title">${esc(it.title)}</span>
+            <span class="v303-row-sub">${esc(it.sub)}</span>
+          </div>
+          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+        </button>
+      `).join('')}</div>`;
+      sRes.querySelectorAll('[data-sr-idx]').forEach((b) => {
+        b.onclick = () => {
+          const item = hits[Number(b.getAttribute('data-sr-idx'))];
+          if (item && typeof item.run === 'function') item.run();
+        };
+      });
+    };
+    if (sInp) sInp.oninput = runSettingsSearch;
+    if (sClr) sClr.onclick = () => { if (sInp) { sInp.value = ''; sInp.focus(); } runSettingsSearch(); };
+
+    /* Core Hub Row Bindings */
     document.getElementById('v303-hub-profile').onclick = () => openProfileSubpage();
-    document.getElementById('v303-hub-cloud').onclick = () => {
-      if (settingsBuckets.cloud.length) {
-        openLegacyBucketSubpage('cloud', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
-      } else if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
-        App.CloudAuth.openAuthModal('signin');
+    document.getElementById('v361-hub-switcher').onclick = () => {
+      U().haptic(8);
+      if (App.CloudAuth && typeof App.CloudAuth.openQuickAccountSwitcher === 'function') {
+        App.CloudAuth.openQuickAccountSwitcher();
       } else {
-        openLegacyBucketSubpage('account', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
+        openCloudBucketSmart();
+      }
+    };
+    document.getElementById('v361-pill-sync').onclick = () => openCloudBucketSmart();
+    document.getElementById('v361-pill-sec').onclick = () => openSecuritySubpage();
+    document.getElementById('v361-pill-data').onclick = () => openHealthBucketSmart();
+
+    document.getElementById('v303-hub-cloud').onclick = () => openCloudBucketSmart();
+    document.getElementById('v361-hub-devices').onclick = () => {
+      if (App.CloudAuth && typeof App.CloudAuth.openQuickAccountSwitcher === 'function') {
+        App.CloudAuth.openQuickAccountSwitcher();
+      } else {
+        openCloudBucketSmart();
       }
     };
     document.getElementById('v303-hub-account').onclick = () => openAccountSettingsSubpage();
     document.getElementById('v303-hub-appearance').onclick = () => openAppearanceSubpage();
     document.getElementById('v303-hub-lang').onclick = () => openLanguageSubpage();
     document.getElementById('v303-hub-security').onclick = () => openSecuritySubpage();
-    document.getElementById('v303-hub-health').onclick = () => {
-      const hc = settingsBuckets.health[0];
-      if (hc) {
-        const btns = hc.querySelectorAll('button, [onclick]');
-        if (btns.length === 1 && typeof btns[0].click === 'function') {
-          btns[0].click();
-          return;
-        }
-        openLegacyBucketSubpage('health', L('হেলথ ও রিপেয়ার', 'Health & Diagnostics'));
-      } else if (!triggerLegacyAction(['হেলথ', 'health', 'diagnostic', 'রিপেয়ার'])) {
-        openLegacyBucketSubpage('account', L('হেলথ ও রিপেয়ার', 'Health & Diagnostics'));
-      }
-    };
+    document.getElementById('v303-hub-health').onclick = () => openHealthBucketSmart();
     document.getElementById('v303-hub-reminders').onclick = () => openLegacyBucketSubpage('reminders', L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy'));
     document.getElementById('v303-hub-share').onclick = () => shareLatestOneClickApkLink();
     const rateBtn = document.getElementById('v310-hub-rating');
     if (rateBtn) {
       rateBtn.onclick = () => {
-        if (App.CommunityAdmin && typeof App.CommunityAdmin.openHub === 'function') {
-          App.CommunityAdmin.openHub('reviews');
-        } else {
-          openFeedbackModal();
-        }
+        if (App.CommunityAdmin && typeof App.CommunityAdmin.openHub === 'function') App.CommunityAdmin.openHub('reviews');
+        else openFeedbackModal();
       };
     }
     const mcardBtn = document.getElementById('v303-hub-mcard');
@@ -4179,11 +4521,8 @@ window.App = window.App || {};
     const fbBtn = document.getElementById('v303-hub-feedback');
     if (fbBtn) fbBtn.onclick = () => openFeedbackModal();
     document.getElementById('v303-hub-dev').onclick = () => {
-      if (App.Finish && typeof App.Finish.openDeveloperModal === 'function') {
-        App.Finish.openDeveloperModal();
-      } else {
-        openFeedbackModal();
-      }
+      if (App.Finish && typeof App.Finish.openDeveloperModal === 'function') App.Finish.openDeveloperModal();
+      else openFeedbackModal();
     };
   }
 
@@ -8180,7 +8519,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.6.0');
+      : (window.APP_VERSION || '3.6.1');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

@@ -89,7 +89,8 @@ window.App = window.App || {};
     arrowLeft: '<path d="m15 18-6-6 6-6"/>',
     eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
     eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
-    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
   };
 
   function svgIcon(name, cls = 'ui-svg') {
@@ -1277,7 +1278,7 @@ window.App = window.App || {};
       name: info.name,
       type: info.type,
       platform: info.platform,
-      appVersion: window.APP_VERSION || '3.6.0',
+      appVersion: window.APP_VERSION || '3.6.1',
       signedInAt: (userSession && userSession.signedInAt) || Date.now(),
       lastSeenAt: Date.now()
     };
@@ -1352,6 +1353,149 @@ window.App = window.App || {};
     return true;
   }
 
+  /* =========================================================
+     v3.6.1 — FACEBOOK / YOUTUBE-STYLE QUICK ACCOUNT SWITCHER
+     ========================================================= */
+  function openQuickAccountSwitcher() {
+    const user = App.CloudAuth.getUser();
+    const signedIn = Boolean(user && user.uid);
+    const esc = (s) => U().escapeHtml(String(s || ''));
+    const st = (S() && S().settings) || {};
+    const curName = (st.profileName && st.profileName !== 'ব্যবহারকারী')
+      ? st.profileName : ((user && user.displayName) || L('অফলাইন ব্যবহারকারী', 'Offline User'));
+    const curEmail = (user && user.email) || '';
+    const curPhoto = (st.profileAvatar && st.profileAvatar !== '__none__')
+      ? st.profileAvatar : ((user && user.photoURL) || '');
+    const curInit = (curName || curEmail || 'U').slice(0, 1).toUpperCase();
+    const pend = Number(syncMeta.pendingChanges || 0);
+    const syncLbl = !signedIn
+      ? L('অফলাইন মোড (শুধু এই ফোনে)', 'Offline Mode (Local only)')
+      : (!navigator.onLine
+        ? L('অফলাইন — ইন্টারনেট এলে সিঙ্ক হবে', 'Offline — will sync when online')
+        : (pend > 0
+          ? L(`${U().toDigits(pend)}টি পরিবর্তন সিঙ্কের অপেক্ষায়`, `${pend} pending changes`)
+          : (syncMeta.lastSyncedAt ? `${L('সিঙ্কড', 'Synced')} · ${formatSyncTime(syncMeta.lastSyncedAt)}` : L('সিঙ্ক প্রস্তুত', 'Sync ready'))));
+
+    const savedAll = getSavedAccountsList();
+    const otherAccs = savedAll.filter((a) => !curEmail || String(a.email || '').toLowerCase() !== curEmail.toLowerCase());
+
+    openV30Modal(
+      L('অ্যাকাউন্ট সুইচার', 'Switch Account'),
+      `
+        <div class="v361-sw-shell no-translate">
+          <!-- Active Account Card -->
+          <div class="v361-sw-active">
+            <div class="v361-sw-av">
+              ${curPhoto ? `<img src="${esc(curPhoto)}" alt="" onerror="this.remove();" />` : `<span>${esc(curInit)}</span>`}
+              <i class="v361-sw-dot ${signedIn ? (navigator.onLine ? 'is-on' : 'is-warn') : 'is-off'}"></i>
+            </div>
+            <div class="v361-sw-info">
+              <div class="v361-sw-name">
+                <span>${esc(curName)}</span>
+                ${signedIn ? `<span class="v361-sw-tag">${L('সক্রিয়', 'Active')}</span>` : `<span class="v361-sw-tag is-off">${L('অফলাইন', 'Local')}</span>`}
+              </div>
+              <div class="v361-sw-em">${esc(curEmail || L('ক্লাউড অ্যাকাউন্ট যুক্ত নেই', 'No cloud account linked'))}</div>
+              <div class="v361-sw-sync">${esc(syncLbl)}</div>
+            </div>
+            ${signedIn ? `
+              <button type="button" class="v361-sw-syncbtn" id="v361-sw-syncnow" aria-label="Sync">
+                ${svgIcon('sync', '')}
+              </button>
+            ` : ''}
+          </div>
+
+          ${otherAccs.length ? `
+            <div class="v361-sw-sec">${L('সংরক্ষিত অন্যান্য অ্যাকাউন্ট (১-ট্যাপে সুইচ)', 'Other Saved Accounts (1-Tap Switch)')}</div>
+            <div class="v361-sw-list">
+              ${otherAccs.map((acc, idx) => `
+                <div class="v361-sw-row">
+                  <button type="button" class="v361-sw-pick" data-sw-idx="${idx}">
+                    <span class="v361-sw-miniav">
+                      ${acc.photo ? `<img src="${esc(acc.photo)}" alt="" onerror="this.remove();" />` : esc((acc.name || acc.email || 'U').slice(0, 1).toUpperCase())}
+                    </span>
+                    <span class="v361-sw-minicopy">
+                      <strong>${esc(acc.name || acc.email)}</strong>
+                      <small>${esc(acc.email)} · ${acc.provider === 'google' ? 'Google' : 'Email'}</small>
+                    </span>
+                    <span class="v361-sw-go">${L('সুইচ', 'Switch')} ›</span>
+                  </button>
+                  <button type="button" class="v361-sw-rm" data-sw-email="${esc(acc.email)}" aria-label="Remove">×</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Executive Account Actions -->
+          <div class="v361-sw-actions">
+            ${signedIn ? `
+              <button type="button" class="v361-sw-act" id="v361-sw-add">
+                <span class="v361-swa-ico is-blue">${svgIcon('user', '')}</span>
+                <span><strong>${L('নতুন / অন্য অ্যাকাউন্টে লগইন', 'Add or Switch Account')}</strong><small>${L('বর্তমান ডেটা নিরাপদ রেখে অন্য অ্যাকাউন্ট খুলুন', 'Safely switch to another Gmail or Email')}</small></span>
+              </button>
+              <button type="button" class="v361-sw-act" id="v361-sw-devices">
+                <span class="v361-swa-ico is-emerald">${svgIcon('phone', '')}</span>
+                <span><strong>${L('লগইন করা ডিভাইসসমূহ', "Where You're Logged In")}</strong><small>${L('ফোন ও পিসি সেশন দেখুন বা রিমুভ করুন', 'Manage active phone & PC sessions')}</small></span>
+              </button>
+              <button type="button" class="v361-sw-act" id="v361-sw-methods">
+                <span class="v361-swa-ico is-violet">${svgIcon('key', '')}</span>
+                <span><strong>${L('লগইন মাধ্যম ও পাসওয়ার্ড', 'Sign-In Methods & Password')}</strong><small>${L('Google লিংক, পাসওয়ার্ড ও অ্যাকাউন্ট সেন্টার', 'Google link, password & Account Center')}</small></span>
+              </button>
+              <button type="button" class="v361-sw-act is-danger" id="v361-sw-logout">
+                <span class="v361-swa-ico is-rose">${svgIcon('logout', '')}</span>
+                <span><strong>${L('নিরাপদ লগআউট', 'Safe Sign Out')}</strong><small>${pend > 0 ? L('আগে আনসিঙ্কড পরিবর্তন সেভ করার অপশন পাবেন', 'Prompts to sync pending changes first') : L('সব ডেটা ক্লাউডে সুরক্ষিত থাকবে', 'Your cloud data stays completely safe')}</small></span>
+              </button>
+            ` : `
+              <button type="button" class="btn v30-btn-sync btn-block" id="v361-sw-login" style="min-height:44px;border-radius:13px;font-weight:700;">
+                ${L('লগইন বা নতুন অ্যাকাউন্ট খুলুন', 'Sign In or Create Account')}
+              </button>
+            `}
+          </div>
+        </div>
+      `
+    );
+
+    const sBtn = document.getElementById('v361-sw-syncnow');
+    if (sBtn) sBtn.onclick = async () => { U().haptic(8); await syncNow({ manual: true, mode: 'smart', silent: false }); openQuickAccountSwitcher(); };
+
+    const addBtn = document.getElementById('v361-sw-add');
+    if (addBtn) addBtn.onclick = () => switchAccount();
+
+    const devBtn = document.getElementById('v361-sw-devices');
+    if (devBtn) devBtn.onclick = () => openDevicesView();
+
+    const metBtn = document.getElementById('v361-sw-methods');
+    if (metBtn) metBtn.onclick = () => openSignInMethodsView();
+
+    const outBtn = document.getElementById('v361-sw-logout');
+    if (outBtn) outBtn.onclick = () => signOutUser(false);
+
+    const inBtn = document.getElementById('v361-sw-login');
+    if (inBtn) inBtn.onclick = () => openAuthModal('signin');
+
+    const root = document.getElementById('v30-ac-root');
+    if (root) {
+      root.querySelectorAll('.v361-sw-pick').forEach((btn) => {
+        btn.onclick = () => {
+          const acc = otherAccs[Number(btn.getAttribute('data-sw-idx'))];
+          if (!acc) return;
+          window.__v361PreferredSwitchAccount = acc;
+          if (signedIn) {
+            signOutUser(false, { openLoginAfter: true });
+          } else {
+            openAuthModal('signin');
+          }
+        };
+      });
+      root.querySelectorAll('.v361-sw-rm').forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          removeSavedAccount(btn.getAttribute('data-sw-email'));
+          openQuickAccountSwitcher();
+        };
+      });
+    }
+  }
+
   App.CloudAuth = {
     getUser: () => userSession,
     isSignedIn: () => Boolean(userSession && userSession.uid),
@@ -1371,7 +1515,11 @@ window.App = window.App || {};
     refreshCard: renderCloudSettingsCard,
     deleteAccountPermanent,
     openAuthModal,
-    openAccountCenterModal
+    openAccountCenterModal,
+    openQuickAccountSwitcher,
+    getSavedAccounts: getSavedAccountsList,
+    openDevicesView,
+    openSignInMethodsView
   };
 
   /* =========================================================
@@ -1948,7 +2096,7 @@ window.App = window.App || {};
     return {
       app: 'HisabPro',
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      appVersion: window.APP_VERSION || '3.6.0',
+      appVersion: window.APP_VERSION || '3.6.1',
       updatedAt: Date.now(),
       deviceId: getDeviceId(),
       totalItems,
@@ -2520,7 +2668,7 @@ window.App = window.App || {};
           <button type="button" class="v30-merge-opt is-primary" id="v30-merge-smart">
             <div class="v30-merge-opt-ico">${svgIcon('merge', '')}</div>
             <div>
-              <div style="font-weight:700;font-size:0.89rem;">${L('একসাথে মার্জ করুন', 'Merge Both')}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;font-size:0.89rem;"><span>${L('একসাথে মার্জ করুন', 'Merge Both')}</span><span class="v361-rec-badge">${L('রেকমেন্ডেড', 'Recommended')}</span></div>
               <div class="setting-sub">${L('কোনো হিসাব হারাবে না', 'Keep everything from both sides')}</div>
             </div>
           </button>
@@ -2826,9 +2974,26 @@ window.App = window.App || {};
 
     const render = () => {
       const isSignup = tab === 'signup';
+      const prefAcc = (!isSignup && window.__v361PreferredSwitchAccount) ? window.__v361PreferredSwitchAccount : null;
+      const prefillEm = (prefAcc && prefAcc.email) || (S().settings && S().settings.profileEmail) || '';
       openV30Modal(
-        isSignup ? L('নতুন অ্যাকাউন্ট', 'Create Account') : L('লগইন করুন', 'Sign In'),
+        isSignup ? L('নতুন অ্যাকাউন্ট', 'Create Account') : L('অর্থলিপি অ্যাকাউন্টস সেন্টার', 'Ortho Lipi Accounts'),
         `
+          <div class="v361-auth-brand">
+            <span class="v361-ab-mark">৳</span>
+            <div class="v361-ab-copy">
+              <strong>${isSignup ? L('একটি নিরাপদ ক্লাউড ভল্ট খুলুন', 'Create Your Secure Cloud Vault') : L('সব ডিভাইসে আপনার হিসাব একসাথে', 'Your Finance Across Every Device')}</strong>
+              <small>${L('ক্লাউড সিঙ্ক · Google Drive · জিরো ডেটা লস', 'Cloud Sync · Google Drive · Zero Data Loss')}</small>
+            </div>
+          </div>
+
+          ${prefAcc ? `
+            <div class="v361-switch-hint">
+              <span>${L(`সুইচ করছেন: ${U().escapeHtml(prefAcc.email)}`, `Switching to: ${U().escapeHtml(prefAcc.email)}`)}</span>
+              <button type="button" id="v361-clr-pref" aria-label="Dismiss">×</button>
+            </div>
+          ` : ''}
+
           ${(() => {
             const savedAccs = getSavedAccountsList();
             if (!savedAccs.length || isSignup) return '';
@@ -2883,7 +3048,7 @@ window.App = window.App || {};
             ` : ''}
             <div class="form-group">
               <label class="form-label">${L('ইমেইল', 'Email')}</label>
-              <input type="email" id="v30-auth-email" class="form-control" value="${U().escapeHtml((S().settings && S().settings.profileEmail) || '')}" placeholder="name@gmail.com" autocomplete="email" />
+              <input type="email" id="v30-auth-email" class="form-control" value="${U().escapeHtml(prefillEm)}" placeholder="name@gmail.com" autocomplete="email" />
               <div class="v30-field-err" id="v30-auth-email-err"></div>
             </div>
             <div class="form-group">
@@ -2902,10 +3067,14 @@ window.App = window.App || {};
               </div>
             `}
             <div class="v30-field-err" id="v30-auth-global-err" style="margin-bottom:8px;text-align:center;"></div>
-            <button type="submit" class="btn v30-btn-sync btn-block" id="v30-auth-submit" style="min-height:42px;border-radius:12px;">
+            <button type="submit" class="btn v30-btn-sync btn-block" id="v30-auth-submit" style="min-height:44px;border-radius:13px;font-weight:700;">
               ${isSignup ? L('অ্যাকাউন্ট তৈরি করুন', 'Create Account') : L('লগইন করুন', 'Sign In')}
             </button>
           </form>
+          <div class="v361-auth-trust">
+            ${svgIcon('shield', '')}
+            <span>${L('অফলাইন-ফার্স্ট · সুরক্ষিত সিঙ্ক · যেকোনো সময় অ্যাকাউন্ট সুইচ করা যাবে', 'Offline-first · Protected sync · Switch accounts anytime')}</span>
+          </div>
         `
       );
 
@@ -2935,6 +3104,14 @@ window.App = window.App || {};
             render();
           };
         });
+      }
+      if (prefAcc) {
+        window.__v361PreferredSwitchAccount = null;
+        const clrP = document.getElementById('v361-clr-pref');
+        if (clrP) clrP.onclick = () => { const em = document.getElementById('v30-auth-email'); if (em) em.value = ''; render(); };
+        if (prefAcc.provider !== 'google') {
+          setTimeout(() => { const pw = document.getElementById('v30-auth-pass'); if (pw) pw.focus(); }, 60);
+        }
       }
       bindPassToggles(root);
       clearFieldOnInput(['v30-auth-name', 'v30-auth-email', 'v30-auth-pass', 'v30-auth-pass2']);
