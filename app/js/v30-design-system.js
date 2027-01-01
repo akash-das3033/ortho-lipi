@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.6.1';
+  const WHATS_NEW_VER = '3.6.2';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.6.1');
+        : (window.APP_VERSION || '3.6.2');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'search',
-        title: L('বিশ্বমানের সেটিংস হাব: ইউনিভার্সাল সার্চ ও ৩-পিল লাইভ ড্যাশবোর্ড', 'World-Class Settings Hub: Live Search & 3-Pill Status'),
-        desc: L('সেটিংসের ওপরেই বাংলা/ইংরেজি লাইভ সার্চ (২২+ অপশন), রিয়েল-টাইম সিঙ্ক/সিকিউরিটি/ভল্ট স্ট্যাটাস পিল এবং প্রতিটি সারিতে লাইভ স্টেট ব্যাজ।', 'Instant bilingual settings search (22+ actions), real-time Sync/Security/Vault status bar, and dynamic state badges on every row.')
+        ico: 'cloud',
+        title: L('এক-স্ক্রিন ক্লাউড সিঙ্ক, অফলাইন কিউ ইনস্পেক্টর ও Google Drive', 'Unified Cloud Sync, Offline Queue Inspector & Drive'),
+        desc: L('৩ ধাপের ঘুরপাক বাদ দিয়ে এক পেজেই লাইভ সিঙ্ক, কোন স্টোরে কত পরিবর্তন পেন্ডিং আছে তার ইনস্পেক্টর এবং ৭+ দিন পুরোনো ব্যাকআপে ফ্রেশনেস সতর্কতা।', 'Single-screen sync command center with per-store pending queue inspector, inline Drive controls & 7-day freshness alerts.')
       },
       {
-        ico: 'swapArrows',
-        title: L('ফেসবুক/ইউটিউব-স্টাইল কুইক অ্যাকাউন্ট সুইচার ও অ্যাকাউন্টস সেন্টার', 'Meta/Google-Grade Account Switcher & Accounts Center'),
-        desc: L('প্রোফাইল হেডার থেকেই ১-ট্যাপে সংরক্ষিত অ্যাকাউন্ট সুইচ (আনসিঙ্কড ডেটা সেফটি গার্ডসহ), অ্যাক্টিভ ডিভাইস ম্যানেজার ও আপগ্রেডেড লগইন অভিজ্ঞতা।', '1-tap saved account switcher right from Settings header with unsynced safety guards, active device sessions & polished Auth Center.')
+        ico: 'activity',
+        title: L('২২-স্টোর IndexedDB স্টোরেজ অ্যানালাইজার ও ১-ট্যাপ রসিদ কম্প্রেসর', '22-Store IndexedDB Storage Analyzer & Receipt Optimizer'),
+        desc: L('লেনদেন, রসিদ ছবি, মেস ও টিউশন কে কত KB জায়গা নিচ্ছে তা ভিজ্যুয়াল বারে দেখুন এবং ১ ট্যাপে রসিদ ছবি রি-কম্প্রেস করে জায়গা খালি করুন।', 'Exact byte breakdown across all 22 IndexedDB stores plus 1-tap receipt image re-compression.')
       },
       {
-        ico: 'idCard',
-        title: L('ডিজিটাল ফিন্যান্সিয়াল আইডেন্টিটি প্রোফাইল ও স্ক্যানযোগ্য QR কার্ড', 'Digital Financial Identity Profile & Scannable QR Card'),
-        desc: L('মাসিক আয়ের লক্ষ্য, সঞ্চয়ের টার্গেট %, ডিফল্ট বিকাশ/নগদ পেমেন্ট নম্বর, লগিং স্ট্রিক ব্যাজ এবং ১-ট্যাপে শেয়ারযোগ্য ডিজিটাল কন্টাক্ট/ইমার্জেন্সি QR কার্ড।', 'Monthly income/savings goals, default bKash/Nagad payment number, live streak badges, and 1-tap shareable Digital Contact QR card.')
+        ico: 'shieldCheck',
+        title: L('ড্রাই-রান স্মার্ট রিস্টোর প্রিভিউ ও DELETE কনফার্ম ডেঞ্জার জোন', 'Dry-Run Smart Restore Preview & Protected Danger Zone'),
+        desc: L('যেকোনো ব্যাকআপ ফাইল রিস্টোরের আগেই ভেতরের লেনদেন, মেস ও টিউশন সংখ্যা যাচাই করুন, আর ডেটা রিসেটে রয়েছে DELETE টাইপ-কনফার্মেশন গার্ড।', 'Inspect exact record counts inside backup files before overwriting data, plus type-DELETE confirmation for Factory Reset.')
       }
     ];
 
@@ -4151,16 +4151,675 @@ window.App = window.App || {};
     }, 30);
   }
 
-  function openCloudBucketSmart() {
-    if (settingsBuckets.cloud.length) {
-      openLegacyBucketSubpage('cloud', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
-    } else if (App.CloudAuth && typeof App.CloudAuth.openAccountCenterModal === 'function' && App.CloudAuth.isSignedIn()) {
-      App.CloudAuth.openAccountCenterModal();
-    } else if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
-      App.CloudAuth.openAuthModal('signin');
-    } else {
-      openLegacyBucketSubpage('account', L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup'));
+  /* =========================================================
+     v3.6.2 — WORLD-CLASS SETTINGS STEP 2:
+     UNIFIED CLOUD SYNC, GOOGLE DRIVE & 22-STORE STORAGE VAULT
+     ========================================================= */
+  function fmtVaultBytes(bytes) {
+    const b = Math.max(0, Number(bytes) || 0);
+    if (b < 1024) return `${Math.round(b)} B`;
+    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+    return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function storeLabelBnEn(storeName) {
+    const map = {
+      transactions: L('লেনদেন', 'Transactions'),
+      wallets: L('ওয়ালেট', 'Wallets'),
+      accounts: L('হিসাব খাতা', 'Ledgers'),
+      budgets: L('বাজেট', 'Budgets'),
+      debts: L('দেনা-পাওনা', 'Debts'),
+      savings: L('সঞ্চয়', 'Savings'),
+      recurring: L('রিপিট এন্ট্রি', 'Recurring'),
+      categories: L('ক্যাটাগরি', 'Categories'),
+      quickTemplates: L('কুইক টেমপ্লেট', 'Quick Templates'),
+      notes: L('নোট', 'Notes'),
+      tasks: L('টাস্ক', 'Tasks'),
+      bazarList: L('বাজার লিস্ট', 'Shopping List'),
+      settings: L('সেটিংস ও প্রোফাইল', 'Settings'),
+      tuitionStudents: L('টিউশন ছাত্র', 'Tuition Students'),
+      tuitionClasses: L('টিউশন ক্লাস', 'Tuition Classes'),
+      tuitionPayments: L('টিউশন ফি', 'Tuition Payments'),
+      tuitionExtras: L('টিউশন এক্সট্রা', 'Tuition Extras'),
+      messMembers: L('মেস সদস্য', 'Mess Members'),
+      messMeals: L('মেস মিল', 'Mess Meals'),
+      messDeposits: L('মেস জমা', 'Mess Deposits'),
+      messBazar: L('মেস বাজার', 'Mess Bazar'),
+      messFixedBills: L('মেস ফিক্সড বিল', 'Mess Bills'),
+      import: L('রিস্টোর ডেটা', 'Restored Data')
+    };
+    return map[storeName] || storeName;
+  }
+
+  function byteLenUtf8(str) {
+    try { return new Blob([String(str || '')]).size; } catch (_) { return String(str || '').length; }
+  }
+
+  async function computeExact22StoreStorage() {
+    const stores = (App.DB && Array.isArray(App.DB.STORES)) ? App.DB.STORES : [];
+    const groups = {
+      finance: { id: 'finance', lbl: L('লেনদেন ও হিসাব', 'Finance & Ledger'), bytes: 0, count: 0, color: '#2563eb' },
+      images: { id: 'images', lbl: L('রসিদ ও ছবি', 'Receipts & Photos'), bytes: 0, count: 0, color: '#e11d48' },
+      mess: { id: 'mess', lbl: L('মেস ম্যানেজার', 'Mess Manager'), bytes: 0, count: 0, color: '#059669' },
+      tuition: { id: 'tuition', lbl: L('টিউশন ম্যানেজার', 'Tuition'), bytes: 0, count: 0, color: '#7c3aed' },
+      other: { id: 'other', lbl: L('নোট, টাস্ক ও সেটিংস', 'Notes & Settings'), bytes: 0, count: 0, color: '#f59e0b' }
+    };
+    const perStore = [];
+    let optimizableCount = 0;
+    let optimizableBytes = 0;
+    let totalBytes = 0;
+    let totalRecords = 0;
+
+    const finSet = new Set(['accounts', 'wallets', 'transactions', 'recurring', 'debts', 'budgets', 'savings', 'categories', 'quickTemplates']);
+    const messSet = new Set(['messMembers', 'messMeals', 'messDeposits', 'messBazar', 'messFixedBills']);
+    const tuitSet = new Set(['tuitionStudents', 'tuitionClasses', 'tuitionPayments', 'tuitionExtras']);
+
+    for (const sName of stores) {
+      let rows = [];
+      try { rows = await App.DB.getAll(sName); } catch (_) { rows = []; }
+      let storeImgBytes = 0;
+      let storeImgCount = 0;
+      rows.forEach((r) => {
+        if (!r || typeof r !== 'object') return;
+        if (typeof r.receiptImage === 'string' && r.receiptImage.length > 40) {
+          const b = r.receiptImage.length;
+          storeImgBytes += b;
+          storeImgCount += 1;
+          if (b > 45 * 1024) {
+            optimizableCount += 1;
+            optimizableBytes += b;
+          }
+        }
+        if (sName === 'settings' && (r.key === 'profileAvatar' || r.key === 'profilePhoto') && typeof r.value === 'string' && r.value.startsWith('data:image')) {
+          storeImgBytes += r.value.length;
+          storeImgCount += 1;
+        }
+      });
+      const rawBytes = byteLenUtf8(JSON.stringify(rows));
+      const textBytes = Math.max(0, rawBytes - storeImgBytes);
+      totalBytes += rawBytes;
+      totalRecords += rows.length;
+      perStore.push({ store: sName, count: rows.length, bytes: rawBytes });
+
+      if (storeImgBytes > 0) {
+        groups.images.bytes += storeImgBytes;
+        groups.images.count += storeImgCount;
+      }
+      const target = finSet.has(sName) ? groups.finance : (messSet.has(sName) ? groups.mess : (tuitSet.has(sName) ? groups.tuition : groups.other));
+      target.bytes += textBytes;
+      target.count += rows.length;
     }
+
+    let quotaUsed = 0; let quotaTotal = 0;
+    try {
+      if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+        const est = await navigator.storage.estimate();
+        quotaUsed = Number(est && est.usage) || 0;
+        quotaTotal = Number(est && est.quota) || 0;
+      }
+    } catch (_) {}
+
+    return {
+      totalBytes,
+      totalRecords,
+      storeCount: stores.length,
+      groups: [groups.finance, groups.images, groups.mess, groups.tuition, groups.other],
+      perStore,
+      optimizableCount,
+      optimizableBytes,
+      quotaUsed,
+      quotaTotal
+    };
+  }
+
+  function recompressDataUrlImage(dataUrl, maxDim = 900, quality = 0.72) {
+    return new Promise((resolve) => {
+      try {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width || 1;
+            const h = img.naturalHeight || img.height || 1;
+            const scale = Math.min(1, maxDim / Math.max(w, h));
+            const nw = Math.max(1, Math.round(w * scale));
+            const nh = Math.max(1, Math.round(h * scale));
+            const cv = document.createElement('canvas');
+            cv.width = nw;
+            cv.height = nh;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, nw, nh);
+            ctx.drawImage(img, 0, 0, nw, nh);
+            const out = cv.toDataURL('image/jpeg', quality);
+            resolve(out && out.length < dataUrl.length ? out : dataUrl);
+          } catch (_) { resolve(dataUrl); }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      } catch (_) { resolve(dataUrl); }
+    });
+  }
+
+  async function runSmartReceiptOptimizer() {
+    const storesToScan = ['transactions', 'messBazar'];
+    let optimized = 0;
+    let savedBytes = 0;
+    for (const sName of storesToScan) {
+      let rows = [];
+      try { rows = await App.DB.getAll(sName); } catch (_) { continue; }
+      for (const r of rows) {
+        if (!r || typeof r.receiptImage !== 'string' || !r.receiptImage.startsWith('data:image') || r.receiptImage.length <= 45 * 1024) continue;
+        const before = r.receiptImage.length;
+        const smaller = await recompressDataUrlImage(r.receiptImage, 900, 0.72);
+        if (smaller.length < before - 4096) {
+          r.receiptImage = smaller;
+          r.updatedAt = new Date().toISOString();
+          await App.DB.put(sName, r);
+          optimized += 1;
+          savedBytes += (before - smaller.length);
+        }
+      }
+    }
+    if (optimized > 0) {
+      if (S() && typeof S().loadAll === 'function') await S().loadAll();
+      if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+      U().haptic(14);
+      U().toast(L(`${optimized}টি রসিদ ছবি অপটিমাইজ করে ${fmtVaultBytes(savedBytes)} জায়গা খালি হয়েছে!`, `Optimized ${optimized} receipt images — saved ${fmtVaultBytes(savedBytes)}!`));
+    } else {
+      U().toast(L('সব রসিদ ছবি আগে থেকেই অপটিমাইজড আছে ✓', 'All receipt images are already optimized ✓'));
+    }
+    return { optimized, savedBytes };
+  }
+
+  async function openDryRunRestorePreview(file) {
+    if (!file) return;
+    const esc = (s) => U().escapeHtml(String(s || ''));
+    let parsed = null;
+    try {
+      const text = await file.text();
+      parsed = JSON.parse(text);
+    } catch (_) {
+      U().toast(L('ফাইলটি পড়া যায়নি — সঠিক Ortho Lipi (.json) ব্যাকআপ দিন', 'Could not read JSON — select a valid Ortho Lipi backup'));
+      return;
+    }
+
+    if (parsed && parsed.app === 'OrthoLipi_Encrypted') {
+      if (App.Vault && typeof App.Vault.openDecryptRestorePrompt === 'function') {
+        App.Vault.openDecryptRestorePrompt(parsed);
+      } else {
+        U().toast(L('পাসওয়ার্ড-লকড ফাইল রিস্টোর করতে Vault খুলুন', 'Use Encrypted Vault to decrypt this file'));
+      }
+      return;
+    }
+    if (parsed && parsed.format === 'ORTHOLIPI_E2EE_VAULT_V1') {
+      U().toast(L('এটি AES-256 এনক্রিপ্টেড ভল্ট — ভল্ট মডালে পাসওয়ার্ড দিন', 'AES-256 Vault detected — opening decryptor'));
+      if (App.V35 && typeof App.V35.openE2eeVault === 'function') App.V35.openE2eeVault();
+      return;
+    }
+    if (!parsed || parsed.app !== 'HisabPro' || !parsed.data || typeof parsed.data !== 'object') {
+      U().toast(L('এটি সঠিক Ortho Lipi ব্যাকআপ ফাইল নয়', 'Not a valid Ortho Lipi backup file'));
+      return;
+    }
+
+    const d = parsed.data;
+    const countOf = (k) => (Array.isArray(d[k]) ? d[k].length : 0);
+    const fTx = countOf('transactions');
+    const fWal = countOf('wallets');
+    const fAcc = countOf('accounts');
+    const fMess = countOf('messMembers') + countOf('messMeals') + countOf('messBazar') + countOf('messDeposits');
+    const fTuit = countOf('tuitionStudents') + countOf('tuitionClasses') + countOf('tuitionPayments');
+    const fOther = countOf('notes') + countOf('tasks') + countOf('debts') + countOf('budgets') + countOf('savings');
+
+    const curTx = (S() && Array.isArray(S().transactions)) ? S().transactions.length : 0;
+    const curWal = (S() && Array.isArray(S().wallets)) ? S().wallets.length : 0;
+    const curAcc = (S() && Array.isArray(S().accounts)) ? S().accounts.length : 0;
+    const expDate = parsed.exportedAt ? String(parsed.exportedAt).slice(0, 16).replace('T', ' ') : L('অজানা', 'Unknown');
+
+    U().openModal(
+      L('স্মার্ট ড্রাই-রান রিস্টোর প্রিভিউ', 'Smart Dry-Run Restore Preview'),
+      `
+        <div class="v362-dr-wrap no-translate">
+          <div class="v362-dr-head">
+            <strong>${esc(file.name)}</strong>
+            <span>${esc(fmtVaultBytes(file.size))} · ${L('তৈরি:', 'Exported:')} ${esc(expDate)}</span>
+          </div>
+
+          <div class="v362-dr-table">
+            <div class="v362-dr-row is-hdr"><span>${L('ডেটা খাত', 'Category')}</span><span>${L('বর্তমান ফোন', 'Current')}</span><span>${L('ব্যাকআপ ফাইল', 'Backup File')}</span></div>
+            <div class="v362-dr-row"><span>${L('লেনদেন', 'Transactions')}</span><strong>${curTx}</strong><strong class="v303-c-inc">${fTx}</strong></div>
+            <div class="v362-dr-row"><span>${L('হিসাব খাতা', 'Ledgers')}</span><strong>${curAcc}</strong><strong class="v303-c-inc">${fAcc}</strong></div>
+            <div class="v362-dr-row"><span>${L('ওয়ালেট', 'Wallets')}</span><strong>${curWal}</strong><strong class="v303-c-inc">${fWal}</strong></div>
+            <div class="v362-dr-row"><span>${L('মেস রেকর্ড', 'Mess Records')}</span><span>—</span><strong>${fMess}</strong></div>
+            <div class="v362-dr-row"><span>${L('টিউশন রেকর্ড', 'Tuition Records')}</span><span>—</span><strong>${fTuit}</strong></div>
+            <div class="v362-dr-row"><span>${L('দেনা/বাজেট/নোট', 'Debts/Notes/Etc')}</span><span>—</span><strong>${fOther}</strong></div>
+          </div>
+
+          <div class="v362-dr-warn">
+            ${L('সতর্কতা: নিশ্চিত করলে এই ফোনের বর্তমান ডেটার বদলে ওপরের ব্যাকআপ ফাইলের ডেটা বসবে।', 'Warning: Confirming will replace current local data with this verified backup.')}
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="v362-dr-cancel">${L('বাতিল', 'Cancel')}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="v362-dr-confirm">${L('রিস্টোর নিশ্চিত করুন', 'Confirm Restore')}</button>
+          </div>
+        </div>
+      `
+    );
+
+    const bCan = document.getElementById('v362-dr-cancel');
+    const bOk = document.getElementById('v362-dr-confirm');
+    if (bCan) bCan.onclick = () => U().closeModal();
+    if (bOk) {
+      bOk.onclick = async () => {
+        bOk.disabled = true;
+        bOk.textContent = L('রিস্টোর হচ্ছে...', 'Restoring...');
+        try {
+          await App.DB.importAllData(parsed);
+          if (S() && typeof S().loadAll === 'function') await S().loadAll();
+          applyFintechDisplayState();
+          syncBottomNavLanguage();
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          if (App.Design && typeof App.Design.refreshAccountUI === 'function') App.Design.refreshAccountUI();
+          renderCalmSettingsHubOnly();
+          U().closeModal();
+          U().haptic(16);
+          U().toast(L(`${fTx}টি লেনদেনসহ সম্পূর্ণ ডেটা রিস্টোর হয়েছে ✓`, `Restored ${fTx} transactions & full database ✓`));
+          if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+        } catch (err) {
+          bOk.disabled = false;
+          bOk.textContent = L('রিস্টোর নিশ্চিত করুন', 'Confirm Restore');
+          U().toast(L('রিস্টোর ব্যর্থ হয়েছে — আগের ডেটা নিরাপদ আছে', 'Restore failed — existing data untouched'));
+        }
+      };
+    }
+  }
+
+  function openProtectedFactoryResetModal() {
+    U().openModal(
+      L('সুরক্ষিত ফ্যাক্টরি রিসেট', 'Protected Factory Reset'),
+      `
+        <div class="v362-dr-wrap no-translate">
+          <div class="v362-dr-warn">
+            ${L('এই কাজটি করলে আপনার ফোনের সব লেনদেন, ওয়ালেট, মেস, টিউশন ও নোট স্থায়ীভাবে মুছে যাবে। আগে একটি ব্যাকআপ নিয়ে নেওয়া নিরাপদ।', 'This permanently erases all local transactions, wallets, mess, tuition & notes. Taking a backup first is strongly recommended.')}
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-block" id="v362-rst-bk">${makeSvg(EXTRA_SVG_PATHS.download, '')} ${L('আগে সম্পূর্ণ ব্যাকআপ (.json) নিন', 'Download Safety Backup (.json) First')}</button>
+          <div class="form-group" style="margin:4px 0 0;">
+            <label class="form-label">${L('নিশ্চিত করতে নিচে ইংরেজিতে DELETE লিখুন:', 'Type DELETE below to unlock reset:')}</label>
+            <input type="text" id="v362-rst-inp" class="form-control" autocomplete="off" placeholder="DELETE" />
+          </div>
+          <button type="button" class="btn btn-danger btn-block" id="v362-rst-go" disabled>${L('সব লোকাল ডেটা স্থায়ীভাবে মুছুন', 'Permanently Wipe All Local Data')}</button>
+        </div>
+      `
+    );
+    const bk = document.getElementById('v362-rst-bk');
+    const inp = document.getElementById('v362-rst-inp');
+    const go = document.getElementById('v362-rst-go');
+    if (bk) bk.onclick = () => { if (App.Tools && App.Tools.exportBackup) App.Tools.exportBackup(); };
+    if (inp && go) {
+      inp.oninput = () => {
+        go.disabled = String(inp.value || '').trim().toUpperCase() !== 'DELETE';
+      };
+      go.onclick = async () => {
+        if (String(inp.value || '').trim().toUpperCase() !== 'DELETE') return;
+        U().closeModal();
+        if (App.Vault && typeof App.Vault.safeFactoryReset === 'function') {
+          await App.Vault.safeFactoryReset();
+        } else if (App.Tools && typeof App.Tools.factoryReset === 'function') {
+          await App.Tools.factoryReset();
+        }
+        closeSettingsSubpage();
+        renderCalmSettingsHubOnly();
+      };
+    }
+  }
+
+  function openCloudVaultSubpage() {
+    openSettingsSubpage('cloud', L('ক্লাউড সিঙ্ক ও ডেটা ভল্ট', 'Cloud Sync & Data Vault'), (body) => {
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const signedIn = Boolean(App.CloudAuth && typeof App.CloudAuth.isSignedIn === 'function' && App.CloudAuth.isSignedIn());
+      const user = (App.CloudAuth && typeof App.CloudAuth.getUser === 'function') ? App.CloudAuth.getUser() : null;
+      const syncSt = (App.CloudSync && typeof App.CloudSync.getStatus === 'function') ? (App.CloudSync.getStatus() || {}) : {};
+      const prefs = (App.CloudSync && typeof App.CloudSync.getSyncPrefs === 'function') ? App.CloudSync.getSyncPrefs() : { autoSync: true, wifiOnly: false };
+      const pQueue = (App.CloudSync && typeof App.CloudSync.getPendingQueue === 'function') ? (App.CloudSync.getPendingQueue() || {}) : {};
+      const sLog = (App.CloudSync && typeof App.CloudSync.getSyncLog === 'function') ? App.CloudSync.getSyncLog() : [];
+      const driveM = (App.DriveBackup && typeof App.DriveBackup.getMeta === 'function') ? (App.DriveBackup.getMeta() || {}) : {};
+      const fmtSyncT = (ts) => (App.CloudSync && typeof App.CloudSync.formatSyncTime === 'function' && ts) ? App.CloudSync.formatSyncTime(ts) : L('কখনো নয়', 'Never');
+
+      const pendTotal = Number(syncSt.pendingChanges || 0);
+      const qEntries = Object.entries(pQueue).filter(([, n]) => Number(n) > 0);
+      const isOnline = navigator.onLine;
+      const syncStateLbl = !signedIn
+        ? L('গেস্ট / অফলাইন মোড', 'Guest / Offline Mode')
+        : (!isOnline
+          ? L('অফলাইন (অপেক্ষমাণ)', 'Offline (Queued)')
+          : (pendTotal > 0 ? L(`${pendTotal}টি পরিবর্তন পেন্ডিং`, `${pendTotal} pending changes`) : L('সম্পূর্ণ সিঙ্কড ✓', 'All Synced ✓')));
+      const syncPillCls = !signedIn ? 'is-muted' : (!isOnline || pendTotal > 0 ? 'is-warn' : 'is-ok');
+
+      /* Backup Freshness Alert (>7 days since last Drive or Local backup) */
+      const st = (S() && S().settings) || {};
+      const lastLocalAt = st.lastBackupAt ? Date.parse(st.lastBackupAt) : 0;
+      const lastDriveAt = Number(driveM.lastBackupAt || 0);
+      const newestBk = Math.max(Number.isFinite(lastLocalAt) ? lastLocalAt : 0, lastDriveAt);
+      const daysSinceBk = newestBk > 0 ? Math.floor((Date.now() - newestBk) / 86400000) : null;
+      const needsFreshBk = (daysSinceBk === null || daysSinceBk >= 7);
+
+      const driveQuotaPct = (driveM.quotaLimit > 0) ? Math.min(100, Math.round((Number(driveM.quotaUsage || 0) / driveM.quotaLimit) * 100)) : 0;
+
+      body.innerHTML = `
+        <div class="v362-cv-shell no-translate">
+          <!-- 1. Executive Live Cloud Sync Hero -->
+          <div class="v362-sync-hero">
+            <div class="v362-sh-top">
+              <div class="v362-sh-ico">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</div>
+              <div class="v362-sh-copy">
+                <div class="v362-sh-title">
+                  <strong>${signedIn ? esc((user && user.email) || L('ক্লাউড অ্যাকাউন্ট', 'Cloud Account')) : L('ক্লাউড সিঙ্ক চালু নেই', 'Cloud Sync Inactive')}</strong>
+                  <span class="v362-sh-pill ${syncPillCls}">${esc(syncStateLbl)}</span>
+                </div>
+                <small>${signedIn ? `${L('সর্বশেষ সিঙ্ক:', 'Last sync:')} ${esc(fmtSyncT(syncSt.lastSyncedAt))}` : L('ফোন হারালেও হিসাব নিরাপদ রাখতে লগইন করুন', 'Sign in to sync safely across phone & PC')}</small>
+              </div>
+            </div>
+
+            ${signedIn ? `
+              <div class="v362-sh-stats">
+                <div><span>${L('পেন্ডিং', 'Pending')}</span><strong>${pendTotal}</strong></div>
+                <div><span>${L('সিঙ্কড আইটেম', 'Synced')}</span><strong>${Number(syncSt.totalItems || 0)}</strong></div>
+                <div><span>${L('ডিভাইস', 'Devices')}</span><strong>${Math.max(1, Number(syncSt.deviceCount || 1))}</strong></div>
+              </div>
+              <div class="v362-sh-btns">
+                <button type="button" class="v362-sh-btn is-pri" id="v362-sync-now">${makeSvg(EXTRA_SVG_PATHS.upload, '')} <span>${L('এখনই সিঙ্ক', 'Sync Now')}</span></button>
+                <button type="button" class="v362-sh-btn" id="v362-sync-pull">${makeSvg(EXTRA_SVG_PATHS.download, '')} <span>${L('ক্লাউড রিস্টোর', 'Pull Cloud')}</span></button>
+                <button type="button" class="v362-sh-btn" id="v362-sync-ac">${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')} <span>${L('সুইচ', 'Switch')}</span></button>
+              </div>
+            ` : `
+              <div class="v362-sh-btns" style="grid-template-columns:1fr 1fr;">
+                <button type="button" class="v362-sh-btn is-pri" id="v362-sync-login">${L('লগইন / অ্যাকাউন্ট খুলুন', 'Sign In / Create')}</button>
+                <button type="button" class="v362-sh-btn" id="v362-sync-ac">${L('সংরক্ষিত অ্যাকাউন্ট', 'Saved Accounts')}</button>
+              </div>
+            `}
+          </div>
+
+          <!-- Sync Preference Toggles -->
+          ${signedIn ? `
+            <div class="v303-group">
+              <div class="v303-row" style="cursor:default;">
+                <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}</span>
+                <div class="v303-row-main">
+                  <span class="v303-row-title">${L('স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক', 'Automatic Background Sync')}</span>
+                  <span class="v303-row-sub">${L('যেকোনো হিসাব যোগ করলেই অটো ক্লাউডে সেভ হবে', 'Automatically backs up changes in real time')}</span>
+                </div>
+                <label class="switch"><input type="checkbox" id="v362-pref-auto" ${prefs.autoSync ? 'checked' : ''} /><span class="slider"></span></label>
+              </div>
+              <div class="v303-row" style="cursor:default;">
+                <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
+                <div class="v303-row-main">
+                  <span class="v303-row-title">${L('শুধু Wi-Fi-তে সিঙ্ক করুন', 'Sync on Wi-Fi Only')}</span>
+                  <span class="v303-row-sub">${L('মোবাইল ডেটা বাঁচাতে শুধু ওয়াইফাইয়ে সিঙ্ক হবে', 'Save mobile data by syncing on Wi-Fi only')}</span>
+                </div>
+                <label class="switch"><input type="checkbox" id="v362-pref-wifi" ${prefs.wifiOnly ? 'checked' : ''} /><span class="slider"></span></label>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- 2. Offline Sync Queue Inspector & Recent Sync Activity -->
+          <div class="v361-sec-lbl">${L('অফলাইন সিঙ্ক কিউ ইনস্পেক্টর ও লগ', 'Offline Sync Queue & Activity')}</div>
+          <div class="v362-card">
+            <div class="v362-card-head">
+              <strong>${pendTotal > 0 ? L(`${pendTotal}টি লোকাল পরিবর্তন সিঙ্কের অপেক্ষায়`, `${pendTotal} local changes waiting`) : L('সিঙ্ক কিউ সম্পূর্ণ পরিষ্কার ✓', 'Sync queue is completely clean ✓')}</strong>
+              <button type="button" class="v362-link-btn" id="v362-open-slog">${L('সম্পূর্ণ লগ ›', 'Full Log ›')}</button>
+            </div>
+            ${qEntries.length ? `
+              <div class="v362-q-chips">
+                ${qEntries.map(([stName, cnt]) => `<span class="v362-q-chip">${esc(storeLabelBnEn(stName))}: <b>${cnt}</b></span>`).join('')}
+              </div>
+            ` : ''}
+            ${sLog.length ? `
+              <div class="v362-mini-logs">
+                ${sLog.slice(0, 3).map((lg) => `
+                  <div class="v362-ml-row">
+                    <i class="v362-dot ${lg.ok ? 'is-ok' : 'is-err'}"></i>
+                    <span class="v362-ml-txt">${esc(lg.detail || lg.type)}</span>
+                    <small>${esc(fmtSyncT(lg.at))}</small>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="v362-muted">${L('এখনো কোনো সিঙ্ক অ্যাক্টিভিটি রেকর্ড হয়নি।', 'No sync activity logged yet.')}</div>`}
+          </div>
+
+          <!-- 3. Inline Google Drive 15 GB Backup Card + Freshness Alert -->
+          <div class="v361-sec-lbl">${L('Google Drive অটো-ব্যাকআপ (১৫ GB)', 'Google Drive 15 GB Private Backup')}</div>
+          <div class="v362-card">
+            ${needsFreshBk ? `
+              <div class="v362-fresh-alert">
+                ${makeSvg(EXTRA_SVG_PATHS.alertTriangle, '')}
+                <span>${daysSinceBk === null
+                  ? L('এখনো কোনো Drive বা অফলাইন ব্যাকআপ নেওয়া হয়নি — নিরাপদ থাকতে আজই ১টি ব্যাকআপ নিন।', 'No backup taken yet — create a quick backup to stay safe.')
+                  : L(`সর্বশেষ ব্যাকআপ নেওয়া হয়েছিল ${daysSinceBk} দিন আগে — নতুন ব্যাকআপ নেওয়ার পরামর্শ দেওয়া হচ্ছে।`, `Last backup was ${daysSinceBk} days ago — fresh backup recommended.`)}</span>
+              </div>
+            ` : ''}
+            <div class="v362-card-head">
+              <div>
+                <strong>${driveM.connected ? L('Google Drive সংযুক্ত ✓', 'Google Drive Connected ✓') : L('Google Drive সংযুক্ত নয়', 'Google Drive Not Connected')}</strong>
+                <div class="v362-muted">${driveM.connected ? `${esc(driveM.email || '')} · ${L('শেষ ব্যাকআপ:', 'Last:')} ${esc(fmtSyncT(driveM.lastBackupAt))}` : L('সব ২২টি স্টোর ও রসিদ ছবি আপনার নিজস্ব Drive-এ সুরক্ষিত রাখুন', 'Store all 22 stores & receipts in your private Drive appData')}</div>
+              </div>
+              ${driveM.lastSizeBytes ? `<span class="v303-badge-soft v303-badge-ok">${esc(fmtVaultBytes(driveM.lastSizeBytes))}</span>` : ''}
+            </div>
+            ${driveM.connected && driveM.quotaLimit > 0 ? `
+              <div class="v362-drv-quota">
+                <div class="v354-meter-track"><div class="v354-meter-fill ${driveQuotaPct >= 85 ? 'is-danger' : 'is-ok'}" style="width:${driveQuotaPct}%;"></div></div>
+                <span>${esc(fmtVaultBytes(driveM.quotaUsage))} / ${esc(fmtVaultBytes(driveM.quotaLimit))} (${driveQuotaPct}%)</span>
+              </div>
+            ` : ''}
+            <div class="v362-drv-btns">
+              ${driveM.connected ? `
+                <button type="button" class="btn btn-primary btn-sm" id="v362-drv-bk">${L('Drive ব্যাকআপ', 'Backup Now')}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="v362-drv-rst">${L('Drive রিস্টোর', 'Restore')}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="v362-drv-disc">${L('বিচ্ছিন্ন', 'Unlink')}</button>
+              ` : `
+                <button type="button" class="btn btn-primary btn-sm btn-block" id="v362-drv-conn" style="grid-column:span 3;">${L('Google Drive সংযুক্ত করুন', 'Connect Google Drive')}</button>
+              `}
+            </div>
+          </div>
+
+          <!-- 4. 22-Store Exact IndexedDB Storage Analyzer + 1-Tap Receipt Optimizer -->
+          <div class="v361-sec-lbl">${L('২২-স্টোর ডেটাবেস স্টোরেজ ও রসিদ অপটিমাইজার', '22-Store IndexedDB Storage & Receipt Optimizer')}</div>
+          <div class="v362-card" id="v362-storage-box">
+            <div class="v362-muted" style="text-align:center;padding:10px 0;">${L('২২টি IndexedDB স্টোর বিশ্লেষণ হচ্ছে...', 'Analyzing all 22 IndexedDB stores...')}</div>
+          </div>
+
+          <!-- 5. Smart Backup, AES-256 Vault & Dry-Run Restore Preview -->
+          <div class="v361-sec-lbl">${L('অফলাইন ব্যাকআপ, AES-256 ভল্ট ও স্মার্ট রিস্টোর', 'Offline Backup, AES-256 Vault & Dry-Run Restore')}</div>
+          <div class="v362-card">
+            <div class="v362-vault-grid">
+              <button type="button" class="v362-vt-btn" id="v362-bk-full">
+                <span class="v359-pt-ico tone-blue">${makeSvg(EXTRA_SVG_PATHS.download, '')}</span>
+                <span><strong>${L('সম্পূর্ণ ব্যাকআপ', 'Full Backup')}</strong><small>${L('সব ডেটা (.json)', 'All 22 stores')}</small></span>
+              </button>
+              <button type="button" class="v362-vt-btn" id="v362-bk-lite">
+                <span class="v359-pt-ico tone-teal">${makeSvg(EXTRA_SVG_PATHS.feather, '')}</span>
+                <span><strong>${L('লাইট ব্যাকআপ', 'Lite Backup')}</strong><small>${L('ছবি ছাড়া দ্রুত', 'No images')}</small></span>
+              </button>
+              <button type="button" class="v362-vt-btn" id="v362-bk-e2ee">
+                <span class="v359-pt-ico tone-violet">${makeSvg(EXTRA_SVG_PATHS.keyLock, '')}</span>
+                <span><strong>${L('AES-256 ভল্ট', 'AES-256 Vault')}</strong><small>${L('পাসওয়ার্ড লকড', 'Zero-knowledge')}</small></span>
+              </button>
+              <button type="button" class="v362-vt-btn" id="v362-bk-pdf">
+                <span class="v359-pt-ico tone-rose">${makeSvg(EXTRA_SVG_PATHS.fileText, '')}</span>
+                <span><strong>${L('PDF / Excel', 'PDF & Excel')}</strong><small>${L('ব্যাংক স্টেটমেন্ট', 'Export Studio')}</small></span>
+              </button>
+            </div>
+
+            <label class="v362-restore-drop">
+              ${makeSvg(EXTRA_SVG_PATHS.upload, '')}
+              <span>
+                <strong>${L('ব্যাকআপ ফাইল যাচাই ও রিস্টোর করুন (Dry-Run)', 'Inspect & Restore Backup File (Dry-Run)')}</strong>
+                <small>${L('ওভাররাইট করার আগেই ভেতরের লেনদেন, মেস ও টিউশন সংখ্যা দেখুন', 'Preview exact record counts inside .json before restoring')}</small>
+              </span>
+              <input type="file" id="v362-dryrun-file" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+
+          <!-- 6. Protected Danger Zone -->
+          <div class="v361-sec-lbl" style="color:var(--expense);">${L('সুরক্ষিত ডেঞ্জার জোন', 'Protected Danger Zone')}</div>
+          <div class="v362-danger-zone">
+            <button type="button" class="v362-dz-row" id="v362-dz-reset">
+              <span class="v359-pt-ico tone-rose">${makeSvg(EXTRA_SVG_PATHS.trash, '')}</span>
+              <div class="v303-row-main">
+                <span class="v303-row-title" style="color:var(--expense);">${L('ফ্যাক্টরি রিসেট (লোকাল ডেটা মুছুন)', 'Factory Reset Local Device')}</span>
+                <span class="v303-row-sub">${L('DELETE লিখে নিশ্চিত করতে হবে — ভুল ট্যাপে ডেটা মুছবে না', 'Requires typing DELETE — protected against accidental taps')}</span>
+              </div>
+              <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+            </button>
+            ${signedIn ? `
+              <button type="button" class="v362-dz-row" id="v362-dz-delacc">
+                <span class="v359-pt-ico tone-rose">${makeSvg(EXTRA_SVG_PATHS.xCircle, '')}</span>
+                <div class="v303-row-main">
+                  <span class="v303-row-title" style="color:var(--expense);">${L('ক্লাউড অ্যাকাউন্ট স্থায়ীভাবে ডিলিট', 'Delete Cloud Account Permanently')}</span>
+                  <span class="v303-row-sub">${L('ক্লাউড ভল্ট ও অ্যাকাউন্ট চিরতরে মুছে ফেলুন', 'Permanently remove cloud account & vault')}</span>
+                </div>
+                <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      const bSyncNow = document.getElementById('v362-sync-now');
+      if (bSyncNow) bSyncNow.onclick = async () => {
+        bSyncNow.disabled = true;
+        try { if (App.CloudSync) await App.CloudSync.syncNow({ manual: true, mode: 'smart', silent: false }); } finally {
+          if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+          renderCalmSettingsHubOnly();
+        }
+      };
+      const bSyncPull = document.getElementById('v362-sync-pull');
+      if (bSyncPull) bSyncPull.onclick = async () => {
+        const ok = await U().confirm(L('ক্লাউড থেকে রিস্টোর করবেন?', 'Restore from Cloud?'), L('সর্বশেষ ক্লাউড ভল্ট এই ফোনে নামিয়ে আনা হবে।', 'Pull latest cloud snapshot to this device.'));
+        if (!ok) return;
+        if (App.CloudSync) await App.CloudSync.syncNow({ manual: true, mode: 'restore', silent: false });
+        if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+      };
+      const bSyncAc = document.getElementById('v362-sync-ac');
+      if (bSyncAc) bSyncAc.onclick = () => { if (App.CloudAuth && App.CloudAuth.openQuickAccountSwitcher) App.CloudAuth.openQuickAccountSwitcher(); };
+      const bSyncIn = document.getElementById('v362-sync-login');
+      if (bSyncIn) bSyncIn.onclick = () => { if (App.CloudAuth && App.CloudAuth.openAuthModal) App.CloudAuth.openAuthModal('signin'); };
+
+      const pAuto = document.getElementById('v362-pref-auto');
+      if (pAuto) pAuto.onchange = () => {
+        if (App.CloudSync && App.CloudSync.setSyncPrefs) App.CloudSync.setSyncPrefs({ autoSync: pAuto.checked });
+        U().toast(pAuto.checked ? L('অটো সিঙ্ক চালু হয়েছে', 'Auto-Sync enabled') : L('অটো সিঙ্ক বন্ধ করা হয়েছে', 'Auto-Sync paused'));
+      };
+      const pWifi = document.getElementById('v362-pref-wifi');
+      if (pWifi) pWifi.onchange = () => {
+        if (App.CloudSync && App.CloudSync.setSyncPrefs) App.CloudSync.setSyncPrefs({ wifiOnly: pWifi.checked });
+        U().toast(pWifi.checked ? L('শুধু Wi-Fi সিঙ্ক চালু', 'Wi-Fi Only sync enabled') : L('যেকোনো নেটওয়ার্কে সিঙ্ক চালু', 'Sync on any network enabled'));
+      };
+
+      const bSlog = document.getElementById('v362-open-slog');
+      if (bSlog) bSlog.onclick = () => { if (App.CloudSync && App.CloudSync.openSyncHistoryView) App.CloudSync.openSyncHistoryView(); };
+
+      const bDrvConn = document.getElementById('v362-drv-conn');
+      if (bDrvConn) bDrvConn.onclick = async () => {
+        if (App.DriveBackup && App.DriveBackup.connect) await App.DriveBackup.connect({ silent: false });
+        if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+      };
+      const bDrvBk = document.getElementById('v362-drv-bk');
+      if (bDrvBk) bDrvBk.onclick = async () => {
+        if (App.DriveBackup && App.DriveBackup.backup) await App.DriveBackup.backup({ silent: false });
+        if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+      };
+      const bDrvRst = document.getElementById('v362-drv-rst');
+      if (bDrvRst) bDrvRst.onclick = async () => {
+        if (App.DriveBackup && App.DriveBackup.restore) await App.DriveBackup.restore({ silent: false });
+        if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+      };
+      const bDrvDisc = document.getElementById('v362-drv-disc');
+      if (bDrvDisc) bDrvDisc.onclick = () => {
+        if (App.DriveBackup && App.DriveBackup.disconnect) App.DriveBackup.disconnect();
+        if (activeSubpageId === 'cloud') openCloudVaultSubpage();
+      };
+
+      document.getElementById('v362-bk-full').onclick = () => { if (App.Tools && App.Tools.exportBackup) App.Tools.exportBackup(); };
+      document.getElementById('v362-bk-lite').onclick = () => { if (App.Vault && App.Vault.exportLiteBackup) App.Vault.exportLiteBackup(); };
+      document.getElementById('v362-bk-e2ee').onclick = () => {
+        if (App.V35 && App.V35.openE2eeVault) App.V35.openE2eeVault();
+        else if (App.Vault && App.Vault.openEncryptedBackupModal) App.Vault.openEncryptedBackupModal();
+      };
+      document.getElementById('v362-bk-pdf').onclick = () => {
+        if (App.CollabExport && App.CollabExport.openExportStudioModal) App.CollabExport.openExportStudioModal();
+        else if (App.Tools && App.Tools.exportBackup) App.Tools.exportBackup();
+      };
+
+      const dryInp = document.getElementById('v362-dryrun-file');
+      if (dryInp) {
+        dryInp.onchange = (e) => {
+          const f = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (f) openDryRunRestorePreview(f);
+        };
+      }
+
+      document.getElementById('v362-dz-reset').onclick = () => openProtectedFactoryResetModal();
+      const bDelAcc = document.getElementById('v362-dz-delacc');
+      if (bDelAcc) bDelAcc.onclick = () => {
+        if (App.CloudAuth && typeof App.CloudAuth.openDeleteAccountModal === 'function') App.CloudAuth.openDeleteAccountModal();
+        else if (App.CloudAuth && App.CloudAuth.openAccountCenterModal) App.CloudAuth.openAccountCenterModal();
+      };
+
+      const renderStorageSection = async () => {
+        const box = document.getElementById('v362-storage-box');
+        if (!box) return;
+        const info = await computeExact22StoreStorage();
+        if (!box.isConnected) return;
+        const tot = Math.max(1, info.totalBytes);
+        const segs = info.groups.filter((g) => g.bytes > 0);
+        box.innerHTML = `
+          <div class="v362-card-head">
+            <div>
+              <strong>${esc(fmtVaultBytes(info.totalBytes))}</strong>
+              <span class="v362-muted" style="margin-left:6px;">${L(`${info.storeCount} স্টোর · ${info.totalRecords} রেকর্ড`, `${info.storeCount} stores · ${info.totalRecords} records`)}</span>
+            </div>
+            <button type="button" class="v362-link-btn" id="v362-open-trash">${L('ট্র্যাশ ও আর্কাইভ ›', 'Trash Bin ›')}</button>
+          </div>
+          <div class="v362-st-bar" aria-hidden="true">
+            ${segs.map((g) => `<span style="width:${Math.max(3, Math.round((g.bytes / tot) * 100))}%;background:${g.color};"></span>`).join('')}
+          </div>
+          <div class="v362-st-legend">
+            ${info.groups.map((g) => `
+              <div class="v362-stl-item">
+                <i style="background:${g.color};"></i>
+                <span>${esc(g.lbl)}</span>
+                <b>${esc(fmtVaultBytes(g.bytes))}</b>
+              </div>
+            `).join('')}
+          </div>
+          ${info.quotaTotal > 0 ? `<div class="v362-muted" style="font-size:0.69rem;">${L('ডিভাইস ব্রাউজার কোটা:', 'Browser storage quota:')} ${esc(fmtVaultBytes(info.quotaUsed))} / ${esc(fmtVaultBytes(info.quotaTotal))}</div>` : ''}
+          <div class="v362-opt-row">
+            <div class="v362-opt-copy">
+              <strong>${L('স্মার্ট রসিদ ছবি অপটিমাইজার', 'Smart Receipt Image Optimizer')}</strong>
+              <small>${info.optimizableCount > 0
+                ? L(`${info.optimizableCount}টি ভারী রসিদ (${fmtVaultBytes(info.optimizableBytes)}) রি-কম্প্রেস করে জায়গা বাঁচানো যাবে`, `${info.optimizableCount} heavy receipts (${fmtVaultBytes(info.optimizableBytes)}) can be compressed`)
+                : L('সব রসিদ ছবি হালকা ও অপটিমাইজড আছে ✓', 'All receipt images are compact & optimized ✓')}</small>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="v362-opt-run" ${info.optimizableCount === 0 ? 'disabled' : ''}>${L('অপটিমাইজ', 'Optimize')}</button>
+          </div>
+        `;
+        const bTrash = document.getElementById('v362-open-trash');
+        if (bTrash) bTrash.onclick = () => { if (App.Vault && App.Vault.openStorageModal) App.Vault.openStorageModal(); };
+        const bOpt = document.getElementById('v362-opt-run');
+        if (bOpt) bOpt.onclick = async () => {
+          bOpt.disabled = true;
+          bOpt.textContent = L('চলছে...', 'Working...');
+          await runSmartReceiptOptimizer();
+          renderStorageSection();
+        };
+      };
+      renderStorageSection();
+    });
+  }
+
+  function openCloudBucketSmart() {
+    openCloudVaultSubpage();
   }
 
   function openHealthBucketSmart() {
@@ -4187,6 +4846,9 @@ window.App = window.App || {};
       { id: 'methods', title: L('লগইন মাধ্যম ও পাসওয়ার্ড', 'Sign-In Methods & Password'), sub: L('Google লিংক, পাসওয়ার্ড পরিবর্তন ও ইমেইল ভেরিফিকেশন', 'Google link, change password & verify email'), kw: 'password google link email verify methods পাসওয়ার্ড গুগল লিংক ইমেইল', ico: 'keyLock', tone: 'violet', run: () => (signedIn && App.CloudAuth && App.CloudAuth.openSignInMethodsView ? App.CloudAuth.openSignInMethodsView() : (App.CloudAuth && App.CloudAuth.openAuthModal ? App.CloudAuth.openAuthModal('signin') : openCloudBucketSmart())) },
       { id: 'cloud', title: L('ক্লাউড সিঙ্ক ও Google Drive ব্যাকআপ', 'Cloud Sync & Google Drive Backup'), sub: L('অটো সিঙ্ক, Drive ব্যাকআপ, রিস্টোর ও এক্সপোর্ট', 'Auto sync, Drive 15GB backup & restore'), kw: 'cloud sync backup restore drive json export ক্লাউড সিঙ্ক ব্যাকআপ রিস্টোর ড্রাইভ এক্সপোর্ট', ico: 'cloud', tone: 'teal', run: () => openCloudBucketSmart() },
       { id: 'e2ee', title: L('AES-256 এনক্রিপ্টেড ভল্ট', 'AES-256 Encrypted Vault'), sub: L('পাসওয়ার্ড-লকড জিরো-নলেজ ব্যাকআপ ফাইল', 'Password-protected encrypted backup'), kw: 'encrypt vault aes e2ee password backup ভল্ট এনক্রিপ্ট পাসওয়ার্ড', ico: 'shieldCheck', tone: 'violet', run: () => (App.V35 && App.V35.openE2eeVault ? App.V35.openE2eeVault() : openCloudBucketSmart()) },
+      { id: 'storage22', title: L('২২-স্টোর স্টোরেজ অ্যানালাইজার ও রসিদ অপটিমাইজার', '22-Store Storage Analyzer & Receipt Optimizer'), sub: L('ডেটাবেস সাইজ ব্রেকডাউন ও ছবি কম্প্রেসর', 'IndexedDB breakdown & receipt compression'), kw: 'storage size indexeddb receipt compress optimize image স্টোরেজ সাইজ রসিদ ছবি কম্প্রেস', ico: 'activity', tone: 'blue', run: () => openCloudVaultSubpage() },
+      { id: 'dryrun', title: L('ড্রাই-রান রিস্টোর ও অফলাইন ব্যাকআপ', 'Dry-Run Restore & Offline Backup'), sub: L('রিস্টোরের আগে ফাইলের হিসাব সংখ্যা যাচাই করুন', 'Preview backup record counts before restoring'), kw: 'restore dry run json import backup রিস্টোর ব্যাকআপ ফাইল', ico: 'upload', tone: 'emerald', run: () => openCloudVaultSubpage() },
+      { id: 'factory', title: L('সুরক্ষিত ফ্যাক্টরি রিসেট (ডেঞ্জার জোন)', 'Protected Factory Reset (Danger Zone)'), sub: L('DELETE টাইপ-কনফার্মেশনসহ লোকাল ডেটা রিসেট', 'Type DELETE to wipe local device safely'), kw: 'factory reset wipe delete clear danger ফ্যাক্টরি রিসেট ডিলিট মুছুন', ico: 'trash', tone: 'rose', run: () => openProtectedFactoryResetModal() },
       { id: 'ledgers', title: L('হিসাব খাতা ও অ্যাকাউন্ট সেটিংস', 'Ledgers & Account Settings'), sub: L('একাধিক খাতা, জের, বকেয়া, কারেন্সি ও অফলাইন সুইচ', 'Multi-ledger, carry-forward, currency & offline'), kw: 'ledger account currency wallet offline carry forward খাতা হিসাব মুদ্রা ওয়ালেট অফলাইন জের', ico: 'sliders', tone: 'blue', run: () => openAccountSettingsSubpage() },
       { id: 'wallets', title: L('ওয়ালেট ম্যানেজার (ক্যাশ/বিকাশ/ব্যাংক)', 'Wallets Manager'), sub: L('নতুন ওয়ালেট যোগ বা শুরুর ব্যালেন্স আপডেট', 'Add wallets or adjust opening balance'), kw: 'wallet bkash nagad cash bank balance ওয়ালেট বিকাশ নগদ ব্যাংক ব্যালেন্স', ico: 'walletMini', tone: 'emerald', run: () => (App.UI && App.UI.openWalletsModal ? App.UI.openWalletsModal() : openAccountSettingsSubpage()) },
       { id: 'appearance', title: L('ডিজাইন, থিম ও ফন্ট', 'Appearance, Theme & Typography'), sub: L('লাইট, ডার্ক, AMOLED, অ্যাকসেন্ট, ফন্ট ও উইজেট', 'Light, Dark, AMOLED, accent, font & widgets'), kw: 'theme dark light amoled color accent font size widget থিম ডার্ক লাইট রঙ ফন্ট উইজেট ডিজাইন', ico: 'palette', tone: 'violet', run: () => openAppearanceSubpage() },
@@ -8519,7 +9181,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.6.1');
+      : (window.APP_VERSION || '3.6.2');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

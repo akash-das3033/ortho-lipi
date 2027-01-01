@@ -36,6 +36,7 @@ window.App = window.App || {};
   const SYNC_META_KEY = 'ortholipi_v30_sync_meta';
   const SYNC_PREFS_KEY = 'ortholipi_v30_sync_prefs';
   const SYNC_LOG_KEY = 'ortholipi_v30_sync_log';
+  const PENDING_QUEUE_KEY = 'ortholipi_v362_pending_queue';
   const TOMBSTONES_KEY = 'ortholipi_v30_tombstones';
   const FLAGS_CACHE_KEY = 'ortholipi_v30_feature_flags';
   const WEB_WIDE_KEY = 'ortholipi_v30_web_wide';
@@ -1278,7 +1279,7 @@ window.App = window.App || {};
       name: info.name,
       type: info.type,
       platform: info.platform,
-      appVersion: window.APP_VERSION || '3.6.1',
+      appVersion: window.APP_VERSION || '3.6.2',
       signedInAt: (userSession && userSession.signedInAt) || Date.now(),
       lastSeenAt: Date.now()
     };
@@ -1519,7 +1520,8 @@ window.App = window.App || {};
     openQuickAccountSwitcher,
     getSavedAccounts: getSavedAccountsList,
     openDevicesView,
-    openSignInMethodsView
+    openSignInMethodsView,
+    openDeleteAccountModal
   };
 
   /* =========================================================
@@ -1991,8 +1993,22 @@ window.App = window.App || {};
     tombstones = JSON.parse(localStorage.getItem(TOMBSTONES_KEY) || '{}') || {};
   } catch (_) {}
 
+  let pendingByStore = {};
+  try {
+    const pq = JSON.parse(localStorage.getItem(PENDING_QUEUE_KEY) || '{}');
+    if (pq && typeof pq === 'object' && !Array.isArray(pq)) pendingByStore = pq;
+  } catch (_) {}
+
+  function persistPendingQueue() {
+    try { localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(pendingByStore)); } catch (_) {}
+  }
+
   function persistSyncMeta() {
-    localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+    try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (_) {}
+    if (!syncMeta.dirty && Number(syncMeta.pendingChanges || 0) === 0 && Object.keys(pendingByStore).length) {
+      pendingByStore = {};
+      persistPendingQueue();
+    }
   }
 
   function persistTombstones() {
@@ -2096,7 +2112,7 @@ window.App = window.App || {};
     return {
       app: 'HisabPro',
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      appVersion: window.APP_VERSION || '3.6.1',
+      appVersion: window.APP_VERSION || '3.6.2',
       updatedAt: Date.now(),
       deviceId: getDeviceId(),
       totalItems,
@@ -2186,10 +2202,14 @@ window.App = window.App || {};
     }, wait);
   }
 
-  function markLocalChange() {
+  function markLocalChange(storeName = '') {
     changeSeq += 1;
     syncMeta.dirty = true;
     syncMeta.pendingChanges = Math.max(1, Number(syncMeta.pendingChanges || 0) + 1);
+    if (storeName && typeof storeName === 'string') {
+      pendingByStore[storeName] = (Number(pendingByStore[storeName]) || 0) + 1;
+      persistPendingQueue();
+    }
     if (App.CloudAuth.isSignedIn()) {
       if (!navigator.onLine || isZeroNetwork()) syncMeta.status = 'offline';
       else if (syncPrefs.wifiOnly && isMeteredCellular()) syncMeta.status = 'wifi';
@@ -2215,7 +2235,7 @@ window.App = window.App || {};
         }
       }
       const res = await origPut(storeName, item);
-      if (!isInternalDbWrite) markLocalChange();
+      if (!isInternalDbWrite) markLocalChange(storeName);
       return res;
     };
 
@@ -2225,7 +2245,7 @@ window.App = window.App || {};
       if (!isInternalDbWrite && key != null) {
         tombstones[`${storeName}::${String(key)}`] = Date.now();
         persistTombstones();
-        markLocalChange();
+        markLocalChange(storeName);
       }
       return res;
     };
@@ -2233,7 +2253,7 @@ window.App = window.App || {};
     const origImport = DB().importAllData.bind(DB());
     DB().importAllData = async function (payload) {
       const res = await origImport(payload);
-      if (!isInternalDbWrite) markLocalChange();
+      if (!isInternalDbWrite) markLocalChange('import');
       return res;
     };
   }
@@ -2705,6 +2725,18 @@ window.App = window.App || {};
     syncNow,
     mergeVaultSnapshots,
     getStatus: () => ({ ...syncMeta }),
+    getSyncPrefs: () => ({ ...syncPrefs }),
+    setSyncPrefs: (patch) => {
+      if (!patch || typeof patch !== 'object') return;
+      if (patch.autoSync !== undefined) syncPrefs.autoSync = Boolean(patch.autoSync);
+      if (patch.wifiOnly !== undefined) syncPrefs.wifiOnly = Boolean(patch.wifiOnly);
+      saveSyncPrefs();
+      updateSyncIndicators();
+    },
+    getPendingQueue: () => ({ ...pendingByStore }),
+    getSyncLog: () => syncLog.slice(),
+    openSyncHistoryView,
+    formatSyncTime,
     scheduleAutoSync,
     markDirty: markLocalChange
   };
