@@ -1704,6 +1704,9 @@ window.App = window.App || {};
               renderLockoutUI();
             } else {
               const leftTries = Math.max(1, 5 - fails);
+              if (typeof window.__recordSecAudit === 'function') {
+                window.__recordSecAudit('pin_fail', isEn() ? `Wrong PIN attempt (${leftTries} left)` : `ভুল পিন চেষ্টা (${leftTries} সুযোগ বাকি)`);
+              }
               errEl.textContent = isEn()
                 ? `Incorrect PIN (${leftTries} attempts left)`
                 : `পিন সঠিক নয় (${U().toDigits(leftTries)} বার সুযোগ বাকি)`;

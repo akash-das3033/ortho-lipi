@@ -245,7 +245,8 @@ window.App = window.App || {};
       keypad.classList.remove('hidden');
       document.getElementById('pin-dots').classList.remove('hidden');
 
-      const hasRecovery = Boolean(S().settings.pinRecoveryQuestion && S().settings.pinRecoveryAnswer);
+      const unusedRecCodes = Array.isArray(S().settings.recoveryCodes) ? S().settings.recoveryCodes.filter((c) => c && !c.used) : [];
+      const hasRecovery = Boolean((S().settings.pinRecoveryQuestion && S().settings.pinRecoveryAnswer) || unusedRecCodes.length > 0);
       if (forgotBtn) {
         forgotBtn.classList.toggle('hidden', !hasRecovery);
         forgotBtn.onclick = () => this._showPinRecoveryInline();
@@ -284,6 +285,7 @@ window.App = window.App || {};
             U().haptic(35);
             const curEn = Boolean((S() && S().settings && S().settings.appLang === 'en') || document.documentElement.getAttribute('lang') === 'en');
             errEl.textContent = curEn ? 'Incorrect PIN! Please try again.' : 'পিন সঠিক নয়! আবার চেষ্টা করুন।';
+            if (typeof window.__recordSecAudit === 'function') window.__recordSecAudit('pin_fail', curEn ? 'Incorrect PIN attempt' : 'ভুল পিন চেষ্টা');
             pinBuffer = '';
             setTimeout(updateDots, 180);
           }
@@ -298,6 +300,8 @@ window.App = window.App || {};
       const forgotBtn = document.getElementById('pin-forgot-btn');
       if (!card) return;
       const isEn = Boolean((S() && S().settings && S().settings.appLang === 'en') || document.documentElement.getAttribute('lang') === 'en');
+      const hasQ = Boolean(S().settings.pinRecoveryQuestion && S().settings.pinRecoveryAnswer);
+      const unusedCodes = Array.isArray(S().settings.recoveryCodes) ? S().settings.recoveryCodes.filter((c) => c && !c.used) : [];
 
       keypad.classList.add('hidden');
       dots.classList.add('hidden');
@@ -309,11 +313,16 @@ window.App = window.App || {};
       box.style.textAlign = 'left';
       box.innerHTML = `
         <div class="card">
-          <div class="setting-sub" style="margin-bottom:4px;">${isEn ? 'Your secret question:' : 'আপনার গোপন প্রশ্ন:'}</div>
-          <div style="font-weight:700;margin-bottom:10px;">${U().escapeHtml(S().settings.pinRecoveryQuestion)}</div>
+          ${hasQ ? `
+            <div class="setting-sub" style="margin-bottom:4px;">${isEn ? 'Your secret question:' : 'আপনার গোপন প্রশ্ন:'}</div>
+            <div style="font-weight:700;margin-bottom:10px;">${U().escapeHtml(S().settings.pinRecoveryQuestion)}</div>
+          ` : `
+            <div class="setting-sub" style="margin-bottom:8px;">${isEn ? 'Enter one of your 6 one-time Emergency Recovery Codes (OL-XXXX-XXXX):' : 'আপনার ৬টি ওয়ান-টাইম ইমার্জেন্সি রিকভারি কোডের একটি দিন (OL-XXXX-XXXX):'}</div>
+          `}
           <div class="form-group">
-            <input type="text" id="pin-rec-ans-input" class="form-control" placeholder="${isEn ? 'Enter your answer' : 'সঠিক উত্তর লিখুন'}" autocomplete="off" />
+            <input type="text" id="pin-rec-ans-input" class="form-control" placeholder="${hasQ ? (unusedCodes.length ? (isEn ? 'Secret answer OR Recovery Code (OL-...)' : 'গোপন উত্তর অথবা রিকভারি কোড (OL-...)') : (isEn ? 'Enter your answer' : 'সঠিক উত্তর লিখুন')) : 'OL-XXXX-XXXX'}" autocomplete="off" />
           </div>
+          ${unusedCodes.length ? `<div class="setting-sub" style="margin:-4px 0 8px;font-size:0.74rem;">${isEn ? `${unusedCodes.length} one-time recovery code(s) available` : `${unusedCodes.length}টি ওয়ান-টাইম রিকভারি কোড সক্রিয় আছে`}</div>` : ''}
           <p id="pin-rec-err" style="color:var(--expense);font-size:0.84rem;min-height:18px;margin-bottom:8px;"></p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button type="button" id="pin-rec-back" class="btn btn-secondary btn-sm">${isEn ? 'Back' : 'ফিরে যান'}</button>
@@ -325,16 +334,32 @@ window.App = window.App || {};
 
       document.getElementById('pin-rec-back').onclick = () => this.initPinLock();
       document.getElementById('pin-rec-verify').onclick = async () => {
-        const given = document.getElementById('pin-rec-ans-input').value.trim().toLowerCase();
+        const raw = document.getElementById('pin-rec-ans-input').value.trim();
+        const given = raw.toLowerCase();
+        const givenCode = raw.toUpperCase().replace(/\s+/g, '');
         const saved = String(S().settings.pinRecoveryAnswer || '').trim().toLowerCase();
-        if (given && given === saved) {
+
+        const codesArr = Array.isArray(S().settings.recoveryCodes) ? S().settings.recoveryCodes.map((c) => Object.assign({}, c)) : [];
+        const codeMatch = codesArr.find((c) => c && !c.used && String(c.code || '').toUpperCase() === givenCode);
+
+        if ((given && saved && given === saved) || codeMatch) {
+          if (codeMatch) {
+            codeMatch.used = true;
+            codeMatch.usedAt = Date.now();
+            await S().saveSetting('recoveryCodes', codesArr);
+          }
           await S().saveSetting('pinEnabled', false);
           await S().saveSetting('pinCode', '');
           document.getElementById('pin-lock-screen').classList.add('hidden');
+          if (typeof window.__recordSecAudit === 'function') {
+            window.__recordSecAudit('rec_used', codeMatch
+              ? (isEn ? `Unlocked via one-time code ${codeMatch.code}` : `ওয়ান-টাইম কোডে (${codeMatch.code}) আনলক`)
+              : (isEn ? 'Unlocked via secret question' : 'গোপন প্রশ্নে পিন রিকভারি'));
+          }
           U().toast(isEn ? 'PIN reset! Set a new PIN in Settings.' : 'পিন রিসেট হয়েছে! সেটিংস থেকে নতুন পিন দিন।');
           this.refreshAll();
         } else {
-          document.getElementById('pin-rec-err').textContent = isEn ? 'Incorrect answer, please try again.' : 'উত্তর সঠিক হয়নি, আবার চেষ্টা করুন।';
+          document.getElementById('pin-rec-err').textContent = isEn ? 'Incorrect answer or recovery code.' : 'উত্তর বা রিকভারি কোড সঠিক হয়নি।';
         }
       };
     },
