@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.6.3 — Live Design, Ledger & Regional Studios Stylesheet
+   Ortho Lipi v3.6.4 — World-Class Security & Diagnostics Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -4688,6 +4688,7 @@ html[data-theme="dark"] .v361-swa-ico.is-rose { color: #fb7185; }
 }
 .v362-sh-pill.is-ok { background: rgba(16, 185, 129, 0.34); color: #d1fae5; }
 .v362-sh-pill.is-warn { background: rgba(245, 158, 11, 0.34); color: #fef3c7; }
+.v362-sh-pill.is-danger { background: rgba(244, 63, 94, 0.38); color: #ffe4e6; }
 
 .v362-sh-stats {
   display: grid;
@@ -5245,3 +5246,201 @@ html[data-theme="dark"] .v363-cur-btn.active span { color: #475569; }
 }
 .v363-rp-grid span { font-size: 0.64rem; color: rgba(255, 255, 255, 0.75); }
 .v363-rp-grid strong { font-size: 0.78rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------
+   19. v3.6.4 WORLD-CLASS SETTINGS STEP 4 (SECURITY CHECKUP, SHIELD, DIAGNOSTICS)
+   --------------------------------------------------------- */
+/* Instant 60fps Fullscreen Background Privacy Shield (Zero heavy blur!) */
+.v364-privacy-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 10055;
+  background: linear-gradient(145deg, #0b1326 0%, #172554 55%, #0f3a4a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.v364-privacy-shield.hidden { display: none !important; }
+.v364-ps-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-align: center;
+}
+.v364-ps-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+.v364-ps-card strong { font-size: 1.15rem; font-weight: 800; }
+.v364-ps-card small { font-size: 0.78rem; color: rgba(255, 255, 255, 0.76); }
+
+/* Google-Style Security Checkup Hero Card */
+.v364-sec-hero {
+  background: linear-gradient(145deg, #0f172a 0%, #172554 58%, #064e3b 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.36);
+}
+.v364-sh-row { display: flex; align-items: center; gap: 13px; }
+.v364-sh-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.v364-sh-copy strong { font-size: 0.96rem; font-weight: 800; color: #ffffff; }
+.v364-sh-copy small { font-size: 0.73rem; color: rgba(255, 255, 255, 0.8); line-height: 1.38; }
+
+.v364-chk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.v364-chk-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+.v364-chk-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.v364-chk-dot.is-ok { background: rgba(16, 185, 129, 0.28); color: #6ee7b7; }
+.v364-chk-dot.is-no { background: rgba(245, 158, 11, 0.3); color: #fde68a; }
+.v364-chk-lbl { flex: 1; min-width: 0; color: rgba(255, 255, 255, 0.92); font-weight: 500; }
+.v364-chk-ok { font-size: 0.68rem; font-weight: 700; color: #6ee7b7; }
+.v364-chk-fix {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Auto-Lock 5-Step Bar */
+.v364-al-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.v364-al-btn {
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.v364-al-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+html[data-theme="dark"] .v364-al-btn.active {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* 6 One-Time Emergency Recovery Codes Modal */
+.v364-rc-wrap { display: flex; flex-direction: column; gap: 11px; }
+.v364-rc-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.v364-rc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.v364-rc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.v364-rc-item code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.v364-rc-item span { font-size: 0.67rem; font-weight: 700; color: #059669; }
+.v364-rc-item.is-used { opacity: 0.5; }
+.v364-rc-item.is-used code { text-decoration: line-through; }
+.v364-rc-item.is-used span { color: var(--text-muted); }
+.v364-rc-empty { text-align: center; display: flex; flex-direction: column; gap: 10px; padding: 10px 0; font-size: 0.82rem; color: var(--text-muted); }
+
+/* System Diagnostics & PC Shortcuts */
+.v364-diag-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.v364-diag-grid > div {
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v364-diag-grid span { font-size: 0.67rem; color: var(--text-muted); }
+.v364-diag-grid strong { font-size: 0.83rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.v364-kb-list { display: flex; flex-direction: column; gap: 7px; }
+.v364-kb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.v364-kb-row kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  white-space: nowrap;
+}
