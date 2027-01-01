@@ -95,30 +95,77 @@ window.App = window.App || {};
        ======================================================= */
     openProToolsMenu() {
       const st = ST();
+      const isEn = Boolean(App.State && App.State.settings && App.State.settings.appLang === 'en');
+      const ML = (bn, en) => (isEn ? en : bn);
       const wj = st.extras.waterJars[st.monthKey] || { count: 0, pricePerJar: 40 };
       const stockCnt = (st.extras.stocks || []).length;
       const assetCnt = (st.extras.assets || []).length;
       const lfCnt = (st.extras.loansFines || []).filter((x) => (x.monthKey || String(x.date || '').slice(0, 7)) === st.monthKey).length;
+      const ico = (path) => `<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+      const IC_SET = {
+        cash: ico('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'),
+        chart: ico('<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'),
+        swap: ico('<polyline points="17 1 21 5 17 9"/><line x1="3" y1="5" x2="21" y2="5"/><polyline points="7 23 3 19 7 15"/><line x1="21" y1="19" x2="3" y2="19"/>'),
+        sheet: ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>'),
+        audit: ico('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'),
+        globe: ico('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'),
+        qr: ico('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>'),
+        sync: ico('<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>'),
+        box: ico('<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'),
+        drop: ico('<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>'),
+        bolt: ico('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'),
+        scale: ico('<path d="M12 3v18"/><path d="M5 7h14"/><path d="m3 14 3-7 3 7a3 3 0 0 1-6 0z"/><path d="m15 14 3-7 3 7a3 3 0 0 1-6 0z"/>'),
+        cal: ico('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'),
+        phone: ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+        home: ico('<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'),
+        save: ico('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/>')
+      };
 
-      U().openModal('মেস প্রো টুলস', `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="App.MessPro.openCashbook()">💵 ম্যানেজার ক্যাশবুক</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="App.MessPro.openExpenseAnalytics()">📊 খাতভিত্তিক গ্রাফ</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.openMonthlyExpenseSheetCard()">🧾 মাসিক খরচ শিট</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openAutoAudit()">🔍 অটো অডিট</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.openStocksModal()">⛽ গ্যাস/চাল স্টক (${U().toDigits(stockCnt)})</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.openAssetsModal()">🧊 যৌথ সম্পদ (${U().toDigits(assetCnt)})</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.openLoansFinesModal()">⚖️ লোন ও জরিমানা (${U().toDigits(lfCnt)})</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.openMessBackupModal()">💾 শুধু মেস ব্যাকআপ</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openSubMeter()">⚡ সাব-মিটার ক্যালক</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openWaterJar()">💧 পানির জার (${U().toDigits(wj.count)})</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openMaidLog()">🧹 বুয়ার অনুপস্থিতি</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openContacts()">📞 জরুরি নম্বর</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openToLetGenerator()">📢 টু-লেট পোস্ট</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openMessSwitcher()">🔄 মাল্টি মেস (${U().toDigits(st.messList.length)})</button>
-          <button type="button" class="btn btn-primary btn-sm" style="grid-column:span 2;" onclick="App.Mess.shareHandoverReport()">📋 ম্যানেজার হ্যান্ডওভার রিপোর্ট</button>
+      const tile = (icon, title, sub, tone, onclick) => `
+        <button type="button" class="v359-pro-tile" onclick="${onclick}">
+          <span class="v359-pt-ico tone-${tone}">${icon}</span>
+          <span class="v359-pt-txt"><strong>${title}</strong><small>${sub}</small></span>
+        </button>
+      `;
+
+      U().openModal(ML('মেস প্রো কমান্ড হাব', 'Mess Pro Command Hub'), `
+        <div class="v359-pro-hub no-translate">
+          <div class="v359-ph-sec">${ML('হিসাব ও অ্যানালিটিক্স', 'Accounting & Analytics')}</div>
+          <div class="v359-pro-grid">
+            ${tile(IC_SET.swap, ML('স্মার্ট নিষ্পত্তি', 'Auto Settle'), ML('কে কাকে দেবে', 'Min transfers'), 'emerald', 'App.Mess.openSettlementOptimizer()')}
+            ${tile(IC_SET.chart, ML('রেট সিমুলেটর', 'Rate Simulator'), ML('সেফ বাজার লিমিট', 'Safe bazar cap'), 'violet', 'App.MessPro.openMealRateSimulator()')}
+            ${tile(IC_SET.sheet, ML('A4 PDF অডিট', 'A4 PDF Audit'), ML('স্বাক্ষরসহ রিপোর্ট', 'Signed printable'), 'rose', 'App.MessPro.exportMessPdfStatement()')}
+            ${tile(IC_SET.cash, ML('ক্যাশবুক', 'Cashbook'), ML('টাকার প্রবাহ', 'Cash ledger'), 'blue', 'App.MessPro.openCashbook()')}
+            ${tile(IC_SET.chart, ML('খরচ গ্রাফ', 'Analytics'), ML('মাসিক তুলনা', 'Trends & split'), 'violet', 'App.MessPro.openExpenseAnalytics()')}
+            ${tile(IC_SET.audit, ML('অটো অডিট', 'Auto Audit'), ML('ব্যালেন্স চেক', 'Zero mismatch'), 'teal', 'App.Mess.openAutoAudit()')}
+            ${tile(IC_SET.sheet, ML('মাসিক শিট', 'Month Sheet'), ML('PNG টেবিল', 'Full PNG report'), 'indigo', 'App.MessPro.openMonthlyExpenseSheetCard()')}
+            ${tile(IC_SET.sheet, ML('হ্যান্ডওভার', 'Handover'), ML('ম্যানেজার রিপোর্ট', 'Manager switch'), 'amber', 'App.Mess.shareHandoverReport()')}
+          </div>
+
+          <div class="v359-ph-sec">${ML('লাইভ পোর্টাল ও ক্রস-অ্যাপ সিঙ্ক', 'Live Portal & Connected Sync')}</div>
+          <div class="v359-pro-grid">
+            ${tile(IC_SET.globe, ML('ওয়েব পোর্টাল', 'Web Portal'), ML('শেয়ারযোগ্য HTML', 'Read-only view'), 'sky', 'if(App.V35&&App.V35.exportMessPortal){App.V35.exportMessPortal();}else{App.Mess.shareFullWhatsAppReport();}')}
+            ${tile(IC_SET.qr, ML('QR রিসিট', 'QR Receipt'), ML('ভেরিফায়েড স্লিপ', 'Verify & share'), 'violet', 'if(App.V35&&App.V35.openQrReceipt){App.V35.openQrReceipt();}')}
+            ${tile(IC_SET.sync, ML('লাইভ রুম', 'Live Sync'), ML('৬-অক্ষর কোড', 'Group sync'), 'emerald', 'if(App.CollabExport&&App.CollabExport.openLiveSyncHubModal){App.CollabExport.openLiveSyncHubModal();}')}
+            ${tile(IC_SET.save, ML('মেস ব্যাকআপ', 'Mess Backup'), ML('শুধু মেস .json', 'Export/Import'), 'blue', 'App.MessPro.openMessBackupModal()')}
+          </div>
+
+          <div class="v359-ph-sec">${ML('স্টক, ইউটিলিটি ও ম্যানেজমেন্ট', 'Stock, Utilities & Operations')}</div>
+          <div class="v359-pro-grid">
+            ${tile(IC_SET.box, ML('বাজার চেকলিস্ট', 'Shop Checklist'), ML('১-ট্যাপে বাজারে যোগ', '1-tap to bazar'), 'emerald', 'App.MessPro.openShoppingChecklistModal()')}
+            ${tile(IC_SET.bolt, ML('দর ও মূল্যবৃদ্ধি', 'Price Radar'), ML('বাজারের দাম ট্র্যাক', 'Inflation alert'), 'rose', 'App.MessPro.openPriceInflationRadar()')}
+            ${tile(IC_SET.box, `${ML('গ্যাস/চাল স্টক', 'Stock')} (${U().toDigits(stockCnt)})`, ML('মজুদ ট্র্যাকার', 'Inventory'), 'amber', 'App.MessPro.openStocksModal()')}
+            ${tile(IC_SET.drop, `${ML('পানির জার', 'Water Jar')} (${U().toDigits(wj.count)})`, ML('দৈনিক কাউন্টার', 'Jar tracker'), 'cyan', 'App.Mess.openWaterJar()')}
+            ${tile(IC_SET.bolt, ML('সাব-মিটার', 'Sub-Meter'), ML('বিদ্যুৎ ইউনিট', 'Unit split'), 'amber', 'App.Mess.openSubMeter()')}
+            ${tile(IC_SET.scale, `${ML('লোন/জরিমানা', 'Loan/Fine')} (${U().toDigits(lfCnt)})`, ML('সদস্য হিসাব', 'Extra ledger'), 'rose', 'App.MessPro.openLoansFinesModal()')}
+            ${tile(IC_SET.home, `${ML('যৌথ সম্পদ', 'Assets')} (${U().toDigits(assetCnt)})`, ML('ফ্রিজ/আসবাব', 'Shared items'), 'indigo', 'App.MessPro.openAssetsModal()')}
+            ${tile(IC_SET.cal, ML('বুয়ার হাজিরা', 'Maid Log'), ML('অনুপস্থিতি লগ', 'Absence log'), 'teal', 'App.Mess.openMaidLog()')}
+            ${tile(IC_SET.phone, ML('জরুরি নম্বর', 'Contacts'), ML('বাড়িওয়ালা/গ্যাস', 'Quick dial'), 'emerald', 'App.Mess.openContacts()')}
+            ${tile(IC_SET.home, ML('টু-লেট পোস্ট', 'To-Let Post'), ML('সিট ভাড়া বিজ্ঞাপন', 'Share post'), 'pink', 'App.Mess.openToLetGenerator()')}
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-block" onclick="App.Mess.open()">‹ ${ML('মেস ড্যাশবোর্ডে ফিরুন', 'Back to Mess Dashboard')}</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-block" onclick="App.Mess.open()">‹ মেস ড্যাশবোর্ডে ফিরুন</button>
       `);
     },
 
@@ -907,6 +954,511 @@ window.App = window.App || {};
         }
       };
       reader.readAsText(file);
+    },
+
+    /* =======================================================
+       10. LIVE MEAL-RATE SIMULATOR & SAFE DAILY BAZAR LIMIT (v3.6.0)
+       ======================================================= */
+    openMealRateSimulator() {
+      const st = ST();
+      const calc = M().calculateMonth(st.monthKey);
+      const isEn = H().isMessEn ? H().isMessEn() : false;
+      const ML = (bn, en) => (isEn ? en : bn);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const [y, mo] = String(calc.ym).split('-').map(Number);
+      const daysInMonth = new Date(y, mo, 0).getDate();
+      const todayISO = U().todayISO();
+      const todayDay = todayISO.startsWith(calc.ym) ? Number(todayISO.slice(8, 10)) : Math.min(daysInMonth, new Set(calc.monthMeals.map((x) => x.date)).size || 15);
+      const daysLeft = Math.max(1, daysInMonth - todayDay);
+      const activeCnt = Math.max(1, st.members.filter((m) => m.active !== false).length);
+      const curRate = calc.mealRate > 0 ? Math.round(calc.mealRate) : 55;
+      const initTarget = Math.max(30, Math.min(120, curRate));
+
+      U().openModal(ML('লাইভ মিল-রেট সিমুলেটর ও বাজেট লিমিট', 'Live Meal-Rate Simulator & Safe Limit'), `
+        <div class="v360-sim-wrap no-translate">
+          <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-start;" onclick="App.Mess.open('summary')">‹ ${ML('হিসাবে ফিরুন', 'Back to Summary')}</button>
+
+          <div class="v356-sum-grid">
+            <div class="v356-sum-tile is-net"><span class="v356-st-lbl">${ML('বর্তমান রেট', 'Cur Rate')}</span><strong class="v356-st-val">${esc(H().money(calc.mealRate))}</strong></div>
+            <div class="v356-sum-tile is-exp"><span class="v356-st-lbl">${ML('এখন পর্যন্ত বাজার', 'Spent Bazar')}</span><strong class="v356-st-val">${esc(H().money(calc.totalBazar))}</strong></div>
+            <div class="v356-sum-tile is-inc"><span class="v356-st-lbl">${ML('মাসের বাকি দিন', 'Days Left')}</span><strong class="v356-st-val">${U().toDigits(daysLeft)} ${ML('দিন', 'd')}</strong></div>
+          </div>
+
+          <div class="v360-sim-card">
+            <div class="v360-sim-row">
+              <label for="v360-sim-rate">${ML('টার্গেট মিল রেট', 'Target Meal Rate')}</label>
+              <strong id="v360-sim-rate-val">৳${initTarget}</strong>
+            </div>
+            <input type="range" id="v360-sim-rate" min="30" max="120" step="1" value="${initTarget}" style="width:100%;" />
+
+            <div class="v360-sim-row" style="margin-top:10px;">
+              <label for="v360-sim-mpm">${ML('বাকি দিনে জনপ্রতি গড় মিল/দিন', 'Est. Daily Meals / Member')}</label>
+              <strong id="v360-sim-mpm-val">2.0</strong>
+            </div>
+            <input type="range" id="v360-sim-mpm" min="1" max="3.5" step="0.5" value="2" style="width:100%;" />
+          </div>
+
+          <div id="v360-sim-out" class="v360-sim-result"></div>
+
+          <button type="button" id="v360-sim-share" class="btn btn-primary btn-block">${H().SVG.share} ${ML('বাজেট টার্গেট মেস গ্রুপে পাঠান', 'Share Budget Target to Group')}</button>
+        </div>
+      `);
+
+      const rInp = document.getElementById('v360-sim-rate');
+      const mInp = document.getElementById('v360-sim-mpm');
+      const rVal = document.getElementById('v360-sim-rate-val');
+      const mVal = document.getElementById('v360-sim-mpm-val');
+      const outBox = document.getElementById('v360-sim-out');
+      const shBtn = document.getElementById('v360-sim-share');
+      let lastShareMsg = '';
+
+      const recalc = () => {
+        const targetRate = Number(rInp.value) || 55;
+        const mpm = Number(mInp.value) || 2;
+        if (rVal) rVal.textContent = `৳${targetRate}`;
+        if (mVal) mVal.textContent = mpm.toFixed(1);
+
+        const futureMeals = H().round2(activeCnt * mpm * daysLeft);
+        const totalProjMeals = H().round2(calc.totalMeals + futureMeals);
+        const allowedTotalBazar = H().round2(totalProjMeals * targetRate);
+        const remBazarBudget = H().round2(allowedTotalBazar - calc.totalBazar);
+        const dailySafeCap = daysLeft > 0 ? H().round2(Math.max(0, remBazarBudget / daysLeft)) : 0;
+        const extraCashNeeded = H().round2(Math.max(0, remBazarBudget - Math.max(0, calc.cashInHand)));
+        const feasible = remBazarBudget > 0;
+
+        outBox.innerHTML = `
+          <div class="v360-sr-main ${feasible ? 'is-ok' : 'is-bad'}">
+            <span>${ML(`বাকি ${daysLeft} দিনে দৈনিক সর্বোচ্চ নিরাপদ বাজার লিমিট`, `Safe Daily Bazar Cap (next ${daysLeft} days)`)}</span>
+            <strong>${feasible ? esc(U().formatMoneyVisible(dailySafeCap)) + ML('/দিন', '/day') : ML('টার্গেট রেট এর চেয়ে বেশি খরচ হয়ে গেছে', 'Already over target rate')}</strong>
+          </div>
+          <div class="v360-sr-grid">
+            <div><span>${ML('সম্ভাব্য মোট মিল', 'Projected Meals')}</span><strong>${esc(H().fmtMeal(totalProjMeals))}</strong></div>
+            <div><span>${ML('বাকি বাজার বাজেট', 'Remaining Budget')}</span><strong>${esc(U().formatMoneyVisible(Math.max(0, remBazarBudget)))}</strong></div>
+            <div><span>${ML('হাতে ক্যাশ', 'Cash in Hand')}</span><strong>${esc(U().formatMoneyVisible(calc.cashInHand))}</strong></div>
+            <div><span>${ML('অতিরিক্ত জমা দরকার', 'Extra Deposit Needed')}</span><strong style="color:${extraCashNeeded > 0 ? 'var(--expense)' : 'var(--income)'};">${esc(U().formatMoneyVisible(extraCashNeeded))}</strong></div>
+          </div>
+        `;
+
+        lastShareMsg = [
+          `📊 *${st.config.messName} — ${ML('বাজার বাজেট টার্গেট', 'Bazar Budget Target')}*`,
+          `${ML('টার্গেট মিল রেট:', 'Target Meal Rate:')} *৳${targetRate}*`,
+          `${ML('বাকি দিন:', 'Days Left:')} ${daysLeft} | ${ML('সদস্য:', 'Members:')} ${activeCnt}`,
+          `${ML('দৈনিক সর্বোচ্চ নিরাপদ বাজার:', 'Daily Safe Bazar Limit:')} *${U().formatMoneyVisible(dailySafeCap)}*`,
+          extraCashNeeded > 0 ? `💰 ${ML('অতিরিক্ত জমা প্রয়োজন:', 'Extra Deposit Needed:')} *${U().formatMoneyVisible(extraCashNeeded)}*` : `✅ ${ML('বর্তমান ক্যাশ দিয়েই বাকি দিন চলবে।', 'Current cash covers remaining days.')}`
+        ].join('\n');
+      };
+
+      if (rInp) rInp.oninput = recalc;
+      if (mInp) mInp.oninput = recalc;
+      if (shBtn) shBtn.onclick = () => H().shareText(lastShareMsg);
+      recalc();
+    },
+
+    /* =======================================================
+       11. BAZAR PRICE INFLATION RADAR (v3.6.0)
+       ======================================================= */
+    openPriceInflationRadar() {
+      const st = ST();
+      const isEn = H().isMessEn ? H().isMessEn() : false;
+      const ML = (bn, en) => (isEn ? en : bn);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+
+      const itemHist = new Map();
+      const sortedBazar = [...(st.bazar || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      sortedBazar.forEach((b) => {
+        if (!Array.isArray(b.items)) return;
+        b.items.forEach((it) => {
+          const rawName = String(it.name || '').trim();
+          const price = U().safeNum(it.price);
+          if (!rawName || price <= 0) return;
+          const key = rawName.toLowerCase();
+          const arr = itemHist.get(key) || { name: rawName, entries: [] };
+          arr.entries.push({ price, qty: String(it.qty || '').trim(), date: b.date || '', buyer: b.buyerName || '' });
+          itemHist.set(key, arr);
+        });
+      });
+
+      const items = Array.from(itemHist.values()).map((obj) => {
+        const latest = obj.entries[0];
+        const prev = obj.entries[1] || null;
+        const avg = H().round2(obj.entries.reduce((s, e) => s + e.price, 0) / obj.entries.length);
+        const totalSpent = H().round2(obj.entries.reduce((s, e) => s + e.price, 0));
+        const pct = (prev && prev.price > 0) ? Math.round(((latest.price - prev.price) / prev.price) * 100) : null;
+        return { name: obj.name, count: obj.entries.length, latest, prev, avg, totalSpent, pct };
+      }).sort((a, b) => b.totalSpent - a.totalSpent);
+
+      const roseCnt = items.filter((x) => x.pct !== null && x.pct > 0).length;
+      const fellCnt = items.filter((x) => x.pct !== null && x.pct < 0).length;
+
+      U().openModal(ML('বাজার দর ও মূল্যবৃদ্ধি রাডার', 'Bazar Price Inflation Radar'), `
+        <div class="no-translate" style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-start;" onclick="App.Mess.open('bazar')">‹ ${ML('বাজারে ফিরুন', 'Back to Bazar')}</button>
+
+          <div class="v356-sum-grid">
+            <div class="v356-sum-tile is-net"><span class="v356-st-lbl">${ML('মোট পণ্য', 'Tracked Items')}</span><strong class="v356-st-val">${U().toDigits(items.length)}</strong></div>
+            <div class="v356-sum-tile is-exp"><span class="v356-st-lbl">${ML('দাম বেড়েছে', 'Price Up')}</span><strong class="v356-st-val">${U().toDigits(roseCnt)}</strong></div>
+            <div class="v356-sum-tile is-inc"><span class="v356-st-lbl">${ML('দাম কমেছে', 'Price Down')}</span><strong class="v356-st-val">${U().toDigits(fellCnt)}</strong></div>
+          </div>
+
+          ${!items.length ? `
+            <div class="v356-empty-card" style="padding:24px 14px;">
+              <div class="v356-empty-title">${ML('বাজারের পণ্যের তালিকা এখনো নেই', 'No itemized bazar records yet')}</div>
+              <div class="v356-empty-sub">${ML('বাজার যোগ করার সময় চাল, ডাল, ডিমের আলাদা দাম লিখলে এখানে স্বয়ংক্রিয়ভাবে দামের ওঠানামা দেখাবে।', 'Add itemized prices when logging bazar to automatically track inflation.')}</div>
+            </div>
+          ` : `
+            <div class="v359-mem-list">
+              ${items.slice(0, 25).map((it) => {
+                const badgeHtml = it.pct === null
+                  ? `<span class="v360-inf-pill is-neu">${ML('১ম বার', '1st buy')}</span>`
+                  : (it.pct === 0
+                    ? `<span class="v360-inf-pill is-neu">— 0%</span>`
+                    : `<span class="v360-inf-pill ${it.pct > 0 ? 'is-up' : 'is-down'}">${it.pct > 0 ? '↑ +' : '↓ '}${it.pct}%</span>`);
+                return `
+                  <div class="v359-simple-row">
+                    <div class="v359-mc-info">
+                      <div class="v359-mc-name">
+                        <span>${esc(it.name)}</span>
+                        ${it.latest.qty ? `<span class="v359-settled-tag">${esc(it.latest.qty)}</span>` : ''}
+                      </div>
+                      <div class="v359-mc-sub">
+                        ${ML('সর্বশেষ:', 'Last:')} <b>${esc(H().money(it.latest.price))}</b> (${esc(U().formatDateBn(it.latest.date))})
+                        ${it.prev ? ` · ${ML('আগে:', 'Prev:')} ${esc(H().money(it.prev.price))}${it.prev.qty ? ' (' + esc(it.prev.qty) + ')' : ''}` : ''}
+                        · ${ML('মোট:', 'Sum:')} ${esc(H().money(it.totalSpent))} (${U().toDigits(it.count)}×)
+                      </div>
+                    </div>
+                    ${badgeHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `);
+    },
+
+    /* =======================================================
+       12. SMART BAZAR SHOPPING CHECKLIST -> 1-TAP CONVERT TO BAZAR (v3.6.0)
+       ======================================================= */
+    openShoppingChecklistModal() {
+      const st = ST();
+      const isEn = H().isMessEn ? H().isMessEn() : false;
+      const ML = (bn, en) => (isEn ? en : bn);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      st.extras.shoppingChecklist = Array.isArray(st.extras.shoppingChecklist) ? st.extras.shoppingChecklist : [];
+      const list = st.extras.shoppingChecklist;
+      const priceHints = H().getLastItemPriceMap ? H().getLastItemPriceMap() : {};
+      const quickItems = H().QUICK_ITEMS || ['চাল', 'ডাল', 'আলু', 'পেঁয়াজ', 'তেল', 'ডিম', 'সবজি', 'মাছ', 'মাংস', 'মসলা'];
+
+      const checkedItems = list.filter((x) => x.done);
+      const checkedSum = H().round2(checkedItems.reduce((s, x) => s + U().safeNum(x.price), 0));
+      const allSum = H().round2(list.reduce((s, x) => s + U().safeNum(x.price), 0));
+
+      U().openModal(ML('স্মার্ট বাজার চেকলিস্ট', 'Smart Bazar Shopping Checklist'), `
+        <div class="no-translate" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.open('bazar')">‹ ${ML('বাজারে ফিরুন', 'Back')}</button>
+            ${list.length ? `<button type="button" class="btn btn-secondary btn-sm" onclick="App.MessPro.shareShoppingChecklist()">${H().SVG.share} ${ML('লিস্ট পাঠান', 'Share List')}</button>` : ''}
+          </div>
+
+          <div class="v356-sum-grid">
+            <div class="v356-sum-tile is-net"><span class="v356-st-lbl">${ML('মোট আইটেম', 'Total Items')}</span><strong class="v356-st-val">${U().toDigits(list.length)}</strong></div>
+            <div class="v356-sum-tile is-inc"><span class="v356-st-lbl">${ML('কেনা হয়েছে', 'Checked')}</span><strong class="v356-st-val">${U().toDigits(checkedItems.length)} · ${esc(H().money(checkedSum))}</strong></div>
+            <div class="v356-sum-tile is-exp"><span class="v356-st-lbl">${ML('সম্ভাব্য মোট', 'Est. Total')}</span><strong class="v356-st-val">${esc(H().money(allSum))}</strong></div>
+          </div>
+
+          <!-- 1-Tap Quick Add Chips (auto-fills last price!) -->
+          <div class="chip-bar" style="margin:0;">
+            ${quickItems.slice(0, 10).map((q) => `<button type="button" class="chip" onclick="App.MessPro.quickAddShopItem('${esc(q)}')">+ ${esc(q)}</button>`).join('')}
+          </div>
+
+          <form id="v360-shop-add" class="v360-gen-card" style="margin:0;">
+            <div style="display:grid;grid-template-columns:1.4fr 0.8fr 0.8fr;gap:6px;margin-bottom:7px;">
+              <input type="text" id="v360-si-name" class="form-control" style="min-height:36px;padding:4px 8px;font-size:0.82rem;" placeholder="${ML('পণ্যের নাম', 'Item name')}" required />
+              <input type="text" id="v360-si-qty" class="form-control" style="min-height:36px;padding:4px 8px;font-size:0.8rem;" placeholder="${ML('পরিমাণ', 'Qty')}" />
+              <input type="number" step="any" min="0" id="v360-si-price" class="form-control" style="min-height:36px;padding:4px 8px;font-size:0.82rem;" placeholder="৳" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm btn-block">+ ${ML('চেকলিস্টে যোগ করুন', 'Add to Checklist')}</button>
+          </form>
+
+          <div class="v359-mem-list">
+            ${list.map((it) => `
+              <div class="v359-simple-row" style="${it.done ? 'opacity:0.74;border-color:rgba(16,185,129,0.4);' : ''}">
+                <input type="checkbox" ${it.done ? 'checked' : ''} onchange="App.MessPro.toggleShopItem('${esc(it.id)}')" style="width:19px;height:19px;flex-shrink:0;cursor:pointer;" />
+                <div class="v359-mc-info" style="cursor:pointer;" onclick="App.MessPro.toggleShopItem('${esc(it.id)}')">
+                  <div class="v359-mc-name" style="${it.done ? 'text-decoration:line-through;' : ''}"><span>${esc(it.name)}</span>${it.qty ? `<span class="v359-settled-tag">${esc(it.qty)}</span>` : ''}</div>
+                  <div class="v359-mc-sub">${it.price > 0 ? esc(H().money(it.price)) : ML('দাম সেট করা নেই', 'No price set')}</div>
+                </div>
+                <input type="number" step="any" min="0" value="${it.price || ''}" placeholder="৳" class="form-control" style="width:74px;min-height:32px;padding:3px 6px;font-size:0.8rem;text-align:right;flex-shrink:0;" onchange="App.MessPro.updateShopItemPrice('${esc(it.id)}', this.value)" />
+                <button type="button" class="v359-act-pill is-del" onclick="App.MessPro.deleteShopItem('${esc(it.id)}')">✕</button>
+              </div>
+            `).join('') || `<div class="v356-empty-card" style="padding:20px 12px;"><div class="v356-empty-title">${ML('বাজারের চেকলিস্ট খালি', 'Shopping list is empty')}</div><div class="v356-empty-sub">${ML('ওপরের চিপ বা ফর্ম থেকে পণ্য যোগ করুন—বাজারে গিয়ে টিক দিয়ে ১ ক্লিকেই মেস বাজারে সেভ করতে পারবেন।', 'Add items above, check them off at the market, and convert to a Mess Bazar entry in 1 tap.')}</div></div>`}
+          </div>
+
+          ${checkedItems.length ? `
+            <button type="button" class="btn btn-primary btn-block" onclick="App.MessPro.convertCheckedToBazar()">
+              ✓ ${ML(`টিক দেওয়া ${checkedItems.length}টি পণ্য মেস বাজারে কনভার্ট করুন →`, `Convert ${checkedItems.length} Checked Items to Bazar →`)}
+            </button>
+          ` : ''}
+        </div>
+      `);
+
+      const nInp = document.getElementById('v360-si-name');
+      const pInp = document.getElementById('v360-si-price');
+      const qInp = document.getElementById('v360-si-qty');
+      if (nInp) {
+        nInp.oninput = () => {
+          const h = priceHints[nInp.value.trim().toLowerCase()];
+          if (h && pInp && !pInp.value) pInp.value = h.price || '';
+          if (h && qInp && !qInp.value && h.qty) qInp.value = h.qty;
+        };
+      }
+      const f = document.getElementById('v360-shop-add');
+      if (f) {
+        f.onsubmit = async (e) => {
+          e.preventDefault();
+          const name = String(nInp.value || '').trim();
+          if (!name) return;
+          st.extras.shoppingChecklist.push({
+            id: U().uid('msi'),
+            name,
+            qty: String((qInp && qInp.value) || '').trim(),
+            price: H().round2((pInp && pInp.value) || 0),
+            done: false
+          });
+          await M().saveExtras();
+          this.openShoppingChecklistModal();
+        };
+      }
+    },
+
+    async quickAddShopItem(name) {
+      const st = ST();
+      st.extras.shoppingChecklist = Array.isArray(st.extras.shoppingChecklist) ? st.extras.shoppingChecklist : [];
+      const priceHints = H().getLastItemPriceMap ? H().getLastItemPriceMap() : {};
+      const hint = priceHints[String(name || '').trim().toLowerCase()];
+      st.extras.shoppingChecklist.push({
+        id: U().uid('msi'),
+        name: String(name || '').trim(),
+        qty: (hint && hint.qty) || '',
+        price: (hint && hint.price) ? H().round2(hint.price) : 0,
+        done: false
+      });
+      await M().saveExtras();
+      U().haptic(7);
+      this.openShoppingChecklistModal();
+    },
+
+    async toggleShopItem(id) {
+      const st = ST();
+      const it = (st.extras.shoppingChecklist || []).find((x) => x.id === id);
+      if (!it) return;
+      it.done = !it.done;
+      await M().saveExtras();
+      U().haptic(6);
+      this.openShoppingChecklistModal();
+    },
+
+    async updateShopItemPrice(id, val) {
+      const st = ST();
+      const it = (st.extras.shoppingChecklist || []).find((x) => x.id === id);
+      if (!it) return;
+      it.price = H().round2(val);
+      await M().saveExtras();
+      this.openShoppingChecklistModal();
+    },
+
+    async deleteShopItem(id) {
+      const st = ST();
+      st.extras.shoppingChecklist = (st.extras.shoppingChecklist || []).filter((x) => x.id !== id);
+      await M().saveExtras();
+      this.openShoppingChecklistModal();
+    },
+
+    shareShoppingChecklist() {
+      const st = ST();
+      const list = st.extras.shoppingChecklist || [];
+      if (!list.length) return;
+      const isEn = H().isMessEn ? H().isMessEn() : false;
+      const ML = (bn, en) => (isEn ? en : bn);
+      const lines = [
+        `🛒 *${st.config.messName} — ${ML('আজকের বাজার লিস্ট', 'Bazar Shopping List')}*`,
+        '',
+        ...list.map((it, i) => `${it.done ? '✅' : '⬜'} ${i + 1}. ${it.name}${it.qty ? ' (' + it.qty + ')' : ''}${it.price > 0 ? ' — ' + U().formatMoneyVisible(it.price) : ''}`)
+      ];
+      H().shareText(lines.join('\n'));
+    },
+
+    async convertCheckedToBazar() {
+      const st = ST();
+      const list = st.extras.shoppingChecklist || [];
+      const checked = list.filter((x) => x.done);
+      if (!checked.length) return;
+      const prefill = checked.map((x) => ({ name: x.name, qty: x.qty || '', price: x.price || '' }));
+      const checkedIds = checked.map((x) => x.id);
+      U().haptic(12);
+      M().openBazarForm(null, prefill, checkedIds);
+    },
+
+    /* =======================================================
+       13. OFFICIAL PRINTABLE A4 PDF MESS AUDIT STATEMENT (v3.6.0)
+       ======================================================= */
+    exportMessPdfStatement() {
+      const st = ST();
+      const calc = M().calculateMonth(st.monthKey);
+      const isEn = H().isMessEn ? H().isMessEn() : false;
+      const ML = (bn, en) => (isEn ? en : bn);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const fmtM = (v) => U().formatMoneyVisible(v);
+      const transfers = H().computeOptimalSettlements ? H().computeOptimalSettlements(calc.memberStats) : [];
+      const monthTitle = H().formatMessMonthLabel ? H().formatMessMonthLabel(calc.ym) : U().formatMonthBn(calc.ym);
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="${isEn ? 'en' : 'bn'}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>${esc(st.config.messName)} — ${esc(monthTitle)} Audit Statement</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; margin: 0; padding: 18px; background: #ffffff; font-size: 12.5px; line-height: 1.45; }
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px; gap: 12px; }
+  .hdr h1 { margin: 0; font-size: 20px; color: #064e3b; }
+  .hdr .sub { font-size: 12px; color: #475569; margin-top: 3px; }
+  .hdr-r { text-align: right; font-size: 11.5px; color: #334155; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc; }
+  .kpi span { display: block; font-size: 10.5px; color: #64748b; }
+  .kpi strong { font-size: 15px; color: #0f172a; }
+  h2 { font-size: 13.5px; margin: 14px 0 6px; color: #0f172a; border-left: 3px solid #0f766e; padding-left: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: #059669; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+  .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 30px; padding-top: 8px; }
+  .sig-box { border-top: 1px solid #475569; padding-top: 5px; font-size: 11px; color: #475569; text-align: center; }
+  .foot { margin-top: 18px; text-align: center; font-size: 10.5px; color: #94a3b8; border-top: 1px dashed #e2e8f0; padding-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>${esc(st.config.messName || 'Ortho Lipi Mess')}</h1>
+      <div class="sub">${ML('অফিশিয়াল মাসিক মেস অডিট স্টেটমেন্ট', 'Official Monthly Mess Audit Statement')} · <strong>${esc(monthTitle)}</strong></div>
+    </div>
+    <div class="hdr-r">
+      <div>${ML('ম্যানেজার:', 'Manager:')} <strong>${esc(st.config.managerName || '—')}</strong></div>
+      ${st.config.paymentNumber ? `<div>${ML('পেমেন্ট নম্বর:', 'Payment No:')} <strong>${esc(st.config.paymentNumber)}</strong></div>` : ''}
+      <div>${ML('প্রস্তুতির তারিখ:', 'Generated:')} ${esc(U().todayISO())}</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span>${ML('মিল রেট', 'Meal Rate')}</span><strong>${esc(fmtM(calc.mealRate))}</strong></div>
+    <div class="kpi"><span>${ML('মোট মিল', 'Total Meals')}</span><strong>${esc(H().fmtMeal(calc.totalMeals))}</strong></div>
+    <div class="kpi"><span>${ML('মোট জমা', 'Total Deposits')}</span><strong class="ok">${esc(fmtM(calc.totalDeposits))}</strong></div>
+    <div class="kpi"><span>${ML('হাতে ক্যাশ', 'Cash in Hand')}</span><strong class="${calc.cashInHand >= 0 ? 'ok' : 'bad'}">${esc(fmtM(calc.cashInHand))}</strong></div>
+  </div>
+
+  <h2>${ML('১. সদস্যভিত্তিক চূড়ান্ত হিসাব', '1. Member-Wise Final Statement')}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>${ML('সদস্য', 'Member')}</th>
+        <th class="num">${ML('মিল', 'Meals')}</th>
+        <th class="num">${ML('মিল বিল', 'Meal Cost')}</th>
+        <th class="num">${ML('কমন/বিল', 'Other/Bills')}</th>
+        <th class="num">${ML('মোট বিল', 'Total Bill')}</th>
+        <th class="num">${ML('জমা', 'Deposit')}</th>
+        <th class="num">${ML('চূড়ান্ত অবস্থা', 'Balance')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${calc.memberStats.map((ms, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${esc(ms.member.name)}</strong>${ms.settled ? ' ✓' : ''}</td>
+          <td class="num">${esc(H().fmtMeal(ms.meals))}</td>
+          <td class="num">${esc(fmtM(ms.mealCost))}</td>
+          <td class="num">${esc(fmtM(H().round2(ms.fixedShare + ms.extraOther)))}</td>
+          <td class="num"><strong>${esc(fmtM(ms.totalBill))}</strong></td>
+          <td class="num">${esc(fmtM(ms.deposit))}</td>
+          <td class="num ${ms.balance >= 0 ? 'ok' : 'bad'}">${ms.balance >= 0 ? ML('পাবে ', 'Gets ') : ML('দিবে ', 'Owes ')}${esc(fmtM(Math.abs(ms.balance)))}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+
+  ${transfers.length ? `
+    <h2>${ML('২. স্মার্ট নিষ্পত্তি প্ল্যান (সর্বনিম্ন লেনদেন)', '2. Optimal Settlement Plan')}</h2>
+    <table>
+      <thead><tr><th>#</th><th>${ML('যিনি দেবেন', 'From (Debtor)')}</th><th>${ML('যিনি পাবেন', 'To (Creditor)')}</th><th class="num">${ML('পরিমাণ', 'Amount')}</th></tr></thead>
+      <tbody>
+        ${transfers.map((tr, i) => `<tr><td>${i + 1}</td><td>${esc(tr.from.name)}</td><td>${esc(tr.to.name)}</td><td class="num"><strong>${esc(fmtM(tr.amount))}</strong></td></tr>`).join('')}
+      </tbody>
+    </table>
+  ` : ''}
+
+  <h2>${ML('৩. বাজার ও খরচের সারসংক্ষেপ', '3. Bazar & Expense Summary')}</h2>
+  <table>
+    <thead><tr><th>${ML('খাত', 'Expense Category')}</th><th class="num">${ML('পরিমাণ', 'Amount')}</th></tr></thead>
+    <tbody>
+      <tr><td>${ML('মিল বাজার', 'Meal Bazar')}</td><td class="num">${esc(fmtM(calc.totalBazar))}</td></tr>
+      <tr><td>${ML('অন্যান্য / কমন ও নির্দিষ্ট খরচ', 'Common & Special Expenses')}</td><td class="num">${esc(fmtM(H().round2(calc.totalCommonExpense + calc.totalSpecificExpense)))}</td></tr>
+      <tr><td>${ML('ফিক্সড বিলসমূহ', 'Fixed Bills')}</td><td class="num">${esc(fmtM(calc.totalFixedBills))}</td></tr>
+      ${calc.totalUnpaidCredit > 0 ? `<tr><td>${ML('দোকান বাকি (অপরিশোধিত)', 'Unpaid Shop Credit')}</td><td class="num bad">${esc(fmtM(calc.totalUnpaidCredit))}</td></tr>` : ''}
+      <tr><td><strong>${ML('সর্বমোট মাসিক খরচ', 'Grand Total Monthly Expense')}</strong></td><td class="num"><strong>${esc(fmtM(calc.totalExpense))}</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="sig-row">
+    <div class="sig-box">${ML('মেস ম্যানেজারের স্বাক্ষর ও তারিখ', 'Mess Manager Signature & Date')}</div>
+    <div class="sig-box">${ML('সদস্য / অডিট প্রতিনিধির স্বাক্ষর', 'Member / Audit Representative Signature')}</div>
+  </div>
+  <div class="foot">Generated offline by Ortho Lipi Executive Mess Pro · ${esc(U().todayISO())}</div>
+</body>
+</html>`;
+
+      /* Open inside battle-tested In-App Fullscreen PDF Viewer Overlay (Android Hardware-Back Safe!) */
+      const oldOv = document.getElementById('v30-pdf-viewer-overlay');
+      if (oldOv) oldOv.remove();
+      const ov = document.createElement('div');
+      ov.id = 'v30-pdf-viewer-overlay';
+      ov.className = 'v30-pdf-viewer-overlay no-translate';
+      ov.innerHTML = `
+        <div class="v30-pdf-topbar">
+          <button type="button" class="v30-pdf-back-btn" id="v360-mpdf-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>${ML('ফিরে যান', 'Back')}</span>
+          </button>
+          <div class="v30-pdf-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="v360-mpdf-print">${ML('প্রিন্ট / PDF সেভ', 'Print / Save PDF')}</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="v360-mpdf-dl">${ML('HTML সেভ', 'Save HTML')}</button>
+          </div>
+        </div>
+        <iframe id="v360-mpdf-frame" class="v30-pdf-frame" title="Mess Audit Statement"></iframe>
+      `;
+      document.body.appendChild(ov);
+      const frame = document.getElementById('v360-mpdf-frame');
+      if (frame) frame.srcdoc = htmlDoc;
+
+      const closeOv = () => { const el = document.getElementById('v30-pdf-viewer-overlay'); if (el) el.remove(); };
+      document.getElementById('v360-mpdf-back').onclick = closeOv;
+      document.getElementById('v360-mpdf-print').onclick = () => {
+        try {
+          if (frame && frame.contentWindow) { frame.contentWindow.focus(); frame.contentWindow.print(); return; }
+        } catch (_) {}
+        U().downloadFile(`Mess_Audit_${calc.ym}.html`, htmlDoc, 'text/html;charset=utf-8;');
+        U().toast(ML('অফিশিয়াল স্টেটমেন্ট সেভ হয়েছে — ব্রাউজারে খুলে PDF প্রিন্ট করুন', 'Statement saved — open in browser to Print PDF'));
+      };
+      document.getElementById('v360-mpdf-dl').onclick = () => {
+        U().downloadFile(`Mess_Audit_${calc.ym}.html`, htmlDoc, 'text/html;charset=utf-8;');
+        U().toast(ML('অফিশিয়াল A4 স্টেটমেন্ট ডাউনলোড হয়েছে', 'Official A4 statement downloaded'));
+      };
     }
+
   };
 })();

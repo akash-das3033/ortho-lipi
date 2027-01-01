@@ -20,6 +20,16 @@ window.App = window.App || {};
     'মাছ', 'মাংস', 'মসলা', 'লবণ', 'আটা', 'মোম/আগরবাতি', 'সাবান/হারপিক', 'বাল্ব/অন্যান্য'
   ];
 
+  const EN_WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const BN_WEEKDAYS_SHORT = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'];
+
+  function isMessEn() {
+    return Boolean(S() && S().settings && S().settings.appLang === 'en');
+  }
+  function ML(bn, en) {
+    return isMessEn() ? en : bn;
+  }
+
   const SVG = {
     share: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
     image: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
@@ -27,7 +37,18 @@ window.App = window.App || {};
     sync: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
     eye: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
-    lock: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+    lock: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    globe: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    grid: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+    calendarOff: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/></svg>',
+    moon: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    copy: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    search: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    spark: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>',
+    chart: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    phone: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    settings: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>',
+    swap: '<svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><line x1="3" y1="5" x2="21" y2="5"/><polyline points="7 23 3 19 7 15"/><line x1="21" y1="19" x2="3" y2="19"/></svg>'
   };
 
   const mState = {
@@ -40,6 +61,7 @@ window.App = window.App || {};
     sumFilter: 'all',        // all | due | receive
     bazarFilter: 'all',      // all | meal | common | specific | credit
     bazarBuyerFilter: '',
+    bazarSearch: '',
     privacy: false,
     monthKey: '',
     mealDate: '',
@@ -70,7 +92,8 @@ window.App = window.App || {};
       stocks: [],
       settledMap: {},
       lockedMonths: {},
-      mealOffSchedules: []
+      mealOffSchedules: [],
+      shoppingChecklist: []
     }
   };
 
@@ -121,6 +144,42 @@ window.App = window.App || {};
     const list = mState.extras.mealOffSchedules || [];
     return list.some((s) => s.memberId === memberId && dateISO >= s.fromDate && dateISO <= s.toDate);
   }
+  /* Greedy Minimum-Transfer Settlement Optimizer (Splitwise-style "কে কাকে কত দেবে") */
+  function computeOptimalSettlements(memberStats) {
+    const debtors = [];
+    const creditors = [];
+    (memberStats || []).forEach((st) => {
+      if (st.settled) return;
+      const b = round2(st.balance);
+      if (b < -0.5) debtors.push({ member: st.member, amt: Math.abs(b) });
+      else if (b > 0.5) creditors.push({ member: st.member, amt: b });
+    });
+    debtors.sort((a, b) => b.amt - a.amt);
+    creditors.sort((a, b) => b.amt - a.amt);
+    const transfers = [];
+    let i = 0; let j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const pay = round2(Math.min(debtors[i].amt, creditors[j].amt));
+      if (pay > 0.5) {
+        transfers.push({ from: debtors[i].member, to: creditors[j].member, amount: pay });
+      }
+      debtors[i].amt = round2(debtors[i].amt - pay);
+      creditors[j].amt = round2(creditors[j].amt - pay);
+      if (debtors[i].amt <= 0.5) i += 1;
+      if (creditors[j].amt <= 0.5) j += 1;
+    }
+    return transfers;
+  }
+
+  function formatMessMonthLabel(ym) {
+    const [y, m] = String(ym || U().currentMonthKey()).split('-').map(Number);
+    if (isMessEn()) {
+      const dt = new Date(y || 2027, (m || 1) - 1, 1);
+      return dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    }
+    return U().formatMonthBn(ym);
+  }
+
   function getLastItemPriceMap() {
     const map = {};
     mState.bazar.forEach((b) => {
@@ -210,7 +269,7 @@ window.App = window.App || {};
       mState.tab = 'summary';
       mState.accSubTab = 'deposits';
       mState.sumFilter = 'all';
-      mState.bazarFilter = 'all';
+      mState.bazarFilter = 'all'; mState.bazarSearch = '';
       mState.bazarBuyerFilter = '';
       mState.privacy = false;
       mState.monthKey = '';
@@ -235,12 +294,14 @@ window.App = window.App || {};
       };
       mState.extras = {
         loansFines: [], stocks: [], settledMap: {}, lockedMonths: {}, mealOffSchedules: [],
-        contacts: [], assets: [], managerLogs: [], poll: null
+        contacts: [], assets: [], managerLogs: [], poll: null, shoppingChecklist: []
       };
     },
     _helpers: {
       round2, money, fmtMeal, shiftISO, shiftMonthKey, expTypeLabel,
-      isMonthLocked, guardUnlocked, shareText, settingKey, belongsToActiveMess, DEFAULT_MESS_ID, SVG
+      isMonthLocked, guardUnlocked, shareText, settingKey, belongsToActiveMess, DEFAULT_MESS_ID, SVG,
+      isMemberOffOnDate, getLastItemPriceMap, computeOptimalSettlements, formatMessMonthLabel,
+      ML, isMessEn, QUICK_ITEMS, BN_WEEKDAYS, EN_WEEKDAYS_SHORT, BN_WEEKDAYS_SHORT, getWeekdayIndex
     },
 
     async load() {
@@ -328,6 +389,8 @@ window.App = window.App || {};
     setSumFilter(f) { mState.sumFilter = f; this.render(false); },
     setBazarFilter(f) { mState.bazarFilter = f; this.render(false); },
     setBazarBuyerFilter(v) { mState.bazarBuyerFilter = v; this.render(false); },
+    setBazarSearch(v) { mState.bazarSearch = String(v || ''); this.render(false); },
+    shiftMessMonth(delta) { U().haptic(6); this.setMonth(shiftMonthKey(mState.monthKey || U().currentMonthKey(), delta)); },
     togglePrivacy() { mState.privacy = !mState.privacy; U().haptic(8); this.render(false); },
 
     setMonth(ym) {
@@ -707,74 +770,107 @@ window.App = window.App || {};
       const calc = this.calculateMonth(mState.monthKey);
       const activeMembers = mState.members.filter((m) => m.active !== false);
       const locked = isMonthLocked(mState.monthKey);
+      const esc = (s) => U().escapeHtml(String(s || ''));
 
       let content = '';
       if (mState.tab === 'summary') content = this._renderSummaryTab(calc);
-      else if (mState.tab === 'meals') content = this._renderMealsAndMenuTab(activeMembers);
+      else if (mState.tab === 'meals') content = this._renderMealsAndMenuTab(activeMembers, calc);
       else if (mState.tab === 'bazar') content = this._renderBazarTab(calc);
       else if (mState.tab === 'accounts') content = this._renderAccountsTab(calc);
       else content = this._renderMembersTab();
 
-      const headerRateTxt = calc.equalMode
-        ? `সমান ভাগ মোড • ক্যাশ: <strong style="color:${calc.cashInHand >= 0 ? 'var(--income)' : 'var(--expense)'};">${money(calc.cashInHand)}</strong>`
-        : `রেট: <strong style="color:var(--primary);">${money(calc.mealRate)}</strong> • ক্যাশ: <strong style="color:${calc.cashInHand >= 0 ? 'var(--income)' : 'var(--expense)'};">${money(calc.cashInHand)}</strong>`;
-
+      const cashNeg = calc.cashInHand < 0;
       const html = `
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;padding:10px 11px;margin-bottom:10px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <div style="min-width:0;cursor:pointer;flex:1;font-weight:700;font-size:0.96rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" onclick="App.Mess.openMessSwitcher()">
-              ${locked ? '🔒 ' : ''}${U().escapeHtml(mState.config.messName || 'আমার মেস')} ▾
+        <div class="v359-mess-shell no-translate">
+          <!-- Executive Compact Header -->
+          <div class="v359-mess-hdr">
+            <div class="v359-mh-row1">
+              <button type="button" class="v359-mess-switcher" onclick="App.Mess.openMessSwitcher()">
+                <span class="v359-ms-dot"></span>
+                <span class="v359-ms-name">${locked ? '🔒 ' : ''}${esc(mState.config.messName || ML('আমার মেস', 'My Mess'))}</span>
+                <span class="v359-ms-caret">▾</span>
+              </button>
+              <div class="v359-mh-actions">
+                <button type="button" class="v359-icon-btn${mState.guestLock ? ' is-danger' : ''}" title="${ML('শুধু মেস লক মোড', 'Mess-Only Lock')}" onclick="App.Mess.toggleGuestLock()">${SVG.lock}</button>
+                <button type="button" class="v359-icon-btn${mState.privacy ? ' is-on' : ''}" title="${ML('প্রাইভেসি', 'Privacy')}" onclick="App.Mess.togglePrivacy()">${mState.privacy ? SVG.eyeOff : SVG.eye}</button>
+                <button type="button" class="v359-icon-btn" title="${ML('লাইভ মেস ওয়েব পোর্টাল', 'Mess Web Portal')}" onclick="if(App.V35&&App.V35.exportMessPortal){App.V35.exportMessPortal();}else{App.Mess.shareFullWhatsAppReport();}">${SVG.globe}</button>
+                <button type="button" class="v359-icon-btn is-accent" title="${ML('প্রো টুলস', 'Pro Tools')}" onclick="App.Mess.openProTools()">⋮</button>
+              </div>
             </div>
-            <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
-              <button type="button" class="btn ${mState.guestLock ? 'btn-danger' : 'btn-secondary'} btn-sm" style="padding:4px 8px;min-height:32px;" title="শুধু মেস লক মোড" onclick="App.Mess.toggleGuestLock()">${SVG.lock}</button>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px;min-height:32px;" title="প্রাইভেসি" onclick="App.Mess.togglePrivacy()">${mState.privacy ? SVG.eyeOff : SVG.eye}</button>
-              <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 9px;min-height:32px;" title="প্রো টুলস" onclick="App.Mess.openProTools()">⋮</button>
+            <div class="v359-mh-row2">
+              <div class="v359-mh-kpis">
+                <span class="v359-kpi-pill">${calc.equalMode ? ML('সমান ভাগ', 'Equal Split') : `${ML('রেট', 'Rate')}: <strong>${esc(money(calc.mealRate))}</strong>`}</span>
+                <span class="v359-kpi-pill ${cashNeg ? 'is-bad' : 'is-good'}">${ML('ক্যাশ', 'Cash')}: <strong>${esc(money(calc.cashInHand))}</strong></span>
+              </div>
+              <div class="v359-month-step">
+                <button type="button" class="v359-mstep-btn" onclick="App.Mess.shiftMessMonth(-1)" aria-label="Prev Month">‹</button>
+                <label class="v359-mstep-lbl">
+                  <span>${esc(formatMessMonthLabel(mState.monthKey))} ▾</span>
+                  <input type="month" value="${esc(mState.monthKey)}" onchange="App.Mess.setMonth(this.value)" />
+                </label>
+                <button type="button" class="v359-mstep-btn" onclick="App.Mess.shiftMessMonth(1)" aria-label="Next Month">›</button>
+              </div>
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div class="setting-sub" style="white-space:nowrap;font-size:0.79rem;">${headerRateTxt}</div>
-            <input type="month" class="form-control" value="${mState.monthKey}" onchange="App.Mess.setMonth(this.value)" style="width:auto;min-width:154px;max-width:180px;min-height:34px;padding:4px 8px;font-size:0.8rem;font-weight:600;flex-shrink:0;" />
+
+          ${mState.guestLock ? `<div class="v359-alert-strip is-err"><span>${ML('শুধু মেস মোড চালু (ব্যক্তিগত হিসাব লক)', 'Mess-Only Lock Active (Personal Ledger Protected)')}</span><button type="button" onclick="App.Mess.promptGuestUnlock()">${ML('আনলক', 'Unlock')}</button></div>` : ''}
+          ${locked ? `<div class="v359-alert-strip is-warn"><span>🔒 ${esc(formatMessMonthLabel(mState.monthKey))} ${ML('লক করা আছে', 'is locked')}</span><button type="button" onclick="App.Mess.toggleMonthLock()">${ML('আনলক', 'Unlock')}</button></div>` : ''}
+
+          <!-- Single-Line Non-Wrapping 5-Tab Executive Bar -->
+          <div class="v359-mess-tabs" role="tablist">
+            <button type="button" class="v359-tab-btn${mState.tab === 'summary' ? ' active' : ''}" onclick="App.Mess.setTab('summary')">${ML('হিসাব', 'Summary')}</button>
+            <button type="button" class="v359-tab-btn${mState.tab === 'meals' ? ' active' : ''}" onclick="App.Mess.setTab('meals')">${ML('মিল', 'Meals')}</button>
+            <button type="button" class="v359-tab-btn${mState.tab === 'bazar' ? ' active' : ''}" onclick="App.Mess.setTab('bazar')">${ML('বাজার', 'Bazar')}</button>
+            <button type="button" class="v359-tab-btn${mState.tab === 'accounts' ? ' active' : ''}" onclick="App.Mess.setTab('accounts')">${ML('জমা/বিল', 'Bills')}</button>
+            <button type="button" class="v359-tab-btn${mState.tab === 'members' ? ' active' : ''}" onclick="App.Mess.setTab('members')">${ML('সদস্য', 'Members')}</button>
+          </div>
+
+          <div class="v359-tab-body">
+            ${content}
           </div>
         </div>
-
-        ${mState.guestLock ? `<div class="card" style="padding:6px 10px;margin-bottom:8px;background:var(--expense-bg);border-color:var(--expense);font-size:0.76rem;display:flex;justify-content:space-between;align-items:center;"><span>🛡️ <strong>শুধু মেস মোড চালু</strong> (ব্যক্তিগত হিসাব লক)</span><button type="button" class="section-action" style="font-size:0.74rem;color:var(--expense);" onclick="App.Mess.promptGuestUnlock()">আনলক</button></div>` : ''}
-        ${locked ? `<div class="card" style="padding:6px 10px;margin-bottom:8px;background:var(--warning-bg);border-color:var(--warning);font-size:0.76rem;display:flex;justify-content:space-between;align-items:center;"><span>🔒 <strong>${U().formatMonthBn(mState.monthKey)}</strong> লক করা আছে</span><button type="button" class="section-action" style="font-size:0.74rem;" onclick="App.Mess.toggleMonthLock()">আনলক</button></div>` : ''}
-
-        <div class="segment" style="margin-bottom:12px;">
-          <button type="button" class="segment-btn ${mState.tab === 'summary' ? 'active' : ''}" onclick="App.Mess.setTab('summary')">হিসাব</button>
-          <button type="button" class="segment-btn ${mState.tab === 'meals' ? 'active' : ''}" onclick="App.Mess.setTab('meals')">মিল/মেনু</button>
-          <button type="button" class="segment-btn ${mState.tab === 'bazar' ? 'active' : ''}" onclick="App.Mess.setTab('bazar')">বাজার/খরচ</button>
-          <button type="button" class="segment-btn ${mState.tab === 'accounts' ? 'active' : ''}" onclick="App.Mess.setTab('accounts')">জমা/বিল</button>
-          <button type="button" class="segment-btn ${mState.tab === 'members' ? 'active' : ''}" onclick="App.Mess.setTab('members')">সদস্য</button>
-        </div>
-        ${content}
       `;
 
-      U().openModal('মেস ম্যানেজার', html);
+      U().openModal(ML('মেস ম্যানেজার', 'Mess Manager'), html);
       if (preserveScroll) {
         const freshBody = document.getElementById('modal-body');
         if (freshBody) freshBody.scrollTop = prevScroll;
       }
+      if (mState.tab === 'bazar') {
+        const bzInp = document.getElementById('v359-bz-search');
+        if (bzInp) {
+          let tmr = null;
+          bzInp.oninput = (e) => {
+            mState.bazarSearch = e.target.value || '';
+            if (tmr) clearTimeout(tmr);
+            tmr = setTimeout(() => {
+              const listHost = document.getElementById('v359-bz-list');
+              if (listHost) listHost.innerHTML = this._renderBazarItemsHtml(this.calculateMonth(mState.monthKey));
+            }, 90);
+          };
+        }
+      }
     },
 
     /* =======================================================
-       TAB 1: SUMMARY + SETTLED TRACKER + PERSONAL PNG SLIP
+       TAB 1: EXECUTIVE SUMMARY + SETTLEMENT OPTIMIZER + MEMBER CARDS
        ======================================================= */
     _renderSummaryTab(calc) {
+      const esc = (s) => U().escapeHtml(String(s || ''));
       if (!mState.members.length) {
         return `
-          <div class="empty-state">
-            <div class="empty-state-icon">🍽️</div>
-            <div class="empty-state-text" style="margin-bottom:12px;">মেস বা সার্কেলের হিসাব শুরু করতে প্রথমে সদস্যদের নাম যোগ করুন।</div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openMemberForm()">+ প্রথম সদস্য যোগ করুন</button>
+          <div class="v356-empty-card" style="padding:28px 16px;">
+            <div class="v356-empty-ico">${SVG.menu}</div>
+            <div class="v356-empty-title">${ML('মেসের হিসাব শুরু করুন', 'Start Your Mess Ledger')}</div>
+            <div class="v356-empty-sub">${ML('প্রথমে মেসের সদস্যদের নাম যোগ করুন—তারপর মিল, বাজার ও অটো নিষ্পত্তি সব নিজে থেকেই হিসাব হবে।', 'Add your mess members first to track meals, bazar, and auto-settlements.')}</div>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="App.Mess.openMemberForm()">+ ${ML('প্রথম সদস্য যোগ করুন', 'Add First Member')}</button>
           </div>
         `;
       }
 
       const rateLimit = U().safeNum(mState.config.rateLimit || 0);
       const rateAlert = !calc.equalMode && rateLimit > 0 && calc.mealRate > rateLimit;
-
-      const topEater = !calc.equalMode ? [...calc.memberStats].sort((a, b) => b.meals - a.meals)[0] : null;
+      const topEater = [...calc.memberStats].sort((a, b) => b.meals - a.meals)[0];
       const buyerCounts = {};
       calc.monthBazar.forEach((b) => { if (b.buyerName) buyerCounts[b.buyerName] = (buyerCounts[b.buyerName] || 0) + 1; });
       const topBuyer = Object.entries(buyerCounts).sort((a, b) => b[1] - a[1])[0];
@@ -788,91 +884,252 @@ window.App = window.App || {};
       const activeCount = Math.max(1, calc.participating.filter((x) => x.active !== false).length || calc.participating.length);
       const perHeadEq = round2((calc.totalBazar + calc.totalCommonExpense) / activeCount);
 
+      /* Previous month meal rate delta */
+      const prevCalc = this.calculateMonth(shiftMonthKey(calc.ym, -1));
+      let rateDeltaHtml = '';
+      if (!calc.equalMode && prevCalc.mealRate > 0 && calc.mealRate > 0) {
+        const diff = round2(calc.mealRate - prevCalc.mealRate);
+        if (Math.abs(diff) >= 0.2) {
+          const isUp = diff > 0;
+          rateDeltaHtml = `<span class="v359-rate-delta ${isUp ? 'is-up' : 'is-down'}">${isUp ? '↑ +' : '↓ -'}${esc(money(Math.abs(diff)))} ${ML('গত মাস', 'prev')}</span>`;
+        }
+      }
+
+      /* Mess Cash Runway estimate */
+      const mealDaysLogged = new Set(calc.monthMeals.filter((m) => U().safeNum(m.total) > 0).map((m) => m.date)).size;
+      const avgDailyBazar = mealDaysLogged > 0 ? calc.totalAllBazar / mealDaysLogged : 0;
+      const cashRunwayDays = (avgDailyBazar > 0 && calc.cashInHand > 0) ? Math.floor(calc.cashInHand / avgDailyBazar) : null;
+
+      /* Collection Ratio (Deposits vs Total Member Bills) */
+      const totalAllBills = round2(calc.memberStats.reduce((s, st) => s + st.totalBill, 0));
+      const collectPct = totalAllBills > 0 ? Math.min(100, Math.round((calc.totalDeposits / totalAllBills) * 100)) : (calc.totalDeposits > 0 ? 100 : 0);
+
+      /* Optimal Settlements */
+      const settlements = computeOptimalSettlements(calc.memberStats);
+
       return `
-        ${rateAlert ? `<div class="card" style="padding:9px 12px;border-color:#ef4444;background:rgba(239,68,68,0.08);font-size:0.82rem;margin-bottom:10px;">⚠️ <strong>মিল রেট অ্যালার্ট:</strong> বর্তমান রেট (${money(calc.mealRate)}) আপনার সীমা (${money(rateLimit)}) ছাড়িয়ে গেছে!</div>` : ''}
+        ${rateAlert ? `<div class="v359-alert-strip is-err"><span>⚠️ ${ML('মিল রেট অ্যালার্ট:', 'Meal Rate Alert:')} ${esc(money(calc.mealRate))} &gt; ${esc(money(rateLimit))}</span></div>` : ''}
 
-        <div class="v310-mess-hero-card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;">
-            <div>
-              <div style="font-size:0.74rem;opacity:0.9;">${calc.equalMode ? 'সমান ভাগ মোড (জনপ্রতি খরচ)' : `বর্তমান মিল রেট (${U().formatMonthBn(calc.ym)})`}</div>
-              <div style="font-size:1.55rem;font-weight:700;line-height:1.2;">${money(calc.equalMode ? perHeadEq : calc.mealRate)}</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:0.72rem;opacity:0.9;">ম্যানেজারের হাতে ক্যাশ</div>
-              <div style="font-size:1.1rem;font-weight:700;">${money(calc.cashInHand)}</div>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:0.78rem;">
-            <div style="background:rgba(255,255,255,0.16);padding:6px 9px;border-radius:10px;"><div>মিল বাজার</div><strong>${money(calc.totalBazar)}</strong></div>
-            <div style="background:rgba(255,255,255,0.16);padding:6px 9px;border-radius:10px;"><div>${calc.equalMode ? 'অন্যান্য/কমন' : 'মোট মিল'}</div><strong>${calc.equalMode ? money(round2(calc.totalCommonExpense + calc.totalSpecificExpense)) : fmtMeal(calc.totalMeals) + ' টি'}</strong></div>
-            <div style="background:rgba(255,255,255,0.16);padding:6px 9px;border-radius:10px;"><div>মোট জমা</div><strong>${money(calc.totalDeposits)}</strong></div>
-            <div style="background:rgba(255,255,255,0.16);padding:6px 9px;border-radius:10px;"><div>কমন + ফিক্সড বিল</div><strong>${money(round2(calc.totalCommonExpense + calc.totalSpecificExpense + calc.totalFixedBills))}</strong></div>
-          </div>
-          ${calc.totalUnpaidCredit > 0 ? `<div style="margin-top:7px;font-size:0.74rem;background:rgba(239,68,68,0.28);padding:4px 8px;border-radius:8px;text-align:center;">🏪 দোকানে বাকি আছে: <strong>${money(calc.totalUnpaidCredit)}</strong></div>` : ''}
-        </div>
-
-        <div class="section-header" style="margin-top:4px;">
-          <span class="section-title">সদস্যভিত্তিক হিসাব</span>
-          <button type="button" class="section-action" onclick="App.Mess.carryForwardToNextMonth()">${SVG.sync} পরের মাসে জের</button>
-        </div>
-
-        <div class="chip-bar" style="margin-bottom:8px;">
-          <button type="button" class="chip ${mState.sumFilter === 'all' ? 'active' : ''}" onclick="App.Mess.setSumFilter('all')">সবাই (${U().toDigits(calc.memberStats.length)})</button>
-          <button type="button" class="chip ${mState.sumFilter === 'due' ? 'active' : ''}" onclick="App.Mess.setSumFilter('due')">দিবে (${U().toDigits(calc.memberStats.filter((x) => x.balance < 0).length)})</button>
-          <button type="button" class="chip ${mState.sumFilter === 'receive' ? 'active' : ''}" onclick="App.Mess.setSumFilter('receive')">পাবে (${U().toDigits(calc.memberStats.filter((x) => x.balance >= 0).length)})</button>
-        </div>
-
-        ${filteredStats.map((st) => {
-          const isReceive = st.balance >= 0;
-          const parts = [];
-          if (!calc.equalMode) parts.push(`মিল: ${fmtMeal(st.meals)} (${money(st.mealCost)})`);
-          if (st.commonShare > 0) parts.push(`কমন: ${money(st.commonShare)}`);
-          if (st.specificShare > 0) parts.push(`ফিস্ট/নির্দিষ্ট: ${money(st.specificShare)}`);
-          if (st.fixedShare > 0) parts.push(`বিল/সিট: ${money(st.fixedShare)}`);
-          if (st.loanAmt + st.fineAmt > 0) parts.push(`লোন/জরিমানা: ${money(round2(st.loanAmt + st.fineAmt))}`);
-
-          return `
-            <div class="card" style="padding:11px 12px;${st.settled ? 'opacity:0.78;border-color:var(--income);' : ''}">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px;">
-                <div style="min-width:0;flex:1;">
-                  <div style="font-weight:700;font-size:0.95rem;">
-                    ${U().escapeHtml(st.member.name)}
-                    ${st.member.bloodGroup ? `<span class="badge badge-primary" style="font-size:0.64rem;">${U().escapeHtml(st.member.bloodGroup)}</span>` : ''}
-                    ${st.settled ? '<span class="badge badge-income" style="font-size:0.64rem;">নিষ্পত্তি ✓</span>' : ''}
-                  </div>
-                  <div class="setting-sub">${parts.join(' • ') || 'কোনো খরচ নেই'}</div>
-                </div>
-                <span class="badge ${isReceive ? 'badge-income' : 'badge-expense'}">${isReceive ? 'পাবে' : 'দিবে'} ${money(Math.abs(st.balance))}</span>
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.78rem;border-top:1px solid var(--border);padding-top:6px;flex-wrap:wrap;">
-                <span>জমা: <strong>${money(st.deposit)}</strong> • বিল: <strong>${money(st.totalBill)}</strong></span>
-                <div style="display:flex;gap:8px;align-items:center;">
-                  <button type="button" class="section-action" style="font-size:0.74rem;color:${st.settled ? 'var(--income)' : 'var(--text-muted)'};" onclick="App.Mess.toggleSettled('${st.member.id}')">${st.settled ? '✓ শোধ' : '○ নিষ্পত্তি'}</button>
-                  <button type="button" class="section-action" style="font-size:0.74rem;" onclick="App.MessPro ? App.MessPro.openMemberStatementCard('${st.member.id}') : App.Utils.toast('ধাপ ২-এ প্রো মডিউল যুক্ত হবে')">${SVG.image} স্লিপ</button>
-                  <button type="button" class="section-action" style="font-size:0.74rem;" onclick="App.Mess.shareMemberBill('${st.member.id}')">${SVG.share}</button>
-                </div>
+        <!-- Executive Emerald-Slate Mess Vault Hero -->
+        <div class="v359-hero">
+          <div class="v359-hero-top">
+            <div style="min-width:0;">
+              <div class="v359-h-lbl">${calc.equalMode ? ML('জনপ্রতি সমান ভাগ', 'Per-Person Equal Split') : `${ML('বর্তমান মিল রেট', 'Current Meal Rate')} (${esc(formatMessMonthLabel(calc.ym))})`}</div>
+              <div class="v359-h-big">
+                <span>${esc(money(calc.equalMode ? perHeadEq : calc.mealRate))}</span>
+                ${rateDeltaHtml}
               </div>
             </div>
-          `;
-        }).join('')}
+            <div class="v359-h-cash">
+              <div class="v359-h-lbl">${ML('হাতে ক্যাশ', 'Cash in Hand')}</div>
+              <div class="v359-h-cval">${esc(money(calc.cashInHand))}</div>
+              ${cashRunwayDays !== null && !mState.privacy ? `<div class="v359-h-runway">${ML(`~${cashRunwayDays} দিন চলবে`, `~${cashRunwayDays}d runway`)}</div>` : ''}
+            </div>
+          </div>
 
-        ${(topEater && topEater.meals > 0) || topBuyer ? `
-          <div class="card" style="padding:10px 12px;background:var(--surface-2);font-size:0.8rem;">
-            <strong>🏆 মাসের হাইলাইটস:</strong>
-            ${topEater && topEater.meals > 0 ? `<div>• সর্বোচ্চ মিল: <strong>${U().escapeHtml(topEater.member.name)}</strong> (${fmtMeal(topEater.meals)} টি)</div>` : ''}
-            ${topBuyer ? `<div>• সেরা বাজারকারী: <strong>${U().escapeHtml(topBuyer[0])}</strong> (${U().toDigits(topBuyer[1])} দিন)</div>` : ''}
+          <div class="v359-hero-grid">
+            <button type="button" class="v359-htile" onclick="App.Mess.setTab('bazar')">
+              <span>${ML('মিল বাজার', 'Meal Bazar')}</span>
+              <strong>${esc(money(calc.totalBazar))}</strong>
+            </button>
+            <button type="button" class="v359-htile" onclick="App.Mess.setTab('meals')">
+              <span>${calc.equalMode ? ML('অন্যান্য/কমন', 'Common') : ML('মোট মিল', 'Total Meals')}</span>
+              <strong>${calc.equalMode ? esc(money(round2(calc.totalCommonExpense + calc.totalSpecificExpense))) : `${esc(fmtMeal(calc.totalMeals))}${isMessEn() ? '' : ' টি'}`}</strong>
+            </button>
+            <button type="button" class="v359-htile" onclick="App.Mess.setTab('accounts')">
+              <span>${ML('মোট জমা', 'Deposits')}</span>
+              <strong>${esc(money(calc.totalDeposits))}</strong>
+            </button>
+            <button type="button" class="v359-htile" onclick="App.Mess.setAccSubTab('bills');App.Mess.setTab('accounts')">
+              <span>${ML('কমন + বিল', 'Common+Bills')}</span>
+              <strong>${esc(money(round2(calc.totalCommonExpense + calc.totalSpecificExpense + calc.totalFixedBills)))}</strong>
+            </button>
+          </div>
+
+          ${totalAllBills > 0 ? `
+            <div class="v359-hero-prog">
+              <div class="v359-hp-track"><div class="v359-hp-fill" style="width:${mState.privacy ? 0 : collectPct}%;"></div></div>
+              <span>${mState.privacy ? '••••' : ML(`মোট বিলের ${collectPct}% জমা হয়েছে`, `${collectPct}% collected`)}</span>
+            </div>
+          ` : ''}
+
+          ${calc.totalUnpaidCredit > 0 ? `
+            <button type="button" class="v359-credit-pill" onclick="App.Mess.setBazarFilter('credit');App.Mess.setTab('bazar')">
+              ${ML('দোকানে বাকি আছে:', 'Shop Credit Due:')} <strong>${esc(money(calc.totalUnpaidCredit))}</strong> →
+            </button>
+          ` : ''}
+        </div>
+
+        <!-- v3.6.0 Mess Ultra-Pro Quick Strip (Simulator, A4 PDF, Inflation Radar, Shopping List) -->
+        <div class="v360-ultra-strip">
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openMealRateSimulator()">${SVG.chart}<span>${ML('সিমুলেটর', 'Simulator')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.exportMessPdfStatement()">${SVG.image}<span>${ML('A4 PDF', 'A4 PDF')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openPriceInflationRadar()">${SVG.spark}<span>${ML('দর রাডার', 'Price Radar')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openShoppingChecklistModal()">${SVG.grid}<span>${ML('বাজার লিস্ট', 'Shop List')}</span></button>
+        </div>
+
+        <!-- Smart Auto-Settlement Optimizer Preview -->
+        ${settlements.length ? `
+          <div class="v359-settle-banner" onclick="App.Mess.openSettlementOptimizer()">
+            <div class="v359-sb-ico">${SVG.swap}</div>
+            <div class="v359-sb-copy">
+              <strong>${ML('স্মার্ট নিষ্পত্তি প্ল্যান (কে কাকে দেবে)', 'Smart Settlement Plan')}</strong>
+              <small>${ML(`মাত্র ${settlements.length}টি লেনদেনে সব হিসাব শোধ হবে — ট্যাপ করে দেখুন`, `Settle all balances in just ${settlements.length} transfers — tap to view`)}</small>
+            </div>
+            <span class="v359-sb-arrow">›</span>
           </div>
         ` : ''}
 
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-block" onclick="App.Mess.openSummaryImageCard()">${SVG.image} মেস গ্রুপে শেয়ারের ছবি কার্ড (PNG)</button>
-          <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="App.MessPro ? App.MessPro.openMonthlyExpenseSheetCard() : App.Utils.toast('ধাপ ২-এ প্রো মডিউল যুক্ত হবে')">🧾 সম্পূর্ণ মাসের বাজার ও খরচ শিট (PNG)</button>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.shareFullWhatsAppReport()">${SVG.share} হোয়াটসঅ্যাপ রিপোর্ট</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.exportMessCSV()">CSV / Excel</button>
-          </div>
+        <!-- Member Ledger Section Header -->
+        <div class="v359-sec-head">
+          <span class="v359-sec-title">${ML('সদস্যভিত্তিক হিসাব', 'Member Balances')}</span>
+          <button type="button" class="v359-sec-act" onclick="App.Mess.carryForwardToNextMonth()">${SVG.sync} ${ML('পরের মাসে জের', 'Carry Forward')}</button>
         </div>
+
+        <div class="chip-bar" style="margin-bottom:8px;">
+          <button type="button" class="chip ${mState.sumFilter === 'all' ? 'active' : ''}" onclick="App.Mess.setSumFilter('all')">${ML('সবাই', 'All')} (${U().toDigits(calc.memberStats.length)})</button>
+          <button type="button" class="chip ${mState.sumFilter === 'due' ? 'active' : ''}" onclick="App.Mess.setSumFilter('due')">${ML('দিবে', 'Owes')} (${U().toDigits(calc.memberStats.filter((x) => x.balance < 0).length)})</button>
+          <button type="button" class="chip ${mState.sumFilter === 'receive' ? 'active' : ''}" onclick="App.Mess.setSumFilter('receive')">${ML('পাবে', 'Gets')} (${U().toDigits(calc.memberStats.filter((x) => x.balance >= 0).length)})</button>
+        </div>
+
+        <div class="v359-mem-list">
+          ${filteredStats.map((st) => {
+            const isReceive = st.balance >= 0;
+            const safeMid = esc(st.member.id);
+            const initChar = esc((st.member.name || 'M').slice(0, 1).toUpperCase());
+            const paidPct = st.totalBill > 0 ? Math.min(100, Math.round((st.deposit / st.totalBill) * 100)) : (st.deposit > 0 ? 100 : 0);
+            const parts = [];
+            if (!calc.equalMode) parts.push(`${ML('মিল', 'Meals')}: ${fmtMeal(st.meals)} (${money(st.mealCost)})`);
+            if (st.commonShare > 0) parts.push(`${ML('কমন', 'Common')}: ${money(st.commonShare)}`);
+            if (st.specificShare > 0) parts.push(`${ML('নির্দিষ্ট', 'Special')}: ${money(st.specificShare)}`);
+            if (st.fixedShare > 0) parts.push(`${ML('বিল/সিট', 'Bills')}: ${money(st.fixedShare)}`);
+            if (st.loanAmt + st.fineAmt > 0) parts.push(`${ML('লোন/জরিমানা', 'Loan/Fine')}: ${money(round2(st.loanAmt + st.fineAmt))}`);
+            const dueFill = st.balance < 0 ? round2(Math.abs(st.balance)) : '';
+
+            return `
+              <div class="v359-mem-card${st.settled ? ' is-settled' : ''}">
+                <div class="v359-mc-top">
+                  <span class="v359-avatar ${isReceive ? 'is-ok' : 'is-due'}">${initChar}</span>
+                  <div class="v359-mc-info">
+                    <div class="v359-mc-name">
+                      <span>${esc(st.member.name)}</span>
+                      ${st.member.bloodGroup ? `<span class="v359-blood">${esc(st.member.bloodGroup)}</span>` : ''}
+                      ${st.settled ? `<span class="v359-settled-tag">✓ ${ML('শোধ', 'Settled')}</span>` : ''}
+                    </div>
+                    <div class="v359-mc-sub">${esc(parts.join(' · ') || ML('এই মাসে এখনো খরচ নেই', 'No charges this month'))}</div>
+                  </div>
+                  <span class="v359-bal-pill ${isReceive ? 'is-ok' : 'is-due'}">${isReceive ? ML('পাবে', 'Gets') : ML('দিবে', 'Owes')} ${esc(money(Math.abs(st.balance)))}</span>
+                </div>
+
+                ${st.totalBill > 0 ? `
+                  <div class="v359-mc-prog">
+                    <div class="v359-mcp-track"><div class="v359-mcp-fill ${isReceive ? 'is-ok' : (paidPct >= 60 ? 'is-warn' : 'is-due')}" style="width:${mState.privacy ? 0 : paidPct}%;"></div></div>
+                    <span>${ML('জমা', 'Paid')}: <b>${esc(money(st.deposit))}</b> / ${ML('বিল', 'Bill')}: <b>${esc(money(st.totalBill))}</b></span>
+                  </div>
+                ` : `
+                  <div class="v359-mc-meta">${ML('জমা', 'Paid')}: <b>${esc(money(st.deposit))}</b> · ${ML('বিল', 'Bill')}: <b>${esc(money(st.totalBill))}</b></div>
+                `}
+
+                <div class="v359-mc-actions">
+                  <button type="button" class="v359-act-pill is-dep" onclick="App.Mess.openDepositForm('${safeMid}', '${dueFill}')">+ ${ML('জমা', 'Deposit')}</button>
+                  <button type="button" class="v359-act-pill" onclick="App.MessPro ? App.MessPro.openMemberStatementCard('${safeMid}') : App.Utils.toast('MessPro unavailable')">${SVG.image} ${ML('স্লিপ', 'Slip')}</button>
+                  <button type="button" class="v359-act-pill" onclick="App.Mess.shareMemberBill('${safeMid}')">${SVG.share} ${ML('পাঠান', 'Share')}</button>
+                  <button type="button" class="v359-act-pill${st.settled ? ' is-done' : ''}" onclick="App.Mess.toggleSettled('${safeMid}')">${st.settled ? '✓' : '○'} ${ML('শোধ', 'Done')}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        ${(topEater && topEater.meals > 0) || topBuyer ? `
+          <div class="v359-highlight-card">
+            <div class="v359-hl-head">${SVG.spark} <strong>${ML('মাসের হাইলাইটস', 'Monthly Highlights')}</strong></div>
+            <div class="v359-hl-grid">
+              ${topEater && topEater.meals > 0 ? `<div><span>${ML('সর্বোচ্চ মিল', 'Top Meals')}</span><strong>${esc(topEater.member.name)} (${esc(fmtMeal(topEater.meals))})</strong></div>` : ''}
+              ${topBuyer ? `<div><span>${ML('সেরা বাজারকারী', 'Top Shopper')}</span><strong>${esc(topBuyer[0])} (${U().toDigits(topBuyer[1])}${ML(' দিন', 'd')})</strong></div>` : ''}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Executive Export & Share Footer -->
+        <div class="v359-share-grid">
+          <button type="button" class="v359-share-btn is-primary" onclick="App.Mess.openSummaryImageCard()">${SVG.image}<span>${ML('গ্রুপ PNG কার্ড', 'Group PNG Card')}</span></button>
+          <button type="button" class="v359-share-btn" onclick="App.MessPro ? App.MessPro.openMonthlyExpenseSheetCard() : App.Mess.exportMessCSV()">${SVG.chart}<span>${ML('মাসিক খরচ শিট', 'Expense Sheet')}</span></button>
+          <button type="button" class="v359-share-btn" onclick="if(App.V35&&App.V35.exportMessPortal){App.V35.exportMessPortal();}else{App.Mess.shareFullWhatsAppReport();}">${SVG.globe}<span>${ML('মেস ওয়েব পোর্টাল', 'Live Web Portal')}</span></button>
+          <button type="button" class="v359-share-btn" onclick="App.Mess.shareFullWhatsAppReport()">${SVG.share}<span>${ML('WhatsApp রিপোর্ট', 'WhatsApp Text')}</span></button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top:7px;" onclick="App.Mess.exportMessCSV()">${ML('মেস হিসাব CSV / Excel ডাউনলোড', 'Download Mess CSV / Excel')}</button>
       `;
+    },
+
+    openSettlementOptimizer() {
+      const calc = this.calculateMonth(mState.monthKey);
+      const transfers = computeOptimalSettlements(calc.memberStats);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const payNum = mState.config.paymentNumber || '';
+
+      U().openModal(
+        ML('স্মার্ট নিষ্পত্তি অপটিমাইজার', 'Smart Settlement Optimizer'),
+        `
+          <div class="no-translate" style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-start;" onclick="App.Mess.open('summary')">‹ ${ML('হিসাবে ফিরুন', 'Back to Summary')}</button>
+            <div class="setting-sub" style="line-height:1.45;">
+              ${ML('সর্বনিম্ন সংখ্যক লেনদেনে মেসের সবার পাওনা-দেনা মেটানোর অটোমেটিক সমাধান (নিষ্পত্তিকৃত সদস্য বাদে):', 'Minimum transfers needed to clear all unsettled mess balances:')}
+            </div>
+            ${!transfers.length ? `
+              <div class="v356-empty-card" style="padding:24px 14px;">
+                <div class="v356-empty-title">✓ ${ML('সবার হিসাব সমান বা নিষ্পত্তি হয়ে গেছে!', 'All balances are settled!')}</div>
+                <div class="v356-empty-sub">${ML('এই মাসে কারো কোনো বকেয়া লেনদেন বাকি নেই।', 'No pending inter-member transfers remain for this month.')}</div>
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${transfers.map((tr) => `
+                  <div class="v359-stl-card">
+                    <div class="v359-stl-flow">
+                      <strong class="v303-c-exp">${esc(tr.from.name)}</strong>
+                      <span class="v359-stl-arr">➔</span>
+                      <strong class="v303-c-inc">${esc(tr.to.name)}</strong>
+                    </div>
+                    <div class="v359-stl-amt">${esc(money(tr.amount))}</div>
+                    <div class="v359-stl-acts">
+                      <button type="button" class="v359-act-pill" onclick="App.Mess.shareSingleSettlement('${esc(tr.from.id)}','${esc(tr.to.id)}',${tr.amount})">${SVG.share} ${ML('WhatsApp রিমাইন্ডার', 'Remind')}</button>
+                      <button type="button" class="v359-act-pill is-dep" onclick="App.Mess.openDepositForm('${esc(tr.from.id)}','${tr.amount}')">+ ${ML('জমা নিন', 'Record Paid')}</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              ${payNum ? `<div class="setting-sub" style="text-align:center;">${ML('ম্যানেজার পেমেন্ট নম্বর:', 'Manager Payment No:')} <strong>${esc(payNum)}</strong></div>` : ''}
+              <button type="button" class="btn btn-primary btn-block" onclick="App.Mess.shareAllSettlements()">${SVG.share} ${ML('সম্পূর্ণ নিষ্পত্তি প্ল্যান গ্রুপে পাঠান', 'Share Full Plan to Group')}</button>
+            `}
+          </div>
+        `
+      );
+    },
+
+    shareSingleSettlement(fromId, toId, amount) {
+      const fromM = mState.members.find((m) => m.id === fromId);
+      const toM = mState.members.find((m) => m.id === toId);
+      if (!fromM || !toM) return;
+      const lines = [
+        `🍽️ *${mState.config.messName} (${formatMessMonthLabel(mState.monthKey)})*`,
+        `${ML('স্মার্ট নিষ্পত্তি রিমাইন্ডার:', 'Settlement Reminder:')}`,
+        `*${fromM.name}* ➔ *${toM.name}*: *${U().formatMoneyVisible(amount)}*`
+      ];
+      if (mState.config.paymentNumber) lines.push(`💳 ${ML('পেমেন্ট নম্বর:', 'Payment No:')} ${mState.config.paymentNumber}`);
+      shareText(lines.join('\n'), fromM.phone);
+    },
+
+    shareAllSettlements() {
+      const calc = this.calculateMonth(mState.monthKey);
+      const transfers = computeOptimalSettlements(calc.memberStats);
+      if (!transfers.length) return;
+      const lines = [
+        `🍽️ *${mState.config.messName} — ${ML('নিষ্পত্তি প্ল্যান', 'Settlement Plan')} (${formatMessMonthLabel(calc.ym)})*`,
+        '',
+        ...transfers.map((tr, i) => `${i + 1}. *${tr.from.name}* ➔ *${tr.to.name}*: *${U().formatMoneyVisible(tr.amount)}*`)
+      ];
+      if (mState.config.paymentNumber) lines.push('', `💳 ${ML('পেমেন্ট নম্বর:', 'Payment No:')} ${mState.config.paymentNumber}`);
+      shareText(lines.join('\n'));
     },
 
     async toggleSettled(memberId) {
@@ -887,83 +1144,144 @@ window.App = window.App || {};
     /* =======================================================
        TAB 2: MEALS + COPY YESTERDAY + AUTO OFF + DAILY MENU
        ======================================================= */
-    _renderMealsAndMenuTab(activeMembers) {
+    _renderMealsAndMenuTab(activeMembers, calc) {
       const dateISO = mState.mealDate;
       const wdIdx = getWeekdayIndex(dateISO);
-      const wdName = BN_WEEKDAYS[wdIdx];
+      const wdName = isMessEn() ? EN_WEEKDAYS_SHORT[wdIdx] : BN_WEEKDAYS[wdIdx];
       const savedMenu = mState.dailyMenus[dateISO] || null;
       const routine = mState.weeklyMenu[String(wdIdx)] || null;
       const activeMenu = savedMenu || routine || { breakfast: '', lunch: '', dinner: '', note: '' };
       const hasAnyMenu = Boolean(activeMenu.breakfast || activeMenu.lunch || activeMenu.dinner);
       const isRamadan = Boolean(mState.config.ramadanMode);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const todayISO = U().todayISO();
 
       const dayTotalMeals = round2(activeMembers.reduce((s, m) => s + U().safeNum(this.getMealRecord(m.id, dateISO).total), 0));
 
+      /* 7-Day Interactive Ribbon centered on selected date */
+      const ribbonDays = [];
+      for (let d = -3; d <= 3; d += 1) {
+        const iso = shiftISO(dateISO, d);
+        const w = getWeekdayIndex(iso);
+        const tot = round2(activeMembers.reduce((s, m) => s + U().safeNum(this.getMealRecord(m.id, iso).total), 0));
+        ribbonDays.push({
+          iso,
+          dayNum: Number(iso.slice(8, 10)),
+          wLbl: isMessEn() ? EN_WEEKDAYS_SHORT[w] : BN_WEEKDAYS_SHORT[w],
+          tot,
+          isSel: iso === dateISO,
+          isToday: iso === todayISO
+        });
+      }
+
+      const statById = new Map();
+      if (calc && Array.isArray(calc.memberStats)) {
+        calc.memberStats.forEach((st) => statById.set(st.member.id, st));
+      }
+
       return `
-        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.shiftMealDate(-1)">‹</button>
-          <div style="text-align:center;flex:1;">
-            <input type="date" class="form-control" value="${dateISO}" onchange="App.Mess.setMealDate(this.value)" style="min-height:34px;text-align:center;font-weight:700;padding:3px 6px;" />
-            <div class="setting-sub" style="margin-top:2px;">${wdName} • মোট মিল: <strong>${fmtMeal(dayTotalMeals)}</strong></div>
+        <!-- 7-Day Interactive Meal Ribbon -->
+        <div class="v359-week-strip">
+          ${ribbonDays.map((d) => `
+            <button type="button" class="v359-wday${d.isSel ? ' active' : ''}${d.isToday ? ' is-today' : ''}" onclick="App.Mess.setMealDate('${d.iso}')">
+              <span class="v359-wd-w">${esc(d.wLbl)}</span>
+              <strong class="v359-wd-d">${U().toDigits(d.dayNum)}</strong>
+              <span class="v359-wd-m">${d.tot > 0 ? esc(fmtMeal(d.tot)) : '·'}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Date Stepper + Total Meals Pill -->
+        <div class="v359-date-bar">
+          <button type="button" class="v359-mstep-btn" onclick="App.Mess.shiftMealDate(-1)">‹</button>
+          <div class="v359-date-mid">
+            <input type="date" class="v359-date-inp" value="${esc(dateISO)}" onchange="App.Mess.setMealDate(this.value)" />
+            <div class="v359-date-sub">${esc(wdName)} · ${ML('আজকের মোট মিল:', 'Total today:')} <strong>${esc(fmtMeal(dayTotalMeals))}</strong></div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.shiftMealDate(1)">›</button>
+          <button type="button" class="v359-mstep-btn" onclick="App.Mess.shiftMealDate(1)">›</button>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
-          <button type="button" class="btn btn-secondary btn-sm" style="padding:5px 4px;font-size:0.75rem;" onclick="App.Mess.openMonthlyGrid()">📊 মিল খাতা</button>
-          <button type="button" class="btn btn-secondary btn-sm" style="padding:5px 4px;font-size:0.75rem;" onclick="App.Mess.openMealOffModal()">🏠 অটো মিল-অফ</button>
-          <button type="button" class="btn ${isRamadan ? 'btn-primary' : 'btn-secondary'} btn-sm" style="padding:5px 4px;font-size:0.75rem;" onclick="App.Mess.toggleRamadanMode()">🌙 ${isRamadan ? 'রমজান ✓' : 'রমজান'}</button>
+        <!-- 3-Button Meal Tools Row (Zero raw emoji) -->
+        <div class="v359-tool3">
+          <button type="button" class="v359-t3-btn" onclick="App.Mess.openMonthlyGrid()">${SVG.grid}<span>${ML('মিল খাতা', 'Meal Grid')}</span></button>
+          <button type="button" class="v359-t3-btn" onclick="App.Mess.openMealOffModal()">${SVG.calendarOff}<span>${ML('অটো অফ', 'Meal Off')}</span></button>
+          <button type="button" class="v359-t3-btn${isRamadan ? ' is-on' : ''}" onclick="App.Mess.toggleRamadanMode()">${SVG.moon}<span>${isRamadan ? ML('রমজান ✓', 'Ramadan ✓') : ML('রমজান', 'Ramadan')}</span></button>
         </div>
 
-        <div class="card" style="padding:11px 12px;border-left:4px solid var(--primary);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong style="display:flex;align-items:center;gap:6px;font-size:0.9rem;">${SVG.menu} খাবারের মেনু (${U().formatRelativeDayBn(dateISO)})</strong>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="section-action" style="font-size:0.76rem;" onclick="App.Mess.openWeeklyRoutineModal()">রুটিন</button>
-              <button type="button" class="section-action" style="font-size:0.76rem;" onclick="App.Mess.openDailyMenuForm()">${savedMenu ? 'এডিট' : '+ লিখুন'}</button>
+        <!-- Executive Daily Menu Card -->
+        <div class="v359-menu-card">
+          <div class="v359-menu-head">
+            <strong style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;">${SVG.menu} ${ML('খাবারের মেনু', 'Daily Menu')} (${esc(U().formatRelativeDayBn(dateISO))})</strong>
+            <div style="display:inline-flex;gap:10px;">
+              <button type="button" class="v359-sec-act" onclick="App.Mess.openWeeklyRoutineModal()">${ML('রুটিন', 'Routine')}</button>
+              <button type="button" class="v359-sec-act" onclick="App.Mess.openDailyMenuForm()">${savedMenu ? ML('এডিট', 'Edit') : `+ ${ML('লিখুন', 'Add')}`}</button>
             </div>
           </div>
           ${hasAnyMenu ? `
-            <div style="display:flex;flex-direction:column;gap:5px;font-size:0.84rem;">
-              <div><span class="badge badge-warning">${isRamadan ? 'সেহরি' : 'সকাল'}</span> ${U().escapeHtml(activeMenu.breakfast || '—')}</div>
-              ${!isRamadan ? `<div><span class="badge badge-income">দুপুর</span> ${U().escapeHtml(activeMenu.lunch || '—')}</div>` : ''}
-              <div><span class="badge badge-primary">${isRamadan ? 'ইফতার' : 'রাত'}</span> ${U().escapeHtml(activeMenu.dinner || '—')}</div>
+            <div class="v359-menu-lines">
+              <div><span class="v359-mtag is-b">${isRamadan ? ML('সেহরি', 'Sehri') : ML('সকাল', 'Breakfast')}</span><span>${esc(activeMenu.breakfast || '—')}</span></div>
+              ${!isRamadan ? `<div><span class="v359-mtag is-l">${ML('দুপুর', 'Lunch')}</span><span>${esc(activeMenu.lunch || '—')}</span></div>` : ''}
+              <div><span class="v359-mtag is-d">${isRamadan ? ML('ইফতার', 'Iftar') : ML('রাত', 'Dinner')}</span><span>${esc(activeMenu.dinner || '—')}</span></div>
             </div>
-            <div style="display:flex;justify-content:space-between;margin-top:7px;padding-top:6px;border-top:1px solid var(--border);">
-              <button type="button" class="section-action" style="font-size:0.76rem;" onclick="App.Mess.openMenuHistoryModal()">মেনু ইতিহাস</button>
-              <button type="button" class="section-action" style="font-size:0.76rem;" onclick="App.Mess.shareDailyMenu()">${SVG.share} মেনু পাঠান</button>
+            <div class="v359-menu-foot">
+              <button type="button" class="v359-sec-act" onclick="App.Mess.openMenuHistoryModal()">${ML('মেনু ইতিহাস', 'History')}</button>
+              <button type="button" class="v359-sec-act" onclick="App.Mess.shareDailyMenu()">${SVG.share} ${ML('মেনু পাঠান', 'Share Menu')}</button>
             </div>
-          ` : `<button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openDailyMenuForm()">+ আজকের মেনু লিখুন</button>`}
+          ` : `<button type="button" class="btn btn-secondary btn-sm btn-block" onclick="App.Mess.openDailyMenuForm()">+ ${ML('আজকের মেনু লিখুন', 'Add Today Menu')}</button>`}
         </div>
 
         ${activeMembers.length ? `
-          <div class="chip-bar" style="margin-bottom:6px;">
-            <button type="button" class="chip active" onclick="App.Mess.copyYesterdayMeals()">📋 গতকালের মিল কপি</button>
-            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0, 1, 1)">সবার ২ মিল</button>
-            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0.5, 1, 1)">সবার ২.৫</button>
-            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(1, 1, 1)">সবার ৩ মিল</button>
-            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0, 0, 0)">সবার ০</button>
+          <!-- Scrollable Bulk Meal Strip (Zero Clipping!) -->
+          <div class="chip-bar v359-bulk-meals">
+            <button type="button" class="chip active" onclick="App.Mess.copyYesterdayMeals()">${SVG.copy} ${ML('গতকালের কপি', 'Copy Yesterday')}</button>
+            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0, 1, 1)">${ML('সবার ২ মিল', 'All 2')}</button>
+            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0.5, 1, 1)">${ML('সবার ২.৫', 'All 2.5')}</button>
+            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(1, 1, 1)">${ML('সবার ৩ মিল', 'All 3')}</button>
+            <button type="button" class="chip" onclick="App.Mess.bulkSetMeals(0, 0, 0)">${ML('সবার ০', 'All 0')}</button>
           </div>
-          ${activeMembers.map((m) => {
-            const rec = this.getMealRecord(m.id, dateISO);
-            const isOff = isMemberOffOnDate(m.id, dateISO);
-            return `
-              <div class="card" style="padding:10px 12px;margin-bottom:8px;${isOff ? 'opacity:0.7;border-style:dashed;' : ''}">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-                  <strong>${U().escapeHtml(m.name)} ${isOff ? '<span class="badge badge-warning" style="font-size:0.65rem;">🏠 ছুটিতে</span>' : ''}</strong>
-                  <span class="badge badge-primary">মোট: ${fmtMeal(rec.total)}</span>
+
+          <div class="v359-meal-list">
+            ${activeMembers.map((m) => {
+              const rec = this.getMealRecord(m.id, dateISO);
+              const isOff = isMemberOffOnDate(m.id, dateISO);
+              const st = statById.get(m.id);
+              const monMeals = st ? st.meals : 0;
+              const safeMid = esc(m.id);
+              return `
+                <div class="v359-meal-card${isOff ? ' is-off' : ''}">
+                  <div class="v359-ml-top">
+                    <div style="min-width:0;">
+                      <strong class="v359-ml-name">${esc(m.name)} ${isOff ? `<span class="v359-off-tag">${ML('ছুটিতে', 'On Leave')}</span>` : ''}</strong>
+                      <div class="v359-ml-sub">${ML('মাসে:', 'Month:')} <b>${esc(fmtMeal(monMeals))}</b>${calc && calc.mealRate > 0 ? ` · ~${esc(money(round2(monMeals * calc.mealRate)))}` : ''}</div>
+                    </div>
+                    <div style="display:inline-flex;align-items:center;gap:6px;">
+                      ${rec.total > 0 ? `<button type="button" class="v359-ml-zero" onclick="App.Mess.clearMemberDayMeal('${safeMid}')" title="${ML('০ করুন', 'Set 0')}">0</button>` : ''}
+                      <span class="v359-ml-tot">${ML('আজ:', 'Day:')} ${esc(fmtMeal(rec.total))}</span>
+                    </div>
+                  </div>
+                  <div class="v359-slot-grid${isRamadan ? ' is-ram' : ''}">
+                    <button type="button" class="v359-slot-btn${rec.breakfast > 0 ? ' is-on' : ''}" onclick="App.Mess.cycleMealSlot('${safeMid}', 'breakfast')"><span>${isRamadan ? ML('সেহরি', 'Sehri') : ML('সকাল', 'Bfast')}</span><strong>${esc(fmtMeal(rec.breakfast))}</strong></button>
+                    ${!isRamadan ? `<button type="button" class="v359-slot-btn${rec.lunch > 0 ? ' is-on' : ''}" onclick="App.Mess.cycleMealSlot('${safeMid}', 'lunch')"><span>${ML('দুপুর', 'Lunch')}</span><strong>${esc(fmtMeal(rec.lunch))}</strong></button>` : ''}
+                    <button type="button" class="v359-slot-btn${rec.dinner > 0 ? ' is-on' : ''}" onclick="App.Mess.cycleMealSlot('${safeMid}', 'dinner')"><span>${isRamadan ? ML('ইফতার', 'Iftar') : ML('রাত', 'Dinner')}</span><strong>${esc(fmtMeal(rec.dinner))}</strong></button>
+                    <button type="button" class="v359-slot-btn is-guest${rec.guest > 0 ? ' is-on' : ''}" onclick="App.Mess.cycleMealSlot('${safeMid}', 'guest')"><span>${ML('গেস্ট', 'Guest')}</span><strong>${esc(fmtMeal(rec.guest))}</strong></button>
+                  </div>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(${isRamadan ? 3 : 4},1fr);gap:6px;">
-                  <button type="button" class="btn btn-sm ${rec.breakfast > 0 ? 'btn-primary' : 'btn-secondary'}" style="padding:4px;font-size:0.76rem;flex-direction:column;min-height:40px;" onclick="App.Mess.cycleMealSlot('${m.id}', 'breakfast')"><span>${isRamadan ? 'সেহরি' : 'সকাল'}</span><strong>${fmtMeal(rec.breakfast)}</strong></button>
-                  ${!isRamadan ? `<button type="button" class="btn btn-sm ${rec.lunch > 0 ? 'btn-primary' : 'btn-secondary'}" style="padding:4px;font-size:0.76rem;flex-direction:column;min-height:40px;" onclick="App.Mess.cycleMealSlot('${m.id}', 'lunch')"><span>দুপুর</span><strong>${fmtMeal(rec.lunch)}</strong></button>` : ''}
-                  <button type="button" class="btn btn-sm ${rec.dinner > 0 ? 'btn-primary' : 'btn-secondary'}" style="padding:4px;font-size:0.76rem;flex-direction:column;min-height:40px;" onclick="App.Mess.cycleMealSlot('${m.id}', 'dinner')"><span>${isRamadan ? 'ইফতার' : 'রাত'}</span><strong>${fmtMeal(rec.dinner)}</strong></button>
-                  <button type="button" class="btn btn-sm ${rec.guest > 0 ? 'btn-danger' : 'btn-secondary'}" style="padding:4px;font-size:0.76rem;flex-direction:column;min-height:40px;" onclick="App.Mess.cycleMealSlot('${m.id}', 'guest')"><span>গেস্ট</span><strong>${fmtMeal(rec.guest)}</strong></button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        ` : '<div class="empty-state"><div class="empty-state-text">মিল লিখতে প্রথমে সদস্য যোগ করুন।</div></div>'}
+              `;
+            }).join('')}
+          </div>
+        ` : `<div class="v356-empty-card"><div class="v356-empty-title">${ML('মিল লিখতে প্রথমে সদস্য যোগ করুন', 'Add members first to log meals')}</div></div>`}
       `;
+    },
+
+    async clearMemberDayMeal(memberId) {
+      if (!guardUnlocked()) return;
+      U().haptic(8);
+      const rec = { ...this.getMealRecord(memberId, mState.mealDate), messId: mState.activeMessId };
+      rec.breakfast = 0; rec.lunch = 0; rec.dinner = 0; rec.guest = 0; rec.total = 0;
+      await DB().put('messMeals', rec);
+      const idx = mState.meals.findIndex((x) => x.id === rec.id);
+      if (idx >= 0) mState.meals[idx] = rec; else mState.meals.push(rec);
+      this.render(true);
     },
 
     async copyYesterdayMeals() {
@@ -1046,29 +1364,126 @@ window.App = window.App || {};
       this.render(false);
     },
 
-    openMonthlyGrid() {
+    openMonthlyGrid(preserveScroll = false) {
       const ym = mState.monthKey;
       const [y, mo] = ym.split('-').map(Number);
       const days = new Date(y, mo, 0).getDate();
       const members = mState.members.filter((m) => m.active !== false);
+      const calc = this.calculateMonth(ym);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const locked = isMonthLocked(ym);
+
+      const prevWrap = document.getElementById('v360-matrix-scroll');
+      const prevLeft = preserveScroll && prevWrap ? prevWrap.scrollLeft : 0;
+      const prevTop = preserveScroll && prevWrap ? prevWrap.scrollTop : 0;
+
+      const memTotals = new Map();
+      members.forEach((m) => memTotals.set(m.id, 0));
+
       let rows = '';
       for (let d = 1; d <= days; d++) {
         const iso = `${ym}-${String(d).padStart(2, '0')}`;
+        const wd = getWeekdayIndex(iso);
+        const wLbl = isMessEn() ? EN_WEEKDAYS_SHORT[wd] : BN_WEEKDAYS_SHORT[wd];
+        const isToday = iso === U().todayISO();
+        let daySum = 0;
+
         const cells = members.map((m) => {
-          const t = this.getMealRecord(m.id, iso).total;
-          return `<td style="padding:4px;text-align:center;border:1px solid var(--border);">${t > 0 ? fmtMeal(t) : '·'}</td>`;
+          const rec = this.getMealRecord(m.id, iso);
+          const t = U().safeNum(rec.total);
+          const g = U().safeNum(rec.guest);
+          daySum = round2(daySum + t);
+          memTotals.set(m.id, round2((memTotals.get(m.id) || 0) + t));
+          const isOff = isMemberOffOnDate(m.id, iso);
+          const cls = t > 0 ? 'has-meal' : (isOff ? 'is-off' : '');
+          const cellTxt = t > 0 ? `${esc(fmtMeal(t))}${g > 0 ? '<sup class="v360-mx-g">G</sup>' : ''}` : (isOff ? 'Off' : '·');
+          return `<td><button type="button" class="v360-mx-cell ${cls}" onclick="App.Mess.cycleMatrixCell('${esc(m.id)}','${iso}')" title="${esc(m.name)} · ${iso}">${cellTxt}</button></td>`;
         }).join('');
-        rows += `<tr><td style="padding:4px;font-weight:700;border:1px solid var(--border);">${U().toDigits(d)}</td>${cells}</tr>`;
+
+        rows += `
+          <tr class="${isToday ? 'is-today-row' : ''}">
+            <th class="v360-mx-sticky-col">
+              <button type="button" class="v360-mx-day-btn" onclick="App.Mess.setMealDate('${iso}');App.Mess.setTab('meals');">
+                <strong>${U().toDigits(d)}</strong><span>${esc(wLbl)}</span>
+              </button>
+            </th>
+            ${cells}
+            <td class="v360-mx-day-tot">${daySum > 0 ? esc(fmtMeal(daySum)) : '·'}</td>
+          </tr>
+        `;
       }
-      U().openModal(`${U().formatMonthBn(ym)} — ক্লাসিক মিল খাতা`, `
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:10px;" onclick="App.Mess.open('meals')">‹ মিল ট্যাবে ফিরুন</button>
-        <div style="overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.76rem;">
-            <thead><tr style="background:var(--surface-2);"><th style="padding:5px;border:1px solid var(--border);">তারিখ</th>${members.map((m) => `<th style="padding:5px;border:1px solid var(--border);">${U().escapeHtml(m.name.slice(0, 7))}</th>`).join('')}</tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
+
+      const footCells = members.map((m) => `<td class="v360-mx-foot-val">${esc(fmtMeal(memTotals.get(m.id) || 0))}</td>`).join('');
+
+      U().openModal(`${formatMessMonthLabel(ym)} — ${ML('ইন্টারেক্টিভ মিল ম্যাট্রিক্স', 'Interactive Meal Matrix')}`, `
+        <div class="v360-mx-shell no-translate">
+          <div class="v360-mx-top">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.open('meals')">‹ ${ML('মিল ট্যাবে ফিরুন', 'Back')}</button>
+            <div class="v360-mx-live">
+              <span>${ML('মিল:', 'Meals:')} <strong>${esc(fmtMeal(calc.totalMeals))}</strong></span>
+              <span>${ML('রেট:', 'Rate:')} <strong>${esc(money(calc.mealRate))}</strong></span>
+            </div>
+          </div>
+
+          <div class="v360-mx-hint">
+            ${locked
+              ? ML('🔒 মাসটি লক করা আছে (শুধু দেখার জন্য)', '🔒 Month is locked (read-only)')
+              : ML('💡 যেকোনো ঘরে ট্যাপ করলেই মিল বদলাবে (0 → 1 → 2 → 2.5 → 3) ও রেট লাইভ আপডেট হবে। তারিখে ট্যাপ করলে ওই দিনের বিস্তারিত খুলবে।', '💡 Tap any cell to cycle meals (0 → 1 → 2 → 2.5 → 3) with live rate updates. Tap a date to open detailed slots.')}
+          </div>
+
+          ${members.length ? `
+            <div id="v360-matrix-scroll" class="v360-mx-scroll">
+              <table class="v360-mx-table">
+                <thead>
+                  <tr>
+                    <th class="v360-mx-sticky-col v360-mx-corner">${ML('তারিখ', 'Day')}</th>
+                    ${members.map((m) => `<th><div class="v360-mx-mname">${esc(m.name.slice(0, 8))}</div><div class="v360-mx-mtot">${esc(fmtMeal(memTotals.get(m.id) || 0))}</div></th>`).join('')}
+                    <th>${ML('মোট', 'Sum')}</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+                <tfoot>
+                  <tr>
+                    <th class="v360-mx-sticky-col">${ML('মোট', 'Total')}</th>
+                    ${footCells}
+                    <td class="v360-mx-foot-val">${esc(fmtMeal(calc.totalMeals))}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          ` : `<div class="v356-empty-card"><div class="v356-empty-title">${ML('কোনো সক্রিয় সদস্য নেই', 'No active members')}</div></div>`}
         </div>
       `);
+
+      const freshWrap = document.getElementById('v360-matrix-scroll');
+      if (freshWrap && preserveScroll) {
+        freshWrap.scrollLeft = prevLeft;
+        freshWrap.scrollTop = prevTop;
+      }
+    },
+
+    async cycleMatrixCell(memberId, dateISO) {
+      if (!guardUnlocked(dateISO.slice(0, 7))) return;
+      U().haptic(9);
+      const rec = { ...this.getMealRecord(memberId, dateISO), messId: mState.activeMessId };
+      const guest = U().safeNum(rec.guest);
+      const curReg = round2(U().safeNum(rec.breakfast) + U().safeNum(rec.lunch) + U().safeNum(rec.dinner));
+      const presets = mState.config.ramadanMode
+        ? [[0, 0, 0], [0, 0, 1], [1, 0, 1], [1, 0, 2]]
+        : [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0.5, 1, 1], [1, 1, 1]];
+      const totals = presets.map((p) => round2(p[0] + p[1] + p[2]));
+      let nextIdx = totals.findIndex((t) => t > curReg + 0.05);
+      if (nextIdx < 0) nextIdx = 0;
+      const [b, l, d] = presets[nextIdx];
+      rec.breakfast = b;
+      rec.lunch = l;
+      rec.dinner = d;
+      rec.guest = guest;
+      rec.total = round2(b + l + d + guest);
+      await DB().put('messMeals', rec);
+      const idx = mState.meals.findIndex((x) => x.id === rec.id);
+      if (idx >= 0) mState.meals[idx] = rec; else mState.meals.push(rec);
+      this.openMonthlyGrid(true);
     },
 
     async cycleMealSlot(memberId, slot) {
@@ -1087,6 +1502,7 @@ window.App = window.App || {};
     async bulkSetMeals(b, l, d) {
       if (!guardUnlocked()) return;
       const activeMembers = mState.members.filter((m) => m.active !== false);
+      const prevSnap = activeMembers.map((m) => ({ ...this.getMealRecord(m.id, mState.mealDate), messId: mState.activeMessId }));
       for (const m of activeMembers) {
         const isOff = isMemberOffOnDate(m.id, mState.mealDate);
         const rec = { ...this.getMealRecord(m.id, mState.mealDate), messId: mState.activeMessId };
@@ -1100,8 +1516,18 @@ window.App = window.App || {};
         const idx = mState.meals.findIndex((x) => x.id === rec.id);
         if (idx >= 0) mState.meals[idx] = rec; else mState.meals.push(rec);
       }
-      U().toast('সবার মিল আপডেট হয়েছে (ছুটিতে থাকা সদস্য বাদে)');
+      U().haptic(12);
       this.render(true);
+      U().toast(ML('সবার মিল আপডেট হয়েছে', 'Updated meals for all active members'), async () => {
+        for (const p of prevSnap) {
+          await DB().put('messMeals', p);
+          const idx = mState.meals.findIndex((x) => x.id === p.id);
+          if (idx >= 0) mState.meals[idx] = p; else mState.meals.push(p);
+        }
+        U().haptic(10);
+        this.render(true);
+        U().toast(ML('আগের মিল ফেরত আনা হয়েছে', 'Previous meals restored'));
+      });
     },
 
     openDailyMenuForm() {
@@ -1166,100 +1592,130 @@ window.App = window.App || {};
     /* =======================================================
        TAB 3: BAZAR & ALL EXPENSES (3 TYPES + FARE + CREDIT + PNG)
        ======================================================= */
-    _renderBazarTab(calc) {
-      const filtered = calc.monthBazar.filter((b) => {
+    _getFilteredBazar(calc) {
+      const q = String(mState.bazarSearch || '').trim().toLowerCase();
+      return calc.monthBazar.filter((b) => {
         const tp = b.expenseType || 'meal';
         if (mState.bazarFilter === 'meal' && tp !== 'meal') return false;
         if (mState.bazarFilter === 'common' && tp !== 'common') return false;
         if (mState.bazarFilter === 'specific' && tp !== 'specific') return false;
         if (mState.bazarFilter === 'credit' && !(b.isCredit && !b.creditPaid)) return false;
         if (mState.bazarBuyerFilter && b.buyerId !== mState.bazarBuyerFilter) return false;
+        if (q) {
+          const itemStr = Array.isArray(b.items) ? b.items.map((it) => it.name || '').join(' ') : '';
+          const hay = `${b.buyerName || ''} ${b.note || ''} ${itemStr} ${b.amount || ''} ${b.date || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
+    },
+
+    _renderBazarItemsHtml(calc) {
+      const filtered = this._getFilteredBazar(calc);
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      if (!filtered.length) {
+        return `
+          <div class="v356-empty-card" style="padding:24px 14px;">
+            <div class="v356-empty-title">${ML('কোনো বাজার বা খরচ নেই', 'No bazar or expense entries')}</div>
+            <div class="v356-empty-sub">${ML('ওপরের "+ বাজার / খরচ" বাটনে চাপ দিয়ে নতুন এন্ট্রি লিখুন।', 'Tap "+ Add Bazar" above to record an entry.')}</div>
+          </div>
+        `;
+      }
+      return filtered.map((b) => {
+        const tp = b.expenseType || 'meal';
+        const badgeCls = tp === 'common' ? 'badge-warning' : tp === 'specific' ? 'badge-primary' : 'badge-income';
+        const isUnpaid = Boolean(b.isCredit && !b.creditPaid);
+        const fare = round2(b.fare || 0);
+        const safeId = esc(b.id);
+        return `
+          <div class="v359-bz-card${isUnpaid ? ' is-credit' : ''}">
+            <div class="v359-bz-top">
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <strong>${esc(U().formatDateBn(b.date))}</strong>
+                  <span class="badge ${badgeCls}" style="font-size:0.64rem;">${esc(expTypeLabel(tp))}</span>
+                  ${isUnpaid ? `<span class="badge badge-expense" style="font-size:0.64rem;">${ML('দোকান বাকি', 'Shop Due')}</span>` : (b.isCredit ? `<span class="badge badge-income" style="font-size:0.64rem;">${ML('বাকি শোধ ✓', 'Credit Paid ✓')}</span>` : '')}
+                </div>
+                <div class="v359-mc-sub">${ML('বাজারকারী:', 'Buyer:')} ${esc(b.buyerName || ML('ম্যানেজার', 'Manager'))}${b.note ? ' · ' + esc(b.note) : ''}</div>
+              </div>
+              <strong class="v359-bz-amt">${esc(money(b.amount))}</strong>
+            </div>
+
+            ${(Array.isArray(b.items) && b.items.length) || fare > 0 ? `
+              <div class="v359-bz-items">
+                ${(b.items || []).map((it) => {
+                  const iName = String(it.name || '').trim() || ML('বিবিধ খরচ', 'Misc');
+                  return `<div><span>${esc(iName)}${it.qty ? ' (' + esc(it.qty) + ')' : ''}</span><strong>${esc(money(it.price))}</strong></div>`;
+                }).join('')}
+                ${fare > 0 ? `<div class="v359-bz-fare"><span>${ML('যাতায়াত / ভাড়া', 'Transport Fare')} (${b.fareType === 'common' ? ML('কমন', 'Common') : ML('বাজার', 'Bazar')})</span><strong>${esc(money(fare))}</strong></div>` : ''}
+              </div>
+            ` : ''}
+
+            ${b.receiptImage ? `<img src="${b.receiptImage}" alt="Receipt" style="width:100%;max-height:130px;object-fit:cover;border-radius:10px;margin:4px 0;border:1px solid var(--border);" />` : ''}
+
+            <div class="v359-mc-actions">
+              ${isUnpaid ? `<button type="button" class="v359-act-pill is-dep" onclick="App.Mess.markCreditPaid('${safeId}')">✓ ${ML('বাকি শোধ', 'Pay Due')}</button>` : ''}
+              <button type="button" class="v359-act-pill" onclick="App.MessPro ? App.MessPro.openBazarMemoCard('${safeId}') : App.Utils.toast('MessPro unavailable')">${SVG.image} ${ML('মেমো', 'Memo')}</button>
+              <button type="button" class="v359-act-pill" onclick="App.Mess.shareBazarEntry('${safeId}')">${SVG.share}</button>
+              <button type="button" class="v359-act-pill" onclick="App.Mess.openBazarForm('${safeId}')">${ML('এডিট', 'Edit')}</button>
+              <button type="button" class="v359-act-pill is-del" onclick="App.Mess.deleteBazar('${safeId}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    },
+
+    _renderBazarTab(calc) {
+      const filtered = this._getFilteredBazar(calc);
       const filteredSum = round2(filtered.reduce((s, b) => s + U().safeNum(b.amount), 0));
+      const esc = (s) => U().escapeHtml(String(s || ''));
 
       return `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openBazarForm()">+ বাজার / খরচ যোগ</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openFixedBillForm()">${(S().settings && S().settings.appLang === 'en') ? '+ Fixed Bills (WiFi/Elec)' : '+ ফিক্সড বিল (ওয়াইফাই/বিদ্যুৎ)'}</button>
-        </div>
-        <div style="margin-bottom:10px;">
-          <button type="button" class="btn btn-secondary btn-sm btn-block" onclick="App.Mess.openDutyRosterModal()">বাজার ডিউটি রোস্টার</button>
+        <div class="v359-act2">
+          <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openBazarForm()">+ ${ML('বাজার / খরচ', 'Add Bazar')}</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openFixedBillForm()">+ ${ML('ফিক্সড বিল', 'Fixed Bill')}</button>
         </div>
 
-        <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;padding:10px 8px;margin-bottom:8px;">
-          <div><div class="setting-sub">মিল বাজার</div><strong style="color:var(--expense);font-size:0.9rem;">${money(calc.totalBazar)}</strong></div>
-          <div><div class="setting-sub">অন্যান্য/কমন</div><strong style="color:var(--warning);font-size:0.9rem;">${money(round2(calc.totalCommonExpense + calc.totalSpecificExpense))}</strong></div>
-          <div><div class="setting-sub">সর্বমোট (${U().toDigits(calc.monthBazar.length)})</div><strong style="font-size:0.9rem;">${money(calc.totalAllBazar)}</strong></div>
+        <div class="v360-ultra-strip" style="margin-bottom:9px;">
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openShoppingChecklistModal()">${SVG.grid}<span>${ML('বাজার লিস্ট', 'Shop List')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openPriceInflationRadar()">${SVG.spark}<span>${ML('দর রাডার', 'Price Radar')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="App.Mess.openDutyRosterModal()">${SVG.copy}<span>${ML('রোস্টার', 'Roster')}</span></button>
+          <button type="button" class="v360-us-btn" onclick="if(App.MessPro)App.MessPro.openExpenseAnalytics()">${SVG.chart}<span>${ML('গ্রাফ', 'Analytics')}</span></button>
         </div>
 
-        <div class="chip-bar" style="margin-bottom:6px;">
+        <div class="v356-sum-grid" style="margin-bottom:9px;">
+          <div class="v356-sum-tile is-exp"><span class="v356-st-lbl">${ML('মিল বাজার', 'Meal Bazar')}</span><strong class="v356-st-val">${esc(money(calc.totalBazar))}</strong></div>
+          <div class="v356-sum-tile is-net"><span class="v356-st-lbl">${ML('অন্যান্য/কমন', 'Common')}</span><strong class="v356-st-val">${esc(money(round2(calc.totalCommonExpense + calc.totalSpecificExpense)))}</strong></div>
+          <div class="v356-sum-tile is-net"><span class="v356-st-lbl">${ML(`সর্বমোট (${calc.monthBazar.length})`, `Total (${calc.monthBazar.length})`)}</span><strong class="v356-st-val">${esc(money(calc.totalAllBazar))}</strong></div>
+        </div>
+
+        <!-- Inline Bazar Search & Buyer Filter -->
+        <div class="v359-bz-search-row">
+          <div class="v355-rec-search-pill" style="height:38px;">
+            ${SVG.search}
+            <input type="search" id="v359-bz-search" class="v355-rec-search-inp" autocomplete="off" placeholder="${ML('চাল, ডাল, নোট খুঁজুন...', 'Search item or buyer...')}" value="${esc(mState.bazarSearch || '')}" />
+          </div>
+          ${mState.members.length ? `
+            <select class="form-control v359-buyer-sel" onchange="App.Mess.setBazarBuyerFilter(this.value)">
+              <option value="">${ML('সবাই', 'All')} (${esc(money(filteredSum))})</option>
+              ${mState.members.map((m) => `<option value="${esc(m.id)}" ${mState.bazarBuyerFilter === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+            </select>
+          ` : ''}
+        </div>
+
+        <div class="chip-bar" style="margin-bottom:8px;">
           ${[
-            ['all', 'সব'],
-            ['meal', 'মিল বাজার'],
-            ['common', 'অন্যান্য'],
-            ['specific', 'নির্দিষ্ট'],
-            ['credit', `${(S().settings && S().settings.appLang === 'en') ? 'Due' : 'দোকান বাকি'} (${U().toDigits(calc.monthBazar.filter((x) => x.isCredit && !x.creditPaid).length)})`]
+            ['all', ML('সব', 'All')],
+            ['meal', ML('মিল বাজার', 'Meal')],
+            ['common', ML('অন্যান্য', 'Common')],
+            ['specific', ML('নির্দিষ্ট', 'Special')],
+            ['credit', `${ML('দোকান বাকি', 'Due')} (${U().toDigits(calc.monthBazar.filter((x) => x.isCredit && !x.creditPaid).length)})`]
           ].map(([k, lbl]) => `<button type="button" class="chip ${mState.bazarFilter === k ? 'active' : ''}" onclick="App.Mess.setBazarFilter('${k}')">${lbl}</button>`).join('')}
         </div>
 
-        ${mState.members.length ? `
-          <div style="margin-bottom:8px;">
-            <select class="form-control" style="min-height:34px;padding:3px 8px;font-size:0.8rem;" onchange="App.Mess.setBazarBuyerFilter(this.value)">
-              <option value="">সব বাজারকারী (${money(filteredSum)})</option>
-              ${mState.members.map((m) => `<option value="${m.id}" ${mState.bazarBuyerFilter === m.id ? 'selected' : ''}>${U().escapeHtml(m.name)}</option>`).join('')}
-            </select>
-          </div>
-        ` : ''}
-
-        ${filtered.map((b) => {
-          const tp = b.expenseType || 'meal';
-          const badgeCls = tp === 'common' ? 'badge-warning' : tp === 'specific' ? 'badge-primary' : 'badge-income';
-          const isUnpaid = Boolean(b.isCredit && !b.creditPaid);
-          const fare = round2(b.fare || 0);
-          return `
-            <div class="card" style="padding:11px 12px;${isUnpaid ? 'border-color:var(--warning);' : ''}">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-                <div>
-                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                    <strong>${U().formatDateBn(b.date)}</strong>
-                    <span class="badge ${badgeCls}" style="font-size:0.65rem;">${expTypeLabel(tp)}</span>
-                    ${isUnpaid ? '<span class="badge badge-expense" style="font-size:0.65rem;">দোকান বাকি</span>' : (b.isCredit ? '<span class="badge badge-income" style="font-size:0.65rem;">বাকি শোধ ✓</span>' : '')}
-                  </div>
-                  <div class="setting-sub">বাজারকারী: ${U().escapeHtml(b.buyerName || 'ম্যানেজার')}${b.note ? ' • ' + U().escapeHtml(b.note) : ''}</div>
-                </div>
-                <strong style="color:var(--expense);flex-shrink:0;">${money(b.amount)}</strong>
-              </div>
-
-              ${(Array.isArray(b.items) && b.items.length) || fare > 0 ? `
-                <div style="background:var(--surface-2);border-radius:8px;padding:6px 8px;margin:7px 0;font-size:0.8rem;">
-                  ${(b.items || []).map((it) => {
-                    const iName = String(it.name || '').trim() || 'বিবিধ খরচ';
-                    return `<div style="display:flex;justify-content:space-between;gap:6px;padding:1px 0;">
-                      <span>${U().escapeHtml(iName)}${it.qty ? ' (' + U().escapeHtml(it.qty) + ')' : ''}</span>
-                      <strong>${money(it.price)}</strong>
-                    </div>`;
-                  }).join('')}
-                  ${fare > 0 ? `<div style="display:flex;justify-content:space-between;gap:6px;padding-top:3px;margin-top:3px;border-top:1px dashed var(--border);color:var(--primary);"><span>🛺 যাতায়াত / ভাড়া (${b.fareType === 'common' ? 'কমন' : 'বাজার'})</span><strong>${money(fare)}</strong></div>` : ''}
-                </div>
-              ` : ''}
-
-              ${b.receiptImage ? `<img src="${b.receiptImage}" alt="মেমো" style="width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin:4px 0;border:1px solid var(--border);" />` : ''}
-
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap;">
-                <div>
-                  ${isUnpaid ? `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 9px;min-height:26px;font-size:0.74rem;" onclick="App.Mess.markCreditPaid('${b.id}')">বাকি শোধ ✓</button>` : ''}
-                </div>
-                <div style="display:flex;gap:5px;">
-                  <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;min-height:26px;font-size:0.74rem;" onclick="App.MessPro ? App.MessPro.openBazarMemoCard('${b.id}') : App.Utils.toast('ধাপ ২-এ প্রো মডিউল যুক্ত হবে')">${SVG.image} ছবি</button>
-                  <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;min-height:26px;" onclick="App.Mess.shareBazarEntry('${b.id}')">${SVG.share}</button>
-                  <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;min-height:26px;font-size:0.74rem;" onclick="App.Mess.openBazarForm('${b.id}')">এডিট</button>
-                  <button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;min-height:26px;" onclick="App.Mess.deleteBazar('${b.id}')">✕</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('') || '<div class="empty-state"><div class="empty-state-text">এই ফিল্টারে কোনো বাজার বা খরচ নেই।</div></div>'}
+        <div id="v359-bz-list" class="v359-mem-list">
+          ${this._renderBazarItemsHtml(calc)}
+        </div>
       `;
     },
 
@@ -1275,7 +1731,7 @@ window.App = window.App || {};
       this.render(true);
     },
 
-    openBazarForm(bazarId = null) {
+    openBazarForm(bazarId = null, prefillItems = null, clearChecklistIds = null) {
       if (!guardUnlocked()) return;
       const existing = bazarId ? mState.bazar.find((b) => b.id === bazarId) : null;
       const activeMembers = mState.members.filter((m) => m.active !== false);
@@ -1284,7 +1740,9 @@ window.App = window.App || {};
       let pendingReceipt = (existing && existing.receiptImage) || '';
       let items = existing && Array.isArray(existing.items) && existing.items.length
         ? existing.items.map((x) => ({ ...x }))
-        : [{ name: '', qty: '', price: '' }];
+        : (Array.isArray(prefillItems) && prefillItems.length
+          ? prefillItems.map((x) => ({ name: String(x.name || ''), qty: String(x.qty || ''), price: U().safeNum(x.price) || '' }))
+          : [{ name: '', qty: '', price: '' }]);
 
       const recalcTotal = () => {
         const itemsSum = round2(items.reduce((a, r) => a + U().safeNum(r.price), 0));
@@ -1415,6 +1873,7 @@ window.App = window.App || {};
       `);
       renderQuickChips();
       renderRows();
+      if (Array.isArray(prefillItems) && prefillItems.length) recalcTotal();
 
       const fareEl = document.getElementById('mbz-fare');
       if (fareEl) fareEl.oninput = recalcTotal;
@@ -1497,6 +1956,11 @@ window.App = window.App || {};
           });
         }
         U().haptic(14);
+        if (Array.isArray(clearChecklistIds) && clearChecklistIds.length && Array.isArray(mState.extras.shoppingChecklist)) {
+          const rmSet = new Set(clearChecklistIds);
+          mState.extras.shoppingChecklist = mState.extras.shoppingChecklist.filter((x) => !rmSet.has(x.id));
+          await this.saveExtras();
+        }
         U().toast('খরচ সেভ হয়েছে');
         this.open('bazar');
       };
@@ -1504,9 +1968,19 @@ window.App = window.App || {};
 
     async deleteBazar(id) {
       if (!guardUnlocked()) return;
-      if (!(await U().confirm('খরচ মুছবেন?', 'এই বাজার/খরচের রেকর্ড মুছে যাবে।'))) return;
+      const item = mState.bazar.find((x) => x.id === id);
+      if (!item) return;
+      if (!(await U().confirm(ML('খরচ মুছবেন?', 'Delete expense?'), ML('মুছার পর Undo দিয়ে ফিরিয়ে আনা যাবে।', 'You can restore it via Undo.')))) return;
+      const snap = { ...item };
       await DB().delete('messBazar', id);
-      this.open('bazar');
+      mState.bazar = mState.bazar.filter((x) => x.id !== id);
+      this.render(true);
+      U().toast(ML('বাজার এন্ট্রি মুছে ফেলা হয়েছে', 'Bazar entry deleted'), async () => {
+        await DB().put('messBazar', snap);
+        mState.bazar.unshift(snap);
+        this.render(true);
+        U().toast(ML('বাজার এন্ট্রি ফিরিয়ে আনা হয়েছে', 'Bazar entry restored'));
+      });
     },
 
     shareBazarEntry(id) {
@@ -1534,17 +2008,118 @@ window.App = window.App || {};
 
     openDutyRosterModal() {
       const members = mState.members.filter((m) => m.active !== false);
-      U().openModal('বাজার ডিউটি রোস্টার', `
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:10px;" onclick="App.Mess.open('bazar')">‹ ফিরুন</button>
-        <form id="duty-add-form" class="card" style="padding:10px;">
-          <div class="form-row" style="margin-bottom:8px;">
-            <input type="text" id="dt-day" class="form-control" placeholder="বার/তারিখ" required />
-            <select id="dt-mem" class="form-control">${members.map((m) => `<option value="${m.id}">${U().escapeHtml(m.name)}</option>`).join('')}</select>
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const defStart = mState.mealDate || U().todayISO();
+
+      U().openModal(ML('অটো বাজার ডিউটি রোস্টার', 'Auto Bazar Duty Roster'), `
+        <div class="no-translate" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.open('bazar')">‹ ${ML('ফিরুন', 'Back')}</button>
+            <div style="display:inline-flex;gap:6px;">
+              ${mState.dutyRoster.length ? `<button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.shareDutyRoster()">${SVG.share} ${ML('গ্রুপে পাঠান', 'Share')}</button>` : ''}
+              ${mState.dutyRoster.length ? `<button type="button" class="btn btn-danger btn-sm" onclick="App.Mess.clearDutyRoster()">${ML('সব মুছুন', 'Clear')}</button>` : ''}
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm btn-block">+ ডিউটি যোগ</button>
-        </form>
-        ${mState.dutyRoster.map((d) => `<div class="tx-item" style="padding:8px 10px;"><div class="tx-info"><div class="tx-title">${U().escapeHtml(d.dayLabel)}</div><div class="tx-meta">${U().escapeHtml((mState.members.find((m) => m.id === d.memberId) || {}).name || '')}</div></div><button type="button" class="btn btn-danger btn-sm" onclick="App.Mess.deleteDuty('${d.id}')">✕</button></div>`).join('')}
+
+          <!-- 1-Tap Auto Fair Rotation Generator (Automatically Skips Members on Leave!) -->
+          <div class="v360-gen-card">
+            <div style="font-weight:700;font-size:0.84rem;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+              ${SVG.spark} <span>${ML('অটো ফেয়ার রোস্টার জেনারেটর (ছুটিতে থাকা সদস্য অটো বাদ)', 'Auto Fair Rotation Generator (Skips Leave)')}</span>
+            </div>
+            <div class="form-row" style="margin-bottom:7px;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${ML('শুরুর তারিখ', 'Start Date')}</label>
+                <input type="date" id="v360-dr-start" class="form-control" style="min-height:36px;" value="${esc(defStart)}" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${ML('কত দিন পরপর', 'Interval')}</label>
+                <select id="v360-dr-step" class="form-control" style="min-height:36px;">
+                  <option value="1">${ML('প্রতিদিন (১ দিন)', 'Daily (1d)')}</option>
+                  <option value="2" selected>${ML('১ দিন পরপর (২ দিন)', 'Every 2 Days')}</option>
+                  <option value="3">${ML('২ দিন পরপর (৩ দিন)', 'Every 3 Days')}</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${ML('মোট শিডিউল সংখ্যা', 'Slots to Generate')}</label>
+                <select id="v360-dr-cnt" class="form-control" style="min-height:36px;">
+                  <option value="7">${ML('৭টি ডিউটি', '7 Duties')}</option>
+                  <option value="10" selected>${ML('১০টি ডিউটি', '10 Duties')}</option>
+                  <option value="15">${ML('১৫টি ডিউটি', '15 Duties')}</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;display:flex;align-items:flex-end;">
+                <button type="button" id="v360-dr-gen-btn" class="btn btn-primary btn-sm btn-block" style="min-height:36px;">${ML('অটো তৈরি করুন', 'Auto Generate')}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual Single Add -->
+          <form id="duty-add-form" class="card" style="padding:10px;margin:0;">
+            <div class="form-row" style="margin-bottom:8px;">
+              <input type="text" id="dt-day" class="form-control" style="min-height:36px;" placeholder="${ML('বার/তারিখ', 'Day / Date')}" required />
+              <select id="dt-mem" class="form-control" style="min-height:36px;">${members.map((m) => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm btn-block">+ ${ML('ম্যানুয়াল ডিউটি যোগ', 'Add Single Duty')}</button>
+          </form>
+
+          <!-- Roster List -->
+          <div class="v359-mem-list">
+            ${mState.dutyRoster.map((d) => {
+              const mem = mState.members.find((m) => m.id === d.memberId);
+              return `
+                <div class="v359-simple-row">
+                  <span class="v359-avatar is-ok">${esc(((mem && mem.name) || 'M').slice(0, 1).toUpperCase())}</span>
+                  <div class="v359-mc-info">
+                    <div class="v359-mc-name"><span>${esc(d.dayLabel)}</span></div>
+                    <div class="v359-mc-sub">${esc((mem && mem.name) || ML('অজানা সদস্য', 'Unknown'))}</div>
+                  </div>
+                  <button type="button" class="v359-act-pill is-del" onclick="App.Mess.deleteDuty('${esc(d.id)}')">✕</button>
+                </div>
+              `;
+            }).join('') || `<div class="v356-empty-card" style="padding:20px 12px;"><div class="v356-empty-title">${ML('কোনো ডিউটি রোস্টার নেই', 'No duty schedule yet')}</div><div class="v356-empty-sub">${ML('ওপরের "অটো তৈরি করুন" বাটনে চাপলেই সবার মধ্যে সমানভাবে ভাগ হয়ে যাবে।', 'Tap "Auto Generate" above to assign fair turns automatically.')}</div></div>`}
+          </div>
+        </div>
       `);
+
+      const genBtn = document.getElementById('v360-dr-gen-btn');
+      if (genBtn) {
+        genBtn.onclick = async () => {
+          if (!members.length) { U().toast(ML('প্রথমে সক্রিয় সদস্য যোগ করুন', 'Add active members first')); return; }
+          const startISO = (document.getElementById('v360-dr-start') || {}).value || U().todayISO();
+          const step = Math.max(1, parseInt((document.getElementById('v360-dr-step') || {}).value, 10) || 2);
+          const count = Math.max(1, Math.min(31, parseInt((document.getElementById('v360-dr-cnt') || {}).value, 10) || 10));
+          const generated = [];
+          let rr = 0;
+          for (let k = 0; k < count; k += 1) {
+            const iso = shiftISO(startISO, k * step);
+            let chosen = null;
+            for (let tries = 0; tries < members.length; tries += 1) {
+              const cand = members[(rr + tries) % members.length];
+              if (!isMemberOffOnDate(cand.id, iso)) {
+                chosen = cand;
+                rr = (rr + tries + 1) % members.length;
+                break;
+              }
+            }
+            if (!chosen) {
+              chosen = members[rr % members.length];
+              rr = (rr + 1) % members.length;
+            }
+            const wd = getWeekdayIndex(iso);
+            const wdStr = isMessEn() ? EN_WEEKDAYS_SHORT[wd] : BN_WEEKDAYS[wd];
+            const datePart = isMessEn() ? iso.slice(5) : U().formatDateBn(iso);
+            generated.push({ id: U().uid('dt'), dayLabel: `${datePart} (${wdStr})`, dateISO: iso, memberId: chosen.id });
+          }
+          mState.dutyRoster = generated;
+          await DB().put('settings', { key: settingKey('messDutyRoster'), value: mState.dutyRoster });
+          U().haptic(12);
+          U().toast(ML(`${generated.length}টি ফেয়ার বাজার ডিউটি তৈরি হয়েছে!`, `Generated ${generated.length} fair duty turns!`));
+          this.openDutyRosterModal();
+        };
+      }
+
       document.getElementById('duty-add-form').onsubmit = async (e) => {
         e.preventDefault();
         mState.dutyRoster.push({ id: U().uid('dt'), dayLabel: document.getElementById('dt-day').value.trim(), memberId: document.getElementById('dt-mem').value });
@@ -1552,33 +2127,92 @@ window.App = window.App || {};
         this.openDutyRosterModal();
       };
     },
+
     async deleteDuty(id) {
       mState.dutyRoster = mState.dutyRoster.filter((d) => d.id !== id);
       await DB().put('settings', { key: settingKey('messDutyRoster'), value: mState.dutyRoster });
       this.openDutyRosterModal();
     },
 
+    async clearDutyRoster() {
+      const snap = mState.dutyRoster.slice();
+      if (!snap.length) return;
+      mState.dutyRoster = [];
+      await DB().put('settings', { key: settingKey('messDutyRoster'), value: [] });
+      this.openDutyRosterModal();
+      U().toast(ML('ডিউটি রোস্টার মুছে ফেলা হয়েছে', 'Duty roster cleared'), async () => {
+        mState.dutyRoster = snap;
+        await DB().put('settings', { key: settingKey('messDutyRoster'), value: snap });
+        this.openDutyRosterModal();
+        U().toast(ML('রোস্টার ফিরিয়ে আনা হয়েছে', 'Duty roster restored'));
+      });
+    },
+
+    shareDutyRoster() {
+      if (!mState.dutyRoster.length) return;
+      const lines = [
+        `🛒 *${mState.config.messName} — ${ML('বাজার ডিউটি রোস্টার', 'Bazar Duty Roster')}*`,
+        '',
+        ...mState.dutyRoster.map((d, i) => {
+          const nm = (mState.members.find((m) => m.id === d.memberId) || {}).name || '';
+          return `${i + 1}. ${d.dayLabel} ➔ *${nm}*`;
+        })
+      ];
+      shareText(lines.join('\n'));
+    },
+
     /* =======================================================
        TAB 4: DEPOSITS & FIXED BILLS (1-CLICK COPY PREV MONTH)
        ======================================================= */
     _renderAccountsTab(calc) {
+      const esc = (s) => U().escapeHtml(String(s || ''));
       return `
-        <div class="chip-bar" style="margin-bottom:8px;">
-          <button type="button" class="chip ${mState.accSubTab === 'deposits' ? 'active' : ''}" onclick="App.Mess.setAccSubTab('deposits')">${(S().settings && S().settings.appLang === 'en') ? 'Deposits' : 'জমা'} (${money(calc.totalDeposits)})</button>
-          <button type="button" class="chip ${mState.accSubTab === 'bills' ? 'active' : ''}" onclick="App.Mess.setAccSubTab('bills')">ফিক্সড বিল (${money(calc.totalFixedBills)})</button>
+        <div class="v359-sub-seg">
+          <button type="button" class="v359-sub-btn${mState.accSubTab === 'deposits' ? ' active' : ''}" onclick="App.Mess.setAccSubTab('deposits')">${ML('জমা', 'Deposits')} (${esc(money(calc.totalDeposits))})</button>
+          <button type="button" class="v359-sub-btn${mState.accSubTab === 'bills' ? ' active' : ''}" onclick="App.Mess.setAccSubTab('bills')">${ML('ফিক্সড বিল', 'Fixed Bills')} (${esc(money(calc.totalFixedBills))})</button>
         </div>
         ${mState.accSubTab === 'deposits' ? `
-          <button type="button" class="btn btn-primary btn-block" style="margin-bottom:10px;" onclick="App.Mess.openDepositForm()">+ সদস্যের টাকা জমা নিন</button>
-          ${calc.monthDeposits.map((d) => {
-            const mem = mState.members.find((m) => m.id === d.memberId);
-            return `<div class="tx-item" style="padding:9px 10px;"><div class="tx-info"><div class="tx-title">${U().escapeHtml(mem ? mem.name : 'সদস্য')}</div><div class="tx-meta">${U().formatDateBn(d.date)}${d.note ? ' • ' + U().escapeHtml(d.note) : ''}</div></div><div style="display:flex;align-items:center;gap:8px;"><span class="tx-amount income">${money(d.amount)}</span><button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px;min-height:26px;" onclick="App.Mess.deleteDeposit('${d.id}')">✕</button></div></div>`;
-          }).join('') || '<div class="empty-state"><div class="empty-state-text">কোনো জমা নেই।</div></div>'}
-        ` : `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openFixedBillForm()">+ ফিক্সড বিল যোগ</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.copyPrevMonthBills()">📋 আগের মাসের বিল</button>
+          <div class="v359-act2" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openDepositForm()">+ ${ML('টাকা জমা নিন', 'Add Deposit')}</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="U().closeModal();if(App.Finance&&App.Finance.openRecordsWithFilter){App.Finance.openRecordsWithFilter({search:'#মেস'});}">${ML('ব্যক্তিগত #মেস ↗', 'My #Mess ↗')}</button>
           </div>
-          ${calc.monthBills.map((f) => `<div class="tx-item" style="padding:9px 10px;"><div class="tx-info"><div class="tx-title">${U().escapeHtml(f.title)}</div><div class="tx-meta">${f.splitMode === 'custom' ? U().toDigits((f.memberIds || []).length) + ' জনের ভাগ' : 'সবার সমান ভাগ'}</div></div><div style="display:flex;align-items:center;gap:8px;"><span class="tx-amount expense">${money(f.amount)}</span><button type="button" class="btn btn-danger btn-sm" style="padding:3px 7px;min-height:26px;" onclick="App.Mess.deleteFixedBill('${f.id}')">✕</button></div></div>`).join('') || '<div class="empty-state"><div class="empty-state-text">কোনো ফিক্সড বিল নেই।</div></div>'}
+          <div class="v359-mem-list">
+            ${calc.monthDeposits.map((d) => {
+              const mem = mState.members.find((m) => m.id === d.memberId);
+              const safeId = esc(d.id);
+              return `
+                <div class="v359-simple-row">
+                  <span class="v359-avatar is-ok">${esc((mem && mem.name ? mem.name : 'M').slice(0, 1).toUpperCase())}</span>
+                  <div class="v359-mc-info">
+                    <div class="v359-mc-name"><span>${esc(mem ? mem.name : ML('সদস্য', 'Member'))}</span></div>
+                    <div class="v359-mc-sub">${esc(U().formatDateBn(d.date))}${d.note ? ' · ' + esc(d.note) : ''}</div>
+                  </div>
+                  <strong class="v303-c-inc" style="font-variant-numeric:tabular-nums;white-space:nowrap;">+${esc(money(d.amount))}</strong>
+                  <button type="button" class="v359-act-pill is-del" onclick="App.Mess.deleteDeposit('${safeId}')" aria-label="Delete">✕</button>
+                </div>
+              `;
+            }).join('') || `<div class="v356-empty-card" style="padding:24px 14px;"><div class="v356-empty-title">${ML('এই মাসে কোনো জমা নেই', 'No deposits this month')}</div><div class="v356-empty-sub">${ML('সদস্যদের জমা টাকা এখানে যোগ করুন—অটো ব্যালেন্স হিসাব হবে।', 'Record member deposits here to calculate balances.')}</div></div>`}
+          </div>
+        ` : `
+          <div class="v359-act2" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openFixedBillForm()">+ ${ML('ফিক্সড বিল যোগ', 'Add Fixed Bill')}</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.copyPrevMonthBills()">${SVG.copy} ${ML('আগের মাসের বিল', 'Copy Prev Month')}</button>
+          </div>
+          <div class="v359-mem-list">
+            ${calc.monthBills.map((f) => {
+              const safeId = esc(f.id);
+              return `
+                <div class="v359-simple-row">
+                  <div class="v359-mc-info">
+                    <div class="v359-mc-name"><span>${esc(f.title)}</span></div>
+                    <div class="v359-mc-sub">${f.splitMode === 'custom' ? ML(`${U().toDigits((f.memberIds || []).length)} জনের ভাগ`, `Split among ${(f.memberIds || []).length}`) : ML('সবার সমান ভাগ', 'Split equally among all')}</div>
+                  </div>
+                  <strong class="v303-c-exp" style="font-variant-numeric:tabular-nums;white-space:nowrap;">-${esc(money(f.amount))}</strong>
+                  <button type="button" class="v359-act-pill is-del" onclick="App.Mess.deleteFixedBill('${safeId}')" aria-label="Delete">✕</button>
+                </div>
+              `;
+            }).join('') || `<div class="v356-empty-card" style="padding:24px 14px;"><div class="v356-empty-title">${ML('কোনো ফিক্সড বিল নেই', 'No fixed bills yet')}</div><div class="v356-empty-sub">${ML('ওয়াইফাই, বিদ্যুৎ, বুয়া বা বাসা ভাড়া যোগ করুন অথবা আগের মাস থেকে ১ ট্যাপে কপি করুন।', 'Add WiFi, Electricity, Rent, or copy last month bills in 1 tap.')}</div></div>`}
+          </div>
         `}
       `;
     },
@@ -1587,7 +2221,7 @@ window.App = window.App || {};
       if (!guardUnlocked()) return;
       const prevYm = shiftMonthKey(mState.monthKey, -1);
       const prevBills = mState.fixedBills.filter((f) => f.monthKey === prevYm);
-      if (!prevBills.length) { U().toast(`${U().formatMonthBn(prevYm)}-এ কোনো ফিক্সড বিল ছিল না`); return; }
+      if (!prevBills.length) { U().toast(`${formatMessMonthLabel(prevYm)} — ${ML('কোনো ফিক্সড বিল ছিল না', 'no fixed bills found')}`); return; }
       const existingTitles = new Set(mState.fixedBills.filter((f) => f.monthKey === mState.monthKey).map((f) => f.title));
       let added = 0;
       for (const b of prevBills) {
@@ -1595,30 +2229,31 @@ window.App = window.App || {};
         await DB().put('messFixedBills', { ...b, id: U().uid('mfb'), messId: mState.activeMessId, monthKey: mState.monthKey, createdAt: new Date().toISOString() });
         added++;
       }
-      U().toast(added ? `${U().toDigits(added)}টি ফিক্সড বিল কপি হয়েছে!` : 'সব বিল আগে থেকেই যুক্ত আছে');
+      U().toast(added ? ML(`${U().toDigits(added)}টি ফিক্সড বিল কপি হয়েছে!`, `Copied ${added} fixed bills!`) : ML('সব বিল আগে থেকেই যুক্ত আছে', 'All bills already exist'));
       this.open('accounts');
     },
 
-    openDepositForm() {
+    openDepositForm(prefillMemberId = '', prefillAmt = '') {
       if (!guardUnlocked()) return;
       const members = mState.members.filter((m) => m.active !== false);
       const wallets = S().getAccountWallets();
-      U().openModal('সদস্যের টাকা জমা', `
-        <form id="mess-deposit-form">
-          <div class="form-group"><label class="form-label">সদস্য</label><select id="md-mem" class="form-control">${members.map((m) => `<option value="${m.id}">${U().escapeHtml(m.name)}</option>`).join('')}</select></div>
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      U().openModal(ML('সদস্যের টাকা জমা', 'Record Member Deposit'), `
+        <form id="mess-deposit-form" class="no-translate">
+          <div class="form-group"><label class="form-label">${ML('সদস্য', 'Member')}</label><select id="md-mem" class="form-control">${members.map((m) => `<option value="${esc(m.id)}" ${prefillMemberId === m.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label">পরিমাণ (৳)</label><input type="number" step="any" id="md-amt" class="form-control" required /></div>
-            <div class="form-group"><label class="form-label">তারিখ</label><input type="date" id="md-date" class="form-control" value="${mState.mealDate}" required /></div>
+            <div class="form-group"><label class="form-label">${ML('পরিমাণ (৳)', 'Amount (৳)')}</label><input type="number" step="any" id="md-amt" class="form-control" value="${esc(prefillAmt)}" required /></div>
+            <div class="form-group"><label class="form-label">${ML('তারিখ', 'Date')}</label><input type="date" id="md-date" class="form-control" value="${esc(mState.mealDate)}" required /></div>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.82rem;">
-            <input type="checkbox" id="md-mfs-fee" /> বিকাশ/নগদ ক্যাশ-আউট চার্জ (১.৮৫%) বাদ দিয়ে আসল জমা হিসাব করুন
+          <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:0.82rem;line-height:1.35;">
+            <input type="checkbox" id="md-mfs-fee" style="margin-top:3px;flex-shrink:0;" /> <span>${ML('বিকাশ/নগদ ক্যাশ-আউট চার্জ (১.৮৫%) বাদ দিয়ে আসল জমা হিসাব করুন', 'Deduct 1.85% bKash/Nagad cash-out fee from net deposit')}</span>
           </label>
-          <div class="form-group"><label class="form-label">নোট</label><input type="text" id="md-note" class="form-control" placeholder="যেমন: প্রথম কিস্তি" /></div>
-          <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.82rem;">
-            <input type="checkbox" id="md-sync-personal" onchange="document.getElementById('md-wal-wrap').classList.toggle('hidden', !this.checked)" /> এটি আমার নিজের জমা (মূল ওয়ালেটে ব্যয় হিসেবে সিঙ্ক)
+          <div class="form-group"><label class="form-label">${ML('নোট', 'Note')}</label><input type="text" id="md-note" class="form-control" placeholder="${ML('যেমন: প্রথম কিস্তি', 'e.g. 1st installment')}" /></div>
+          <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:0.82rem;line-height:1.35;">
+            <input type="checkbox" id="md-sync-personal" style="margin-top:3px;flex-shrink:0;" onchange="document.getElementById('md-wal-wrap').classList.toggle('hidden', !this.checked)" /> <span>${ML('এটি আমার নিজের জমা (মূল ওয়ালেটে ব্যয় হিসেবে সিঙ্ক)', 'This is my own deposit (sync to personal wallet as #mess expense)')}</span>
           </label>
-          <div id="md-wal-wrap" class="form-group hidden"><select id="md-wallet" class="form-control">${wallets.map((w) => `<option value="${w.id}">${U().escapeHtml(w.name)}</option>`).join('')}</select></div>
-          <button type="submit" class="btn btn-primary btn-block">জমা সেভ করুন</button>
+          <div id="md-wal-wrap" class="form-group hidden"><select id="md-wallet" class="form-control">${wallets.map((w) => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('')}</select></div>
+          <button type="submit" class="btn btn-primary btn-block">${ML('জমা সেভ করুন', 'Save Deposit')}</button>
         </form>
       `);
       document.getElementById('mess-deposit-form').onsubmit = async (e) => {
@@ -1627,39 +2262,56 @@ window.App = window.App || {};
         const deductMfs = document.getElementById('md-mfs-fee').checked;
         if (deductMfs) amount = round2(amount - (amount * 0.0185));
         const date = document.getElementById('md-date').value || U().todayISO();
-        const note = document.getElementById('md-note').value.trim() + (deductMfs ? ' (MFS চার্জ বাদে)' : '');
+        const note = document.getElementById('md-note').value.trim() + (deductMfs ? (isMessEn() ? ' (net of MFS fee)' : ' (MFS চার্জ বাদে)') : '');
         if (amount <= 0) return;
-        await DB().put('messDeposits', { id: U().uid('mdep'), messId: mState.activeMessId, monthKey: date.slice(0, 7), memberId: document.getElementById('md-mem').value, amount, date, note, createdAt: new Date().toISOString() });
+        const nowIso = new Date().toISOString();
+        await DB().put('messDeposits', { id: U().uid('mdep'), messId: mState.activeMessId, monthKey: date.slice(0, 7), memberId: document.getElementById('md-mem').value, amount, date, note, createdAt: nowIso });
         if (document.getElementById('md-sync-personal').checked && App.Core) {
           const foodCat = S().categories.find((c) => c.id === 'cat_exp_food') || S().categories.find((c) => c.type === 'expense');
-          await App.Core.saveTransaction({ id: U().uid('tx'), accountId: S().activeAccountId, type: 'expense', amount, categoryId: foodCat ? foodCat.id : 'cat_exp_food', walletId: document.getElementById('md-wallet').value, date, note: `মেস জমা (${mState.config.messName}) #মেস`, tags: ['#মেস'], createdAt: new Date().toISOString() });
+          await App.Core.saveTransaction({ id: U().uid('tx'), accountId: S().activeAccountId, type: 'expense', amount, categoryId: foodCat ? foodCat.id : 'cat_exp_food', walletId: document.getElementById('md-wallet').value, date, note: `মেস জমা (${mState.config.messName}) #মেস`, tags: ['#মেস'], createdAt: nowIso, updatedAt: nowIso });
           App.UI.refreshAll();
         }
-        U().toast(`জমা সেভ হয়েছে (${U().formatMoneyVisible(amount)})`);
+        U().toast(ML(`জমা সেভ হয়েছে (${U().formatMoneyVisible(amount)})`, `Deposit saved (${U().formatMoneyVisible(amount)})`));
+        mState.accSubTab = 'deposits';
         this.open('accounts');
       };
     },
 
-    async deleteDeposit(id) { if (!guardUnlocked()) return; await DB().delete('messDeposits', id); this.open('accounts'); },
+    async deleteDeposit(id) {
+      if (!guardUnlocked()) return;
+      const item = mState.deposits.find((x) => x.id === id);
+      if (!item) return;
+      const snap = { ...item };
+      await DB().delete('messDeposits', id);
+      mState.deposits = mState.deposits.filter((x) => x.id !== id);
+      this.render(true);
+      U().toast(ML('জমা মুছে ফেলা হয়েছে', 'Deposit deleted'), async () => {
+        await DB().put('messDeposits', snap);
+        mState.deposits.unshift(snap);
+        this.render(true);
+        U().toast(ML('জমা ফিরিয়ে আনা হয়েছে', 'Deposit restored'));
+      });
+    },
 
     openFixedBillForm(prefillTitle = '', prefillAmt = '') {
       if (!guardUnlocked()) return;
       const members = mState.members.filter((m) => m.active !== false);
       const presets = ['বাসা ভাড়া', 'বুয়া বিল', 'ওয়াইফাই বিল', 'বিদ্যুৎ বিল', 'গ্যাস বিল', 'পানির জার', 'ময়লা বিল', 'রুমের আসবাবপত্র', 'ফিল্টার/বাল্ব মেরামত', 'গ্যাস সিলিন্ডার'];
-      U().openModal('ফিক্সড / কমন বিল', `
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      U().openModal(ML('ফিক্সড / কমন বিল', 'Fixed / Shared Bill'), `
         <form id="mess-bill-form">
           <div class="chip-bar" style="margin-bottom:8px;">${presets.map((p) => `<button type="button" class="chip" onclick="document.getElementById('fb-title').value='${p}'">${p}</button>`).join('')}</div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label">বিলের নাম</label><input type="text" id="fb-title" class="form-control" required value="${U().escapeHtml(prefillTitle)}" /></div>
-            <div class="form-group"><label class="form-label">টাকা (৳)</label><input type="number" step="any" id="fb-amt" class="form-control" required value="${prefillAmt}" /></div>
+            <div class="form-group"><label class="form-label">${ML('বিলের নাম', 'Bill Name')}</label><input type="text" id="fb-title" class="form-control" required value="${esc(prefillTitle)}" /></div>
+            <div class="form-group"><label class="form-label">${ML('টাকা (৳)', 'Amount (৳)')}</label><input type="number" step="any" id="fb-amt" class="form-control" required value="${esc(prefillAmt)}" /></div>
           </div>
-          <div class="form-group"><label class="form-label">বণ্টন</label>
+          <div class="form-group"><label class="form-label">${ML('বণ্টন', 'Split Mode')}</label>
             <select id="fb-split" class="form-control" onchange="document.getElementById('fb-cbox').classList.toggle('hidden', this.value !== 'custom')">
-              <option value="all">সবার মধ্যে সমান ভাগ</option><option value="custom">নির্দিষ্ট সদস্য</option>
+              <option value="all">${ML('সবার মধ্যে সমান ভাগ', 'Equal among all')}</option><option value="custom">${ML('নির্দিষ্ট সদস্য', 'Selected members')}</option>
             </select>
           </div>
-          <div id="fb-cbox" class="card hidden" style="padding:8px;">${members.map((m) => `<label style="display:flex;gap:8px;padding:3px 0;"><input type="checkbox" class="fb-chk" value="${m.id}" checked /> ${U().escapeHtml(m.name)}</label>`).join('')}</div>
-          <button type="submit" class="btn btn-primary btn-block">বিল সেভ করুন</button>
+          <div id="fb-cbox" class="card hidden" style="padding:8px;">${members.map((m) => `<label style="display:flex;gap:8px;padding:3px 0;"><input type="checkbox" class="fb-chk" value="${esc(m.id)}" checked /> ${esc(m.name)}</label>`).join('')}</div>
+          <button type="submit" class="btn btn-primary btn-block">${ML('বিল সেভ করুন', 'Save Bill')}</button>
         </form>
       `);
       document.getElementById('mess-bill-form').onsubmit = async (e) => {
@@ -1667,32 +2319,72 @@ window.App = window.App || {};
         const splitMode = document.getElementById('fb-split').value;
         const memberIds = splitMode === 'custom' ? Array.from(document.querySelectorAll('.fb-chk:checked')).map((el) => el.value) : [];
         await DB().put('messFixedBills', { id: U().uid('mfb'), messId: mState.activeMessId, monthKey: mState.monthKey, title: document.getElementById('fb-title').value.trim(), amount: round2(document.getElementById('fb-amt').value), splitMode, memberIds, createdAt: new Date().toISOString() });
-        U().toast('ফিক্সড বিল যুক্ত হয়েছে');
+        U().toast(ML('ফিক্সড বিল যুক্ত হয়েছে', 'Fixed bill added'));
         mState.accSubTab = 'bills';
         this.open('accounts');
       };
     },
-    async deleteFixedBill(id) { if (!guardUnlocked()) return; await DB().delete('messFixedBills', id); this.open('accounts'); },
+
+    async deleteFixedBill(id) {
+      if (!guardUnlocked()) return;
+      const item = mState.fixedBills.find((x) => x.id === id);
+      if (!item) return;
+      const snap = { ...item };
+      await DB().delete('messFixedBills', id);
+      mState.fixedBills = mState.fixedBills.filter((x) => x.id !== id);
+      this.render(true);
+      U().toast(ML('ফিক্সড বিল মুছে ফেলা হয়েছে', 'Fixed bill deleted'), async () => {
+        await DB().put('messFixedBills', snap);
+        mState.fixedBills.unshift(snap);
+        this.render(true);
+        U().toast(ML('ফিক্সড বিল ফিরিয়ে আনা হয়েছে', 'Fixed bill restored'));
+      });
+    },
 
     /* =======================================================
-       TAB 5: MEMBERS & CONFIG
+       TAB 5: EXECUTIVE MEMBER DIRECTORY & CONFIG
        ======================================================= */
     _renderMembersTab() {
+      const esc = (s) => U().escapeHtml(String(s || ''));
       return `
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="App.Mess.openMemberForm()">+ নতুন সদস্য</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openConfigModal()">⚙️ মেস সেটিংস</button>
+        <div class="v359-tool3" style="margin-bottom:10px;">
+          <button type="button" class="v359-t3-btn is-on" onclick="App.Mess.openMemberForm()">+ ${ML('নতুন সদস্য', 'Add Member')}</button>
+          <button type="button" class="v359-t3-btn" onclick="App.Mess.openConfigModal()">${SVG.settings}<span>${ML('সেটিংস', 'Settings')}</span></button>
+          <button type="button" class="v359-t3-btn" onclick="App.Mess.openMessSwitcher()">${SVG.sync}<span>${ML('মাল্টি মেস', 'Switch')}</span></button>
         </div>
-        ${mState.members.map((m) => `
-          <div class="tx-item" onclick="App.Mess.openMemberForm('${m.id}')">
-            <div class="tx-icon ${m.active === false ? 'expense' : 'income'}">${U().escapeHtml((m.name || 'স').charAt(0))}</div>
-            <div class="tx-info">
-              <div class="tx-title">${U().escapeHtml(m.name)} ${m.bloodGroup ? `<span class="badge badge-primary" style="font-size:0.65rem;">${U().escapeHtml(m.bloodGroup)}</span>` : ''} ${m.active === false ? '<span class="badge badge-warning">অফ</span>' : ''}</div>
-              <div class="setting-sub">${m.room ? 'রুম: ' + U().escapeHtml(m.room) + ' • ' : ''}${m.seatRent ? 'সিট: ' + money(m.seatRent) + ' • ' : ''}${m.securityDeposit ? 'অ্যাডভান্স: ' + money(m.securityDeposit) + ' • ' : ''}${m.nidVerified ? 'NID ✓' : (m.phone ? U().escapeHtml(m.phone) : ((S().settings && S().settings.appLang === 'en') ? 'No number' : 'নম্বর নেই'))}</div>
-            </div>
-            <span class="section-action" style="font-size:0.78rem;">এডিট</span>
-          </div>
-        `).join('') || '<div class="empty-state"><div class="empty-state-text">কোনো সদস্য নেই।</div></div>'}
+        <div class="v359-mem-list">
+          ${mState.members.map((m) => {
+            const safeMid = esc(m.id);
+            const cleanPh = String(m.phone || '').replace(/[^\d+]/g, '');
+            const tags = [];
+            if (m.room) tags.push(`${ML('রুম', 'Room')}: ${m.room}`);
+            if (m.seatRent) tags.push(`${ML('সিট', 'Seat')}: ${money(m.seatRent)}`);
+            if (m.securityDeposit) tags.push(`${ML('অ্যাডভান্স', 'Adv')}: ${money(m.securityDeposit)}`);
+            if (m.nidVerified) tags.push('NID ✓');
+            return `
+              <div class="v359-mem-card">
+                <div class="v359-mc-top" style="cursor:pointer;" onclick="App.Mess.openMemberForm('${safeMid}')">
+                  <span class="v359-avatar ${m.active === false ? 'is-due' : 'is-ok'}">${esc((m.name || 'M').slice(0, 1).toUpperCase())}</span>
+                  <div class="v359-mc-info">
+                    <div class="v359-mc-name">
+                      <span>${esc(m.name)}</span>
+                      ${m.bloodGroup ? `<span class="v359-blood">${esc(m.bloodGroup)}</span>` : ''}
+                      ${m.active === false ? `<span class="v359-off-tag">${ML('অফ', 'Inactive')}</span>` : ''}
+                    </div>
+                    <div class="v359-mc-sub">${esc(tags.join(' · ') || (m.phone || ML('নম্বর যোগ করা নেই', 'No phone added')))}</div>
+                  </div>
+                  <span class="v359-sec-act">${ML('এডিট', 'Edit')}</span>
+                </div>
+                <div class="v359-mc-actions">
+                  ${cleanPh ? `<a href="tel:${esc(cleanPh)}" class="v359-act-pill" style="text-decoration:none;">${SVG.phone} ${ML('কল', 'Call')}</a>` : ''}
+                  <button type="button" class="v359-act-pill is-dep" onclick="App.Mess.openDepositForm('${safeMid}')">+ ${ML('জমা', 'Deposit')}</button>
+                  <button type="button" class="v359-act-pill" onclick="App.MessPro ? App.MessPro.openExitClearance('${safeMid}') : App.Mess.openMemberForm('${safeMid}')">${ML('এক্সিট', 'Exit')}</button>
+                  <button type="button" class="v359-act-pill" onclick="App.Mess.openMemberForm('${safeMid}')">${ML('প্রোফাইল', 'Profile')}</button>
+                </div>
+              </div>
+            `;
+          }).join('') || `<div class="v356-empty-card"><div class="v356-empty-title">${ML('কোনো সদস্য নেই', 'No members yet')}</div></div>`}
+        </div>
       `;
     },
 
@@ -2064,15 +2756,30 @@ window.App = window.App || {};
         ctx.fillText(`পেমেন্ট নম্বর: ${mState.config.paymentNumber}`, canvasW / 2, canvasH - 58);
       }
       ctx.fillStyle = '#64748b'; ctx.font = '600 16px "Hind Siliguri", sans-serif';
-      ctx.fillText(`অর্থলিপি v2.9 মেস ম্যানেজার প্রো`, canvasW / 2, canvasH - 28);
+      ctx.fillText(`Ortho Lipi Executive Mess Pro`, canvasW / 2, canvasH - 28);
 
       const dataUrl = canvas.toDataURL('image/png');
       U().openModal('মেস চূড়ান্ত হিসাব (ছবি কার্ড)', `
         <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:10px;" onclick="App.Mess.open('summary')">‹ ফিরুন</button>
         <img src="${dataUrl}" alt="মেস সামারি" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:12px;" />
-        <button type="button" id="mess-png-dl" class="btn btn-primary btn-block">ছবি সেভ (PNG)</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" id="mess-png-dl" class="btn btn-primary btn-sm">${ML('ছবি সেভ (PNG)', 'Save PNG')}</button>
+          <button type="button" id="mess-png-sh" class="btn btn-secondary btn-sm">${ML('শেয়ার করুন', 'Share')}</button>
+        </div>
       `);
-      document.getElementById('mess-png-dl').onclick = () => canvas.toBlob((blob) => { if (blob) { U().downloadFile(`MessSummary_${calc.ym}.png`, blob, 'image/png'); U().toast('ছবি সেভ হয়েছে'); } }, 'image/png');
+      document.getElementById('mess-png-dl').onclick = () => canvas.toBlob((blob) => { if (blob) { U().downloadFile(`MessSummary_${calc.ym}.png`, blob, 'image/png'); U().toast(ML('ছবি সেভ হয়েছে', 'Image saved')); } }, 'image/png');
+      const shBtn = document.getElementById('mess-png-sh');
+      if (shBtn) {
+        shBtn.onclick = () => canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], `MessSummary_${calc.ym}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ title: mState.config.messName || 'Ortho Lipi Mess', files: [file] }); return; } catch (_) {}
+          }
+          U().downloadFile(`MessSummary_${calc.ym}.png`, blob, 'image/png');
+          U().toast(ML('ছবি সেভ হয়েছে—গ্রুপে শেয়ার করুন', 'Saved — share from gallery'));
+        }, 'image/png');
+      }
     }
   };
 })();

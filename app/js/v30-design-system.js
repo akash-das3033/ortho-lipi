@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.8';
+  const WHATS_NEW_VER = '3.6.0';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.8');
+        : (window.APP_VERSION || '3.6.0');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'sparkles',
-        title: L('হিসাব (Records) আল্ট্রা: রানিং ব্যালেন্স, ৩-গ্রুপিং, স্প্লিট ও রসিদ গ্যালারি', 'Records Ultra: Running Balance, 3-Grouping, Split & Vault'),
-        desc: L('ওয়ালেট সিলেক্টে ব্যাংক-স্টাইল রানিং ব্যালেন্স, তারিখ/ক্যাটাগরি/ওয়ালেট গ্রুপিং, সেভড স্মার্ট ভিউ, অটো ডুপ্লিকেট গার্ড, >500 কুয়েরি সার্চ, স্প্লিট এন্ট্রি ও রসিদ গ্যালারি।', 'Bank-style wallet running balance, Date/Category/Wallet grouping, saved views, duplicate guard, >500 smart queries, split entries & receipt gallery.')
+        ico: 'utensils',
+        title: L('Excel-স্টাইল ইন্টারেক্টিভ মাসিক মিল ম্যাট্রিক্স ও লাইভ সিমুলেটর', 'Interactive Monthly Meal Matrix & Live Rate Simulator'),
+        desc: L('মিল খাতার যেকোনো সেলে ট্যাপ করলেই (0→1→2→2.5→3) মিল ও মিল-রেট লাইভ আপডেট হবে। সাথে আছে টার্গেট রেট সিমুলেটর ও দৈনিক সেফ বাজার লিমিট।', 'Tap any cell in the sticky monthly meal grid to edit live, plus project target meal rates & daily safe bazar budgets.')
       },
       {
         ico: 'activity',
-        title: L('রিপোর্ট ও বিশ্লেষণ (Part 2) এক্সিকিউটিভ রিডিজাইন ও ক্যাশ রানওয়ে', 'Executive Reports Redesign, Health Score & Cash Runway'),
-        desc: L('০–১০০ ফিন্যান্সিয়াল হেলথ স্কোর, ক্যাশ রানওয়ে দিন গণনা, ইন্টারেক্টিভ ৬/১২ মাসের ক্যাশ-ফ্লো চার্ট ও গত মাসের তুলনায় ক্যাটাগরি ডিফ র‍্যাংকিং—সবকিছুতে ১-ট্যাপ ড্রিল-ডাউন।', '0–100 financial health score, cash runway days, interactive 6/12-month cash-flow charts, and category diff ranking with 1-tap drill-down.')
+        title: L('বাজার দর রাডার (Inflation Tracker) ও স্মার্ট বাজার চেকলিস্ট', 'Bazar Price Inflation Radar & Smart Shopping Checklist'),
+        desc: L('চাল, তেল, ডিমের দাম কত % বাড়ল-কমল তা অটো ট্র্যাক করুন এবং বাজারের চেকলিস্ট টিক দিয়ে ১-ট্যাপেই মেস বাজার এন্ট্রিতে কনভার্ট করুন।', 'Track item price inflation across months and convert checked market shopping lists into Mess Bazar entries in 1 tap.')
       },
       {
-        ico: 'bolt',
-        title: L('Android Share-to-OrthoLipi অটো SMS পার্সার (Part 3)', 'Android Share-to-OrthoLipi Auto SMS Parser'),
-        desc: L('ফোনের মেসেজ অ্যাপ থেকে বিকাশ/নগদ/ব্যাংক SMS সরাসরি Share → Ortho Lipi দিলেই অঙ্ক, চার্জ ও ওয়ালেট অটো বসে যাবে।', 'Share any bKash/Nagad/Bank SMS directly from Android Messages to Ortho Lipi to auto-parse amount, fee & wallet.')
+        ico: 'shieldCheck',
+        title: L('অটো ফেয়ার ডিউটি রোস্টার ও অফিশিয়াল A4 PDF অডিট স্টেটমেন্ট', 'Auto Fair Duty Roster & Official A4 PDF Audit Statement'),
+        desc: L('ছুটিতে থাকা সদস্য বাদ দিয়ে ১-ক্লিকেই পুরো মাসের বাজার ডিউটি রোস্টার তৈরি করুন এবং ম্যানেজার-সাক্ষীর স্বাক্ষরসহ A4 প্রিন্টেবল PDF রিপোর্ট নিন।', 'Auto-generate fair bazar duty rotations skipping members on leave, and print/download official signed A4 PDF statements.')
       }
     ];
 
@@ -8180,7 +8180,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.8');
+      : (window.APP_VERSION || '3.6.0');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
