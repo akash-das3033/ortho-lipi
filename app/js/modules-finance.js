@@ -129,9 +129,13 @@ window.App = window.App || {};
     return (st && st.currencySymbol) || '৳';
   }
   function recFmtPlain(val) {
+    const st = (S() && S().settings) || {};
     const n = Math.round((Number(val) || 0) * 100) / 100;
     const abs = Math.abs(Math.abs(n) < 0.005 ? 0 : n);
-    return abs.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const loc = st.numberFormat === 'intl' ? 'en-US' : 'en-IN';
+    const str = abs.toLocaleString(loc, { maximumFractionDigits: 2 });
+    const wantBn = Boolean(st.bnDigits && (st.bnDigitsManual === true || (!isRecEn() && st.bnDigitsManual !== false)));
+    return (wantBn && U() && typeof U().toDigits === 'function') ? U().toDigits(str) : str;
   }
   function recFmtMoney(val) {
     const isPriv = Boolean(S() && S().settings && S().settings.privacyMode);

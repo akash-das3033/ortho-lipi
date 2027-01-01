@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.6.2';
+  const WHATS_NEW_VER = '3.6.3';
 
   function isEn() {
     return Boolean(
@@ -477,7 +477,13 @@ window.App = window.App || {};
     document.documentElement.setAttribute('data-font', fs);
     document.documentElement.setAttribute('data-home-clean', st.cleanHomeMode ? 'true' : 'false');
     document.documentElement.setAttribute('data-cb-safe', st.colorBlindSafe ? 'true' : 'false');
-    document.documentElement.setAttribute('data-topbar-fx', st.topbarFx === 'off' ? 'off' : 'on');
+    const topScene = st.topbarFx === 'off' ? 'off' : (st.topbarFx === 'solid' ? 'solid' : 'auto');
+    const redMotion = Boolean(st.reducedMotion);
+    document.documentElement.setAttribute('data-topbar-fx', (topScene === 'off' || topScene === 'solid' || redMotion) ? 'off' : 'on');
+    document.documentElement.setAttribute('data-topbar-scene', topScene);
+    document.documentElement.setAttribute('data-reduced-motion', redMotion ? 'true' : 'false');
+    const dens = ['compact', 'comfortable', 'spacious'].includes(st.cardDensity) ? st.cardDensity : 'comfortable';
+    document.documentElement.setAttribute('data-density', dens);
 
     const ff = ['calm', 'noto', 'system'].includes(st.fontFamily) ? st.fontFamily : 'calm';
     document.documentElement.setAttribute('data-font-family', ff);
@@ -723,7 +729,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.6.2');
+        : (window.APP_VERSION || '3.6.3');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1031,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'cloud',
-        title: L('এক-স্ক্রিন ক্লাউড সিঙ্ক, অফলাইন কিউ ইনস্পেক্টর ও Google Drive', 'Unified Cloud Sync, Offline Queue Inspector & Drive'),
-        desc: L('৩ ধাপের ঘুরপাক বাদ দিয়ে এক পেজেই লাইভ সিঙ্ক, কোন স্টোরে কত পরিবর্তন পেন্ডিং আছে তার ইনস্পেক্টর এবং ৭+ দিন পুরোনো ব্যাকআপে ফ্রেশনেস সতর্কতা।', 'Single-screen sync command center with per-store pending queue inspector, inline Drive controls & 7-day freshness alerts.')
+        ico: 'sliders',
+        title: L('মাল্টি-লেজার কার্ড সুইচার ও লাইভ অ্যাকাউন্টিং ফর্মুলা স্টুডিও', 'Multi-Ledger Visual Switcher & Live Formula Studio'),
+        desc: L('হিসাব খাতাগুলো লাইভ ব্যালেন্সসহ ১-ট্যাপে সুইচ করুন, মাসিক সাইকেল (১–২৮ তারিখ) সেট করুন এবং প্রতিটি টগলের রিয়েল-টাইম ফর্মুলা প্রিভিউ দেখুন।', '1-tap visual ledger cards with live balances, custom monthly cycle day (1–28), and real-time balance formula preview.')
       },
       {
-        ico: 'activity',
-        title: L('২২-স্টোর IndexedDB স্টোরেজ অ্যানালাইজার ও ১-ট্যাপ রসিদ কম্প্রেসর', '22-Store IndexedDB Storage Analyzer & Receipt Optimizer'),
-        desc: L('লেনদেন, রসিদ ছবি, মেস ও টিউশন কে কত KB জায়গা নিচ্ছে তা ভিজ্যুয়াল বারে দেখুন এবং ১ ট্যাপে রসিদ ছবি রি-কম্প্রেস করে জায়গা খালি করুন।', 'Exact byte breakdown across all 22 IndexedDB stores plus 1-tap receipt image re-compression.')
+        ico: 'palette',
+        title: L('রিয়েল-টাইম লাইভ থিম স্টুডিও, কার্ড ডেনসিটি ও ব্যাটারি সেভার', 'Real-Time Live Theme Studio, Card Density & Battery Saver'),
+        desc: L('থিম, রঙ, ফন্ট ও ডেনসিটি বদলালেই ওপরের মিনি কার্ডে সাথে সাথে প্রিভিউ দেখুন; সাথে আছে রিডিউস মোশন ও সেটিংস প্রিসেট Export/Import।', 'Instant live preview card for theme, accent, font & card density, plus Reduced Motion mode and portable Settings Presets.')
       },
       {
-        ico: 'shieldCheck',
-        title: L('ড্রাই-রান স্মার্ট রিস্টোর প্রিভিউ ও DELETE কনফার্ম ডেঞ্জার জোন', 'Dry-Run Smart Restore Preview & Protected Danger Zone'),
-        desc: L('যেকোনো ব্যাকআপ ফাইল রিস্টোরের আগেই ভেতরের লেনদেন, মেস ও টিউশন সংখ্যা যাচাই করুন, আর ডেটা রিসেটে রয়েছে DELETE টাইপ-কনফার্মেশন গার্ড।', 'Inspect exact record counts inside backup files before overwriting data, plus type-DELETE confirmation for Factory Reset.')
+        ico: 'globe',
+        title: L('ভাষা ও আঞ্চলিক ফরম্যাটিং স্টুডিও (স্বাধীন ডিজিট, মুদ্রা ও ফরম্যাট)', 'Language & Regional Studio (Digits, Currency & Format)'),
+        desc: L('বাংলা UI-এর সাথেই চাইলে ইংরেজি ডিজিট (0123) বা বাংলা ডিজিট (০১২৩), ৬টি মুদ্রা, লাখ/কোটি বনাম আন্তর্জাতিক গ্রুপিং ও সপ্তাহ শুরুর দিন বেছে নিন।', 'Independent Bengali/English numeral script, 6 currencies, South Asian vs International grouping & live preview.')
       }
     ];
 
@@ -3623,134 +3629,277 @@ window.App = window.App || {};
     });
   }
 
+  /* =========================================================
+     v3.6.3 — PORTABLE SETTINGS PRESET (EXPORT / IMPORT / RESET)
+     ========================================================= */
+  const PORTABLE_SETTING_KEYS = [
+    'themeMode', 'theme', 'accent', 'fontFamily', 'fontSize', 'cardDensity',
+    'topbarFx', 'cleanHomeMode', 'colorBlindSafe', 'reducedMotion',
+    'appLang', 'bnDigits', 'bnDigitsManual', 'currencySymbol', 'numberFormat',
+    'weekStartDay', 'monthStartDay', 'defaultWalletId', 'budgetAlertPct', 'hapticEnabled'
+  ];
+
+  function exportSettingsPresetJson() {
+    const st = (S() && S().settings) || {};
+    const preset = {};
+    PORTABLE_SETTING_KEYS.forEach((k) => { if (st[k] !== undefined) preset[k] = st[k]; });
+    const payload = {
+      app: 'OrthoLipi_SettingsPreset',
+      version: window.APP_VERSION || '3.6.3',
+      exportedAt: new Date().toISOString(),
+      settings: preset,
+      ledgerPrefs: getLedgerPrefs(),
+      homeWidgets: getHomeWidgetsConfig().map((w) => ({ id: w.id, on: Boolean(w.on) }))
+    };
+    U().downloadFile(`OrthoLipi_Settings_Preset_${U().todayISO()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+    U().haptic(10);
+    U().toast(L('সেটিংস প্রিসেট (.json) ডাউনলোড হয়েছে ✓', 'Settings preset (.json) exported ✓'));
+  }
+
+  async function importSettingsPresetJson(file) {
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || parsed.app !== 'OrthoLipi_SettingsPreset' || !parsed.settings) {
+        U().toast(L('সঠিক Ortho Lipi সেটিংস প্রিসেট ফাইল নয়', 'Not a valid Ortho Lipi Settings Preset file'));
+        return;
+      }
+      for (const k of PORTABLE_SETTING_KEYS) {
+        if (parsed.settings[k] !== undefined && S() && typeof S().saveSetting === 'function') {
+          await S().saveSetting(k, parsed.settings[k]);
+        }
+      }
+      if (parsed.ledgerPrefs && typeof parsed.ledgerPrefs === 'object') {
+        Object.keys(parsed.ledgerPrefs).forEach((k) => saveLedgerPref(k, Boolean(parsed.ledgerPrefs[k])));
+      }
+      if (Array.isArray(parsed.homeWidgets) && parsed.homeWidgets.length) {
+        saveHomeWidgetsConfig(parsed.homeWidgets);
+      }
+      applyFintechDisplayState();
+      if (App.UI && typeof App.UI.applyTheme === 'function') App.UI.applyTheme();
+      syncBottomNavLanguage();
+      updateContextTopBar();
+      renderCalmHomeLedger();
+      renderCalmSettingsHubOnly();
+      if (activeSubpageId === 'appearance') openAppearanceSubpage();
+      U().haptic(14);
+      U().toast(L('সেটিংস প্রিসেট সফলভাবে প্রয়োগ হয়েছে ✓', 'Settings preset applied ✓'));
+    } catch (_) {
+      U().toast(L('প্রিসেট ফাইলটি পড়া যায়নি', 'Could not read preset file'));
+    }
+  }
+
+  async function resetAllSettingsToDefault() {
+    const ok = await U().confirm(
+      L('সব সেটিংস ডিফল্টে রিসেট করবেন?', 'Reset Settings to Default?'),
+      L('আপনার সব লেনদেন, ওয়ালেট, মেস ও টিউশন ডেটা ১০০% অক্ষত থাকবে—শুধু থিম, ফন্ট, ডেনসিটি ও লেআউট ডিফল্টে ফিরবে।', 'All transactions, wallets, mess & tuition data stay 100% safe — only display & app preferences reset.')
+    );
+    if (!ok) return;
+    const defaults = {
+      themeMode: 'light', theme: 'light', accent: 'emerald', fontFamily: 'calm',
+      fontSize: 'md', cardDensity: 'comfortable', topbarFx: 'auto',
+      cleanHomeMode: false, colorBlindSafe: false, reducedMotion: false,
+      currencySymbol: '৳', numberFormat: 'in', weekStartDay: 6, monthStartDay: 1,
+      budgetAlertPct: 80, hapticEnabled: true
+    };
+    for (const [k, v] of Object.entries(defaults)) {
+      if (S() && typeof S().saveSetting === 'function') await S().saveSetting(k, v);
+    }
+    saveHomeWidgetsConfig(DEFAULT_HOME_WIDGETS);
+    applyFintechDisplayState();
+    if (App.UI && typeof App.UI.applyTheme === 'function') App.UI.applyTheme();
+    syncBottomNavLanguage();
+    updateContextTopBar();
+    renderCalmHomeLedger();
+    renderCalmSettingsHubOnly();
+    if (activeSubpageId === 'appearance') openAppearanceSubpage();
+    U().haptic(14);
+    U().toast(L('সব সেটিংস ডিফল্টে রিসেট হয়েছে ✓', 'Settings restored to defaults ✓'));
+  }
+
+  /* =========================================================
+     v3.6.3 — LIVE DESIGN, THEME & TYPOGRAPHY STUDIO
+     ========================================================= */
   function openAppearanceSubpage() {
-    openSettingsSubpage('appearance', L('ডিজাইন ও থিম', 'Appearance & Theme'), (body) => {
+    openSettingsSubpage('appearance', L('ডিজাইন ও থিম স্টুডিও', 'Live Design Studio'), (body) => {
       const st = (S() && S().settings) || {};
       const curMode = st.themeMode || (st.theme === 'dark' ? 'dark' : 'light');
       const curFont = st.fontFamily || 'calm';
       const curSize = st.fontSize || 'md';
       const curAccent = st.accent || 'emerald';
+      const curDensity = ['compact', 'comfortable', 'spacious'].includes(st.cardDensity) ? st.cardDensity : 'comfortable';
+      const curTopScene = st.topbarFx === 'off' ? 'off' : (st.topbarFx === 'solid' ? 'solid' : 'auto');
+      const curMotion = Boolean(st.reducedMotion);
+      const activeAcObj = OB_ACCENTS.find((a) => a.key === curAccent) || OB_ACCENTS[0];
+      const esc = (s) => U().escapeHtml(String(s || ''));
 
       body.innerHTML = `
-        <div class="v303-group">
-          <div class="v303-sec-pad">
-            <div class="v303-opt-head">
-              <div class="v303-opt-title">${L('থিম মোড', 'Theme Mode')}</div>
-              <div class="v303-opt-sub">${L('লাইট আইস-গ্রে ও সফট চারকোল ডার্ক চোখে আরাম দেয়', 'Calm ice-gray light & soft charcoal dark protect your eyes')}</div>
-            </div>
-            <div class="v30-seg-4" role="radiogroup">
-              <button type="button" class="segment-btn ${curMode === 'light' ? 'active' : ''}" data-s-tm="light">${L('লাইট', 'Light')}</button>
-              <button type="button" class="segment-btn ${curMode === 'dark' ? 'active' : ''}" data-s-tm="dark">${L('ডার্ক', 'Dark')}</button>
-              <button type="button" class="segment-btn ${curMode === 'amoled' ? 'active' : ''}" data-s-tm="amoled">AMOLED</button>
-              <button type="button" class="segment-btn ${curMode === 'system' ? 'active' : ''}" data-s-tm="system">${L('অটো', 'Auto')}</button>
+        <div class="v363-studio-shell no-translate">
+          <div class="v363-live-stage" id="v363-live-preview">
+            <div class="v363-ls-tag">${L('লাইভ প্রিভিউ', 'LIVE PREVIEW')} · ${esc(curMode.toUpperCase())} · ${esc(curDensity)}</div>
+            <div class="v363-mini-card">
+              <div class="v363-mc-row">
+                <div>
+                  <span class="v363-mc-k">${L('অবশিষ্ট ব্যালেন্স', 'Remaining Balance')}</span>
+                  <strong class="v363-mc-v">${esc(fmtAmt(24850, false))}</strong>
+                </div>
+                <span class="v363-mc-chip" style="background:${activeAcObj.color};">${L('এই মাস', 'Month')}</span>
+              </div>
+              <div class="v363-mini-tx">
+                <span class="v363-mtx-ico" style="background:${activeAcObj.color}22;color:${activeAcObj.color};">${makeSvg(EXTRA_SVG_PATHS.utensils, '')}</span>
+                <div class="v363-mtx-mid">
+                  <strong>${L('খাবার ও বাজার', 'Food & Grocery')}</strong>
+                  <small>${L('নগদ টাকা · আজ', 'Cash · Today')}</small>
+                </div>
+                <strong class="v303-c-exp">-${esc(fmtAmt(420, false))}</strong>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="v303-group">
-          <div class="v303-sec-pad">
-            <div class="v303-opt-head">
-              <div class="v303-opt-title">${L('অ্যাকসেন্ট রঙ', 'Accent Color')}</div>
-              <div class="v303-opt-sub">${L('বাটন ও হাইলাইটের রঙ বেছে নিন', 'Choose your highlight color')}</div>
-            </div>
-            <div class="v303-swatches">
-              ${OB_ACCENTS.map((a) => `
-                <button type="button" class="v303-swatch ${curAccent === a.key ? 'active' : ''}"
-                  style="background:${a.color};" aria-label="${a.name}" data-s-ac="${a.key}"></button>
-              `).join('')}
-            </div>
+          <div class="v361-sec-lbl">${L('থিম মোড নির্বাচন', 'Theme Mode')}</div>
+          <div class="v363-theme-grid" role="radiogroup">
+            ${[
+              ['light', L('লাইট', 'Light'), '#f4f6fa', '#ffffff', '#0f172a'],
+              ['dark', L('ডার্ক', 'Dark'), '#0f172a', '#1b2436', '#f8fafc'],
+              ['amoled', 'AMOLED', '#000000', '#121620', '#ffffff'],
+              ['system', L('অটো', 'Auto'), 'linear-gradient(135deg,#f4f6fa 50%,#0f172a 50%)', '#334155', '#ffffff']
+            ].map(([k, lbl, bg, card, fg]) => `
+              <button type="button" class="v363-th-card${curMode === k ? ' active' : ''}" data-s-tm="${k}">
+                <span class="v363-th-thumb" style="background:${bg};">
+                  <i style="background:${card};border-color:${fg}25;"></i>
+                </span>
+                <span class="v363-th-lbl">${esc(lbl)}</span>
+              </button>
+            `).join('')}
           </div>
-        </div>
 
-        <div class="v303-group">
-          <div class="v303-sec-pad">
-            <div class="v303-opt-head">
-              <div class="v303-opt-title">${L('ফন্ট স্টাইল', 'Font Style')}</div>
-              <div class="v303-opt-sub">${L('চোখের আরামমতো মসৃণ বাংলা ফন্ট বেছে নিন', 'Pick a clean readable font family')}</div>
+          <div class="v303-group">
+            <div class="v303-sec-pad">
+              <div class="v303-opt-head">
+                <div class="v303-opt-title">${L('অ্যাকসেন্ট রঙ', 'Accent Color')}</div>
+                <div class="v303-opt-sub">${L('হাইলাইট ও প্রাইমারি বাটনের রঙ', 'Primary buttons & highlight color')}</div>
+              </div>
+              <div class="v303-swatches">
+                ${OB_ACCENTS.map((a) => `
+                  <button type="button" class="v303-swatch ${curAccent === a.key ? 'active' : ''}"
+                    style="background:${a.color};" aria-label="${esc(a.name)}" data-s-ac="${a.key}"></button>
+                `).join('')}
+              </div>
             </div>
-            <div class="segment" style="margin-bottom:0;">
-              <button type="button" class="segment-btn ${curFont === 'calm' ? 'active' : ''}" data-s-ff="calm">Hind Siliguri</button>
-              <button type="button" class="segment-btn ${curFont === 'noto' ? 'active' : ''}" data-s-ff="noto">Noto Bangla</button>
-              <button type="button" class="segment-btn ${curFont === 'system' ? 'active' : ''}" data-s-ff="system">System</button>
+            <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
+              <div class="v303-opt-head">
+                <div class="v303-opt-title">${L('টপ-বার স্টাইল', 'Top-Bar Scenery')}</div>
+              </div>
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${curTopScene === 'auto' ? 'active' : ''}" data-s-tb="auto">${L('অরোরা', 'Aurora')}</button>
+                <button type="button" class="segment-btn ${curTopScene === 'solid' ? 'active' : ''}" data-s-tb="solid">${L('সলিড', 'Solid')}</button>
+                <button type="button" class="segment-btn ${curTopScene === 'off' ? 'active' : ''}" data-s-tb="off">${L('অফ', 'Off')}</button>
+              </div>
             </div>
           </div>
-          <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
-            <div class="v303-opt-head">
-              <div class="v303-opt-title">${L('লেখার সাইজ', 'Text Size')}</div>
-            </div>
-            <div class="v30-seg-4" role="radiogroup">
-              <button type="button" class="segment-btn ${curSize === 'sm' ? 'active' : ''}" data-s-fs="sm">${L('ছোট', 'Small')}</button>
-              <button type="button" class="segment-btn ${curSize === 'md' ? 'active' : ''}" data-s-fs="md">${L('মাঝারি', 'Medium')}</button>
-              <button type="button" class="segment-btn ${curSize === 'lg' ? 'active' : ''}" data-s-fs="lg">${L('বড়', 'Large')}</button>
-              <button type="button" class="segment-btn ${curSize === 'xl' ? 'active' : ''}" data-s-fs="xl">${L('বৃহৎ', 'XL')}</button>
-            </div>
-          </div>
-        </div>
 
-        <div class="v303-group">
-          <button type="button" class="v303-row" id="v308-app-hw-btn">
-            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.layoutGrid, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('হোম উইজেট কাস্টমাইজ', 'Customize Home Widgets')}</span>
-              <span class="v303-row-sub">${L('হোম স্ক্রিনের কার্ডগুলো চালু/বন্ধ ও সাজান', 'Toggle & reorder cards on Home')}</span>
+          <div class="v361-sec-lbl">${L('ফন্ট, সাইজ ও কার্ড ডেনসিটি', 'Typography & Card Density')}</div>
+          <div class="v303-group">
+            <div class="v303-sec-pad">
+              <div class="v303-opt-head"><div class="v303-opt-title">${L('ফন্ট স্টাইল', 'Font Family')}</div></div>
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${curFont === 'calm' ? 'active' : ''}" data-s-ff="calm">Hind Siliguri</button>
+                <button type="button" class="segment-btn ${curFont === 'noto' ? 'active' : ''}" data-s-ff="noto">Noto Bangla</button>
+                <button type="button" class="segment-btn ${curFont === 'system' ? 'active' : ''}" data-s-ff="system">System</button>
+              </div>
             </div>
-            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-          </button>
-          <div class="v303-row" style="cursor:default;">
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('টপ-বার অ্যানিমেটেড ইফেক্ট', 'Animated Top-Bar Effect')}</span>
-              <span class="v303-row-sub">${L('লাইট মোডে তুষারকণা ও ডার্ক মোডে নক্ষত্র-অরোরা অটো বদলাবে', 'Auto snowfall in Light & starlight aurora in Dark mode')}</span>
+            <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
+              <div class="v303-opt-head"><div class="v303-opt-title">${L('লেখার সাইজ', 'Text Size')}</div></div>
+              <div class="v30-seg-4" role="radiogroup">
+                <button type="button" class="segment-btn ${curSize === 'sm' ? 'active' : ''}" data-s-fs="sm">${L('ছোট', 'Small')}</button>
+                <button type="button" class="segment-btn ${curSize === 'md' ? 'active' : ''}" data-s-fs="md">${L('মাঝারি', 'Medium')}</button>
+                <button type="button" class="segment-btn ${curSize === 'lg' ? 'active' : ''}" data-s-fs="lg">${L('বড়', 'Large')}</button>
+                <button type="button" class="segment-btn ${curSize === 'xl' ? 'active' : ''}" data-s-fs="xl">${L('বৃহৎ', 'XL')}</button>
+              </div>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v310-sub-topbarfx" ${st.topbarFx !== 'off' ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
+            <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
+              <div class="v303-opt-head">
+                <div class="v303-opt-title">${L('কার্ড ডেনসিটি (স্পেসিং)', 'Card Density')}</div>
+                <div class="v303-opt-sub">${L('এক স্ক্রিনে বেশি তালিকা দেখতে কম্প্যাক্ট বাছুন', 'Pick Compact to view more entries per screen')}</div>
+              </div>
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${curDensity === 'compact' ? 'active' : ''}" data-s-dn="compact">${L('কম্প্যাক্ট', 'Compact')}</button>
+                <button type="button" class="segment-btn ${curDensity === 'comfortable' ? 'active' : ''}" data-s-dn="comfortable">${L('আরামদায়ক', 'Balanced')}</button>
+                <button type="button" class="segment-btn ${curDensity === 'spacious' ? 'active' : ''}" data-s-dn="spacious">${L('প্রশস্ত', 'Spacious')}</button>
+              </div>
+            </div>
           </div>
-          <div class="v303-row" style="cursor:default;">
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('ক্লিন হোম স্ক্রিন', 'Minimal Home View')}</span>
-              <span class="v303-row-sub">${L('সার্চ, ওয়ালেট ও অতিরিক্ত কার্ড লুকিয়ে শান্ত লেজার', 'Hide search, wallets & extra widgets on Home')}</span>
+
+          <div class="v361-sec-lbl">${L('লেআউট, হোম উইজেট ও পারফরম্যান্স', 'Layout, Widgets & Performance')}</div>
+          <div class="v303-group">
+            <button type="button" class="v303-row" id="v308-app-hw-btn">
+              <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.layoutGrid, '')}</span>
+              <div class="v303-row-main">
+                <span class="v303-row-title">${L('হোম উইজেট কাস্টমাইজ', 'Customize Home Widgets')}</span>
+                <span class="v303-row-sub">${L('হোম স্ক্রিনের কার্ডগুলো চালু/বন্ধ ও সাজান', 'Show, hide & reorder Home cards')}</span>
+              </div>
+              <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+            </button>
+
+            <div class="v303-row" style="cursor:default;">
+              <div class="v303-row-main">
+                <span class="v303-row-title">${L('ক্লিন হোম স্ক্রিন', 'Minimal Home View')}</span>
+                <span class="v303-row-sub">${L('অতিরিক্ত কার্ড লুকিয়ে শান্ত লেজার ভিউ', 'Hide extra widgets for an ultra-calm ledger')}</span>
+              </div>
+              <label class="switch"><input type="checkbox" id="v303-sub-clean" ${st.cleanHomeMode ? 'checked' : ''} /><span class="slider"></span></label>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-sub-clean" ${st.cleanHomeMode ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
+
+            <div class="v303-row" style="cursor:default;">
+              <div class="v303-row-main">
+                <span class="v303-row-title">${L('কালার-ব্লাইন্ড সেফ মোড', 'Color-Blind Safe Mode')}</span>
+                <span class="v303-row-sub">${L('আয়-ব্যয়ে উচ্চ কনট্রাস্ট নীল/কমলা রঙ', 'High-contrast blue/orange indicators')}</span>
+              </div>
+              <label class="switch"><input type="checkbox" id="v303-sub-cb" ${st.colorBlindSafe ? 'checked' : ''} /><span class="slider"></span></label>
+            </div>
+
+            <div class="v303-row" style="cursor:default;">
+              <div class="v303-row-main">
+                <span class="v303-row-title">${L('ব্যাটারি সেভার / রিডিউস মোশন', 'Battery Saver / Reduced Motion')}</span>
+                <span class="v303-row-sub">${L('অ্যানিমেশন বন্ধ করে দ্রুত ও হালকা পারফরম্যান্স', 'Disables animations for 60fps speed & battery')}</span>
+              </div>
+              <label class="switch"><input type="checkbox" id="v363-sub-motion" ${curMotion ? 'checked' : ''} /><span class="slider"></span></label>
+            </div>
+
+            ${window.innerWidth >= 820 ? `
+              <div class="v303-row" style="cursor:default;">
+                <div class="v303-row-main">
+                  <span class="v303-row-title">${L('ডেস্কটপ ওয়াইড লেআউট', 'Desktop Wide Layout')}</span>
+                  <span class="v303-row-sub">${L('পিসির বড় স্ক্রিনে ২-কলাম প্রশস্ত ড্যাশবোর্ড', 'Expanded 2-column executive layout on PC')}</span>
+                </div>
+                <label class="switch"><input type="checkbox" id="v342-sub-wide" ${localStorage.getItem('ortholipi_v30_web_wide') === '1' ? 'checked' : ''} /><span class="slider"></span></label>
+              </div>
+            ` : ''}
           </div>
-          <div class="v303-row" style="cursor:default;">
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('কালার-ব্লাইন্ড সেফ মোড', 'Color-Blind Safe Mode')}</span>
-              <span class="v303-row-sub">${L('আয়-ব্যয়ে উচ্চ কনট্রাস্ট রঙের প্যাটার্ন', 'High-contrast blue/orange indicators')}</span>
+
+          <div class="v361-sec-lbl">${L('পোর্টেবল সেটিংস প্রিসেট (ডেটা অক্ষত থাকবে)', 'Portable Settings Preset (Data Safe)')}</div>
+          <div class="v362-card">
+            <div class="v363-preset-btns">
+              <button type="button" class="btn btn-secondary btn-sm" id="v363-pset-exp">${makeSvg(EXTRA_SVG_PATHS.download, '')} ${L('প্রিসেট সেভ', 'Export')}</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;">
+                ${makeSvg(EXTRA_SVG_PATHS.upload, '')} ${L('ইমপোর্ট', 'Import')}
+                <input type="file" id="v363-pset-imp" accept=".json,application/json" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="v363-pset-rst" style="color:var(--expense);">${L('ডিফল্ট', 'Reset')}</button>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-sub-cb" ${st.colorBlindSafe ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
           </div>
-          ${window.innerWidth >= 820 ? `
-          <div class="v303-row" style="cursor:default;">
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('ডেস্কটপ ওয়াইড লেআউট', 'Desktop Wide Layout')}</span>
-              <span class="v303-row-sub">${L('পিসির বড় স্ক্রিনে প্রশস্ত (960px) ড্যাশবোর্ড ভিউ', 'Expanded 960px widescreen layout on PC')}</span>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="v342-sub-wide" ${localStorage.getItem('ortholipi_v30_web_wide') === '1' ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>` : ''}
         </div>
       `;
 
       body.querySelectorAll('[data-s-tm]').forEach((b) => {
         b.onclick = async () => {
-          U().haptic(10);
-          const picked = b.getAttribute('data-s-tm');
-          body.querySelectorAll('[data-s-tm]').forEach((x) => x.classList.toggle('active', x === b));
-          await setDisplayThemeMode(picked);
+          U().haptic(9);
+          await setDisplayThemeMode(b.getAttribute('data-s-tm'));
+          openAppearanceSubpage();
         };
       });
       body.querySelectorAll('[data-s-ac]').forEach((b) => {
         b.onclick = async () => {
-          U().haptic(10);
+          U().haptic(9);
           const ac = b.getAttribute('data-s-ac');
           await S().saveSetting('accent', ac);
           document.documentElement.setAttribute('data-accent', ac);
@@ -3759,34 +3908,42 @@ window.App = window.App || {};
           openAppearanceSubpage();
         };
       });
+      body.querySelectorAll('[data-s-tb]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(8);
+          await S().saveSetting('topbarFx', b.getAttribute('data-s-tb'));
+          applyFintechDisplayState();
+          updateContextTopBar();
+          openAppearanceSubpage();
+        };
+      });
       body.querySelectorAll('[data-s-ff]').forEach((b) => {
         b.onclick = async () => {
-          U().haptic(10);
-          const ff = b.getAttribute('data-s-ff');
-          await S().saveSetting('fontFamily', ff);
+          U().haptic(8);
+          await S().saveSetting('fontFamily', b.getAttribute('data-s-ff'));
           applyFintechDisplayState();
           openAppearanceSubpage();
         };
       });
       body.querySelectorAll('[data-s-fs]').forEach((b) => {
         b.onclick = async () => {
-          U().haptic(10);
+          U().haptic(8);
           await setFontScale(b.getAttribute('data-s-fs'));
           openAppearanceSubpage();
         };
       });
+      body.querySelectorAll('[data-s-dn]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(8);
+          await S().saveSetting('cardDensity', b.getAttribute('data-s-dn'));
+          applyFintechDisplayState();
+          openAppearanceSubpage();
+        };
+      });
+
       const appHwBtn = document.getElementById('v308-app-hw-btn');
       if (appHwBtn) appHwBtn.onclick = () => openHomeWidgetsCustomizerModal();
-      const tfxEl = document.getElementById('v310-sub-topbarfx');
-      if (tfxEl) {
-        tfxEl.onchange = async (e) => {
-          const val = e.target.checked ? 'auto' : 'off';
-          await S().saveSetting('topbarFx', val);
-          applyFintechDisplayState();
-          updateContextTopBar();
-          U().toast(e.target.checked ? L('টপ-বার অ্যানিমেটেড ইফেক্ট চালু হয়েছে', 'Top-bar animation enabled') : L('টপ-বার অ্যানিমেটেড ইফেক্ট বন্ধ হয়েছে', 'Top-bar animation off'));
-        };
-      }
+
       document.getElementById('v303-sub-clean').onchange = async (e) => {
         await S().saveSetting('cleanHomeMode', e.target.checked);
         applyFintechDisplayState();
@@ -3796,7 +3953,13 @@ window.App = window.App || {};
         await S().saveSetting('colorBlindSafe', e.target.checked);
         applyFintechDisplayState();
         renderCalmHomeLedger();
-        U().toast(e.target.checked ? L('কালার-ব্লাইন্ড সেফ মোড (নীল/কমলা) চালু', 'Color-Blind Safe Mode (Blue/Orange) ON') : L('স্বাভাবিক আয়-ব্যয় রঙ চালু', 'Standard colors restored'));
+        U().toast(e.target.checked ? L('কালার-ব্লাইন্ড সেফ মোড চালু', 'Color-Blind Safe Mode ON') : L('স্বাভাবিক রঙ চালু', 'Standard colors restored'));
+      };
+      document.getElementById('v363-sub-motion').onchange = async (e) => {
+        await S().saveSetting('reducedMotion', e.target.checked);
+        applyFintechDisplayState();
+        updateContextTopBar();
+        U().toast(e.target.checked ? L('ব্যাটারি সেভার ও রিডিউস মোশন চালু', 'Battery Saver / Reduced Motion ON') : L('স্বাভাবিক অ্যানিমেশন চালু', 'Standard motion restored'));
       };
       const wideEl = document.getElementById('v342-sub-wide');
       if (wideEl) {
@@ -3808,34 +3971,129 @@ window.App = window.App || {};
           U().toast(on ? L('ডেস্কটপ ওয়াইড ভিউ চালু হয়েছে', 'Desktop Wide Layout enabled') : L('সাধারণ মোবাইল ভিউ চালু হয়েছে', 'Compact view restored'));
         };
       }
+
+      document.getElementById('v363-pset-exp').onclick = () => exportSettingsPresetJson();
+      document.getElementById('v363-pset-imp').onchange = (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (f) importSettingsPresetJson(f);
+      };
+      document.getElementById('v363-pset-rst').onclick = () => resetAllSettingsToDefault();
     });
   }
 
-  /* --- Native Language Sub-Page --- */
+  /* =========================================================
+     v3.6.3 — LANGUAGE & REGIONAL FORMATTING STUDIO
+     ========================================================= */
   function openLanguageSubpage() {
-    openSettingsSubpage('language', L('ভাষা নির্বাচন', 'Language'), (body) => {
+    openSettingsSubpage('language', L('ভাষা ও আঞ্চলিক ফরম্যাট', 'Language & Regional Studio'), (body) => {
+      const st = (S() && S().settings) || {};
       const en = isEn();
+      const useBnDig = Boolean(st.bnDigits && (st.bnDigitsManual === true || (!en && st.bnDigitsManual !== false)));
+      const curSym = st.currencySymbol || '৳';
+      const curFmt = st.numberFormat === 'intl' ? 'intl' : 'in';
+      const curWeek = st.weekStartDay !== undefined ? Number(st.weekStartDay) : 6;
+      const esc = (s) => U().escapeHtml(String(s || ''));
+
+      const currencies = [
+        ['৳', 'BDT', L('টাকা', 'Taka')],
+        ['$', 'USD', L('ডলার', 'Dollar')],
+        ['₹', 'INR', L('রুপি', 'Rupee')],
+        ['€', 'EUR', L('ইউরো', 'Euro')],
+        ['£', 'GBP', L('পাউন্ড', 'Pound')],
+        ['﷼', 'SAR', L('রিয়াল', 'Riyal')]
+      ];
+      const weekNames = {
+        6: L('শনিবার (Saturday)', 'Saturday'),
+        0: L('রবিবার (Sunday)', 'Sunday'),
+        1: L('সোমবার (Monday)', 'Monday')
+      };
+
+      const sampleAmt = fmtAmt(125450.5, false);
+      const sampleDate = formatReadableDate(U().todayISO());
+
       body.innerHTML = `
-        <div class="v303-group">
-          <button type="button" class="v303-row" id="v303-lang-bn">
-            <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">বাংলা (Bengali)</span>
-              <span class="v303-row-sub">অ্যাপের সব মেনু ও হিসাব বাংলায় দেখুন</span>
+        <div class="v363-studio-shell no-translate">
+          <div class="v361-sec-lbl">${L('অ্যাপের ভাষা (Interface Language)', 'App Interface Language')}</div>
+          <div class="v303-group">
+            <button type="button" class="v303-row" id="v303-lang-bn">
+              <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
+              <div class="v303-row-main">
+                <span class="v303-row-title">বাংলা (Bengali)</span>
+                <span class="v303-row-sub v363-wrap-sub">অ্যাপের সব মেনু, রিপোর্ট ও হিসাব বাংলায় দেখুন</span>
+              </div>
+              <span class="v303-radio-dot ${!en ? 'on' : ''}"></span>
+            </button>
+            <button type="button" class="v303-row" id="v303-lang-en">
+              <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
+              <div class="v303-row-main">
+                <span class="v303-row-title">English</span>
+                <span class="v303-row-sub v363-wrap-sub">Display all menus, reports & labels in English</span>
+              </div>
+              <span class="v303-radio-dot ${en ? 'on' : ''}"></span>
+            </button>
+          </div>
+
+          <div class="v361-sec-lbl">${L('সংখ্যা ও নাম্বার ফরম্যাট', 'Numeral Script & Grouping')}</div>
+          <div class="v303-group">
+            <div class="v303-sec-pad">
+              <div class="v303-opt-head">
+                <div class="v303-opt-title">${L('সংখ্যার ধরন (স্বাধীন নির্বাচন)', 'Numeral Script (Independent)')}</div>
+                <div class="v303-opt-sub">${L('বাংলা ভাষাতেও চাইলে ইংরেজি সংখ্যা (0123) ব্যবহার করতে পারবেন', 'Choose Bengali or English digits independently of language')}</div>
+              </div>
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${!useBnDig ? 'active' : ''}" data-s-dig="en">0123 (${L('ইংরেজি', 'English')})</button>
+                <button type="button" class="segment-btn ${useBnDig ? 'active' : ''}" data-s-dig="bn">০১২৩ (${L('বাংলা', 'Bengali')})</button>
+              </div>
             </div>
-            <span class="v303-radio-dot ${!en ? 'on' : ''}"></span>
-          </button>
-          <button type="button" class="v303-row" id="v303-lang-en">
-            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">English</span>
-              <span class="v303-row-sub">Display all menus, navigation & labels in English</span>
+
+            <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
+              <div class="v303-opt-head">
+                <div class="v303-opt-title">${L('কমা গ্রুপিং স্টাইল', 'Number Grouping Format')}</div>
+              </div>
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${curFmt === 'in' ? 'active' : ''}" data-s-nf="in">1,25,000 (${L('লাখ/কোটি', 'South Asian')})</button>
+                <button type="button" class="segment-btn ${curFmt === 'intl' ? 'active' : ''}" data-s-nf="intl">125,000 (${L('আন্তর্জাতিক', 'Intl')})</button>
+              </div>
             </div>
-            <span class="v303-radio-dot ${en ? 'on' : ''}"></span>
-          </button>
+          </div>
+
+          <div class="v361-sec-lbl">${L('মুদ্রা নির্বাচন (Currency)', 'Currency Symbol')}</div>
+          <div class="v362-card">
+            <div class="v363-cur-grid">
+              ${currencies.map(([sym, code, nm]) => `
+                <button type="button" class="v363-cur-btn${curSym === sym ? ' active' : ''}" data-s-cur="${esc(sym)}">
+                  <strong>${esc(sym)}</strong>
+                  <span>${esc(code)} · ${esc(nm)}</span>
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm btn-block" id="v363-open-fx">${makeSvg(EXTRA_SVG_PATHS.coins, '')} ${L('লাইভ কারেন্সি কনভার্টার খুলুন ↗', 'Open Live Currency Converter ↗')}</button>
+          </div>
+
+          <div class="v361-sec-lbl">${L('সপ্তাহের প্রথম দিন', 'First Day of Week')}</div>
+          <div class="v303-group">
+            <div class="v303-sec-pad">
+              <div class="segment" style="margin:0;">
+                <button type="button" class="segment-btn ${curWeek === 6 ? 'active' : ''}" data-s-wk="6">${L('শনিবার', 'Sat')}</button>
+                <button type="button" class="segment-btn ${curWeek === 0 ? 'active' : ''}" data-s-wk="0">${L('রবিবার', 'Sun')}</button>
+                <button type="button" class="segment-btn ${curWeek === 1 ? 'active' : ''}" data-s-wk="1">${L('সোমবার', 'Mon')}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="v363-reg-preview">
+            <div class="v363-rp-lbl">${L('লাইভ ফরম্যাট প্রিভিউ', 'LIVE FORMAT PREVIEW')}</div>
+            <div class="v363-rp-grid">
+              <div><span>${L('টাকার অঙ্ক', 'Amount')}</span><strong>${esc(sampleAmt)}</strong></div>
+              <div><span>${L('আজকের তারিখ', 'Date')}</span><strong>${esc(sampleDate)}</strong></div>
+              <div><span>${L('সপ্তাহ শুরু', 'Week Starts')}</span><strong>${esc(weekNames[curWeek] || weekNames[6])}</strong></div>
+            </div>
+          </div>
         </div>
       `;
-      const pick = async (lang) => {
+
+      const pickLang = async (lang) => {
         U().haptic(10);
         if (App.I18n && typeof App.I18n.setLang === 'function') {
           await App.I18n.setLang(lang);
@@ -3845,10 +4103,54 @@ window.App = window.App || {};
         }
         syncBottomNavLanguage();
         updateContextTopBar('more');
+        renderCalmHomeLedger();
+        renderCalmSettingsHubOnly();
         openLanguageSubpage();
       };
-      document.getElementById('v303-lang-bn').onclick = () => pick('bn');
-      document.getElementById('v303-lang-en').onclick = () => pick('en');
+      document.getElementById('v303-lang-bn').onclick = () => pickLang('bn');
+      document.getElementById('v303-lang-en').onclick = () => pickLang('en');
+
+      body.querySelectorAll('[data-s-dig]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(8);
+          const isBnD = b.getAttribute('data-s-dig') === 'bn';
+          await S().saveSetting('bnDigits', isBnD);
+          await S().saveSetting('bnDigitsManual', isBnD);
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          renderCalmHomeLedger();
+          openLanguageSubpage();
+        };
+      });
+      body.querySelectorAll('[data-s-nf]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(8);
+          await S().saveSetting('numberFormat', b.getAttribute('data-s-nf'));
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          renderCalmHomeLedger();
+          openLanguageSubpage();
+        };
+      });
+      body.querySelectorAll('[data-s-cur]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(9);
+          const sym = b.getAttribute('data-s-cur');
+          await S().saveSetting('currencySymbol', sym);
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          renderCalmHomeLedger();
+          renderCalmSettingsHubOnly();
+          openLanguageSubpage();
+          U().toast(L(`মুদ্রা পরিবর্তন হয়েছে: ${sym}`, `Currency set to ${sym}`));
+        };
+      });
+      body.querySelectorAll('[data-s-wk]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(7);
+          await S().saveSetting('weekStartDay', Number(b.getAttribute('data-s-wk')));
+          openLanguageSubpage();
+        };
+      });
+      const fxBtn = document.getElementById('v363-open-fx');
+      if (fxBtn) fxBtn.onclick = () => { if (App.V35 && App.V35.openCurrency) App.V35.openCurrency(); };
     });
   }
 
@@ -3873,7 +4175,11 @@ window.App = window.App || {};
     if (el.querySelectorAll) {
       el.querySelectorAll('.setting-row').forEach((r) => {
         const rt = (r.textContent || '').toLowerCase();
-        if (rt.includes('টপ বার ডাইনামিক') || rt.includes('dynamic top-bar') || rt.includes('54টি 3d')) {
+        if (rt.includes('টপ বার ডাইনামিক') || rt.includes('dynamic top-bar') || rt.includes('54টি 3d')
+          || rt.includes('বাংলা সংখ্যা') || rt.includes('bangla numerals')
+          || rt.includes('হালকা ভাইব্রেশন') || rt.includes('haptic')
+          || rt.includes('মাস শুরুর তারিখ') || rt.includes('month start')
+          || rt.includes('সক্রিয় হিসাব খাতা') || rt.includes('active ledger')) {
           r.style.display = 'none';
         }
       });
@@ -4852,6 +5158,8 @@ window.App = window.App || {};
       { id: 'ledgers', title: L('হিসাব খাতা ও অ্যাকাউন্ট সেটিংস', 'Ledgers & Account Settings'), sub: L('একাধিক খাতা, জের, বকেয়া, কারেন্সি ও অফলাইন সুইচ', 'Multi-ledger, carry-forward, currency & offline'), kw: 'ledger account currency wallet offline carry forward খাতা হিসাব মুদ্রা ওয়ালেট অফলাইন জের', ico: 'sliders', tone: 'blue', run: () => openAccountSettingsSubpage() },
       { id: 'wallets', title: L('ওয়ালেট ম্যানেজার (ক্যাশ/বিকাশ/ব্যাংক)', 'Wallets Manager'), sub: L('নতুন ওয়ালেট যোগ বা শুরুর ব্যালেন্স আপডেট', 'Add wallets or adjust opening balance'), kw: 'wallet bkash nagad cash bank balance ওয়ালেট বিকাশ নগদ ব্যাংক ব্যালেন্স', ico: 'walletMini', tone: 'emerald', run: () => (App.UI && App.UI.openWalletsModal ? App.UI.openWalletsModal() : openAccountSettingsSubpage()) },
       { id: 'appearance', title: L('ডিজাইন, থিম ও ফন্ট', 'Appearance, Theme & Typography'), sub: L('লাইট, ডার্ক, AMOLED, অ্যাকসেন্ট, ফন্ট ও উইজেট', 'Light, Dark, AMOLED, accent, font & widgets'), kw: 'theme dark light amoled color accent font size widget থিম ডার্ক লাইট রঙ ফন্ট উইজেট ডিজাইন', ico: 'palette', tone: 'violet', run: () => openAppearanceSubpage() },
+      { id: 'density', title: L('কার্ড ডেনসিটি, ব্যাটারি সেভার ও সেটিংস প্রিসেট', 'Card Density, Battery Saver & Settings Preset'), sub: L('কম্প্যাক্ট/প্রশস্ত লেআউট, রিডিউস মোশন ও প্রিসেট এক্সপোর্ট', 'Compact/spacious density, reduced motion & presets'), kw: 'density compact spacious battery motion preset export reset ডেনসিটি কম্প্যাক্ট ব্যাটারি মোশন প্রিসেট', ico: 'sparkles', tone: 'violet', run: () => openAppearanceSubpage() },
+      { id: 'numeral', title: L('সংখ্যা স্ক্রিপ্ট (০১২৩/0123), মুদ্রা ও নাম্বার ফরম্যাট', 'Numerals (০১২৩/0123), Currency & Grouping'), sub: L('স্বাধীন ডিজিট, লাখ/কোটি বনাম আন্তর্জাতিক ফরম্যাট ও সপ্তাহ শুরু', 'Independent digits, South Asian vs Intl grouping & week start'), kw: 'digit numeral bangla english format lakh million week start সংখ্যা ডিজিট লাখ কোটি সপ্তাহ', ico: 'globe', tone: 'amber', run: () => openLanguageSubpage() },
       { id: 'language', title: L('ভাষা নির্বাচন (বাংলা / English)', 'Language (Bengali / English)'), sub: L('অ্যাপের ভাষা পরিবর্তন করুন', 'Switch app interface language'), kw: 'language bangla english translate ভাষা বাংলা ইংরেজি', ico: 'globe', tone: 'amber', run: () => openLanguageSubpage() },
       { id: 'currency', title: L('মুদ্রা ও এক্সচেঞ্জ কনভার্টার', 'Currency & Live Converter'), sub: L('৳ BDT, $ USD, ₹ INR, € EUR কনভার্টার', 'Switch currency symbol & convert rates'), kw: 'currency bdt usd taka symbol dollar মুদ্রা টাকা ডলার', ico: 'coins', tone: 'amber', run: () => (App.V35 && App.V35.openCurrency ? App.V35.openCurrency() : openAccountSettingsSubpage()) },
       { id: 'security', title: L('পিন লক, ফিঙ্গারপ্রিন্ট ও প্রাইভেসি', 'PIN Lock, Biometric & Privacy'), sub: L('৪-সংখ্যার পিন, বায়োমেট্রিক ও ডিকয় পিন', '4-digit PIN, fingerprint & decoy vault'), kw: 'pin lock fingerprint biometric privacy decoy security পিন লক ফিঙ্গারপ্রিন্ট প্রাইভেসি সিকিউরিটি', ico: 'shieldCheck', tone: 'emerald', run: () => openSecuritySubpage() },
@@ -6034,119 +6342,290 @@ window.App = window.App || {};
     return st.currencySymbol || st.currency || '৳';
   }
 
+  function applyOptionalBnDigits(str) {
+    const st = (S() && S().settings) || {};
+    if (!st.bnDigits) return str;
+    if (st.bnDigitsManual === false) return str;
+    if (isEn() && st.bnDigitsManual !== true) return str;
+    const map = '০১২৩৪৫৬৭৮৯';
+    return String(str).replace(/\d/g, (d) => map[Number(d)]);
+  }
+
   function fmtAmt(val, forcePrivate) {
-    const isPriv = forcePrivate !== undefined ? forcePrivate : Boolean(S() && S().settings && S().settings.privacyMode);
+    const st = (S() && S().settings) || {};
+    const isPriv = forcePrivate !== undefined ? forcePrivate : Boolean(st.privacyMode);
     if (isPriv) return '••••';
     const rounded = Math.round((Number(val) || 0) * 100) / 100;
     const num = Math.abs(rounded) < 0.005 ? 0 : rounded;
     const neg = num < 0;
     const abs = Math.abs(num);
-    const formatted = abs.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-    return `${neg ? '-' : ''}${getCurrencySym()}${formatted}`;
+    const loc = st.numberFormat === 'intl' ? 'en-US' : 'en-IN';
+    const formatted = abs.toLocaleString(loc, { maximumFractionDigits: 2 });
+    return applyOptionalBnDigits(`${neg ? '-' : ''}${getCurrencySym()}${formatted}`);
   }
 
   function fmtPlainNum(val, forcePrivate) {
-    const isPriv = forcePrivate !== undefined ? forcePrivate : Boolean(S() && S().settings && S().settings.privacyMode);
+    const st = (S() && S().settings) || {};
+    const isPriv = forcePrivate !== undefined ? forcePrivate : Boolean(st.privacyMode);
     if (isPriv) return '••';
     const num = Math.round((Number(val) || 0) * 100) / 100;
-    return num.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const loc = st.numberFormat === 'intl' ? 'en-US' : 'en-IN';
+    return applyOptionalBnDigits(num.toLocaleString(loc, { maximumFractionDigits: 2 }));
   }
 
   /* --- Smart Account Settings Sub-Page --- */
+  /* =========================================================
+     v3.6.3 — ACCOUNT, MULTI-LEDGER & ACCOUNTING RULES STUDIO
+     ========================================================= */
+  function buildLiveFormulaText(prefs, cycleDay) {
+    const parts = [L('আয় − ব্যয়', 'Income − Expense')];
+    if (prefs.carryOverLastMonth) {
+      parts.push(prefs.remainingAsIncome
+        ? L('+ গত মাসের জের (আয়ে যোগ)', '+ Prev Carry (as Income)')
+        : L('+ গত মাসের জের', '+ Prev Month Carry'));
+    }
+    if (prefs.duesInSummary) parts.push(L('+ বকেয়া (পাওনা − দেনা)', '+ Unpaid Dues'));
+    const cyc = Number(cycleDay || 1) > 1
+      ? L(` · প্রতি মাসের ${cycleDay} তারিখ নতুন সাইকেল`, ` · Cycle starts day ${cycleDay}`)
+      : L(' · প্রতি মাসের ১ তারিখ নতুন সাইকেল', ' · Cycle starts 1st of month');
+    return `${L('ব্যালেন্স', 'Balance')} = ${parts.join(' ')}${cyc}`;
+  }
+
   function openAccountSettingsSubpage() {
-    openSettingsSubpage('account_smart', L('অ্যাকাউন্ট ও অ্যাপ সেটিংস', 'Account Settings'), (body) => {
+    openSettingsSubpage('account_smart', L('অ্যাকাউন্ট ও লেজার স্টুডিও', 'Ledgers & Accounting Studio'), (body) => {
       activeSubpageBucket = 'account';
+      const st = (S() && S().settings) || {};
       const prefs = getLedgerPrefs();
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const accounts = (S() && Array.isArray(S().accounts)) ? S().accounts : [];
+      const activeAccId = S() ? S().activeAccountId : '';
+      const wallets = (S() && typeof S().getAccountWallets === 'function') ? S().getAccountWallets() : [];
+      const cycleDay = Math.max(1, Math.min(28, Number(st.monthStartDay || 1)));
+      const budgetAlertPct = [70, 80, 90].includes(Number(st.budgetAlertPct)) ? Number(st.budgetAlertPct) : 80;
+
+      const ledgerCardsHtml = accounts.map((acc) => {
+        const accWals = (S().wallets || []).filter((w) => w.accountId === acc.id);
+        let bal = 0;
+        accWals.forEach((w) => {
+          bal += (typeof S().getWalletBalance === 'function') ? U().safeNum(S().getWalletBalance(w.id)) : U().safeNum(w.initialBalance);
+        });
+        const txCnt = (S().transactions || []).filter((t) => t.accountId === acc.id).length;
+        const isAct = acc.id === activeAccId;
+        return `
+          <button type="button" class="v363-led-card${isAct ? ' active' : ''}" data-sw-acc="${esc(acc.id)}">
+            <div class="v363-lc-top">
+              <span class="v363-lc-name">${esc(acc.name || L('হিসাব খাতা', 'Ledger'))}</span>
+              ${isAct ? `<span class="v363-lc-dot">✓</span>` : ''}
+            </div>
+            <strong class="v363-lc-bal">${esc(fmtAmt(bal, false))}</strong>
+            <small class="v363-lc-sub">${L(`${txCnt}টি হিসাব · ${accWals.length} ওয়ালেট`, `${txCnt} entries · ${accWals.length} wallets`)}</small>
+          </button>
+        `;
+      }).join('');
 
       const smartCards = document.createElement('div');
-      smartCards.style.cssText = 'display:flex;flex-direction:column;gap:14px;';
+      smartCards.className = 'v363-studio-shell no-translate';
       smartCards.innerHTML = `
-        <div class="v303-group">
-          <button type="button" class="v303-row" id="v308-open-widget-cust">
-            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.layoutGrid, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('হোম উইজেট কাস্টমাইজ', 'Customize Home Widgets')}</span>
-              <span class="v303-row-sub">${L('হোমে কোন কার্ড দেখাবে ও সাজানোর ক্রম ঠিক করুন', 'Show, hide & reorder cards on Home screen')}</span>
-            </div>
-            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+        <div class="v361-sec-lbl">${L(`সক্রিয় হিসাব খাতা (${accounts.length}টি)`, `Active Ledgers (${accounts.length})`)}</div>
+        <div class="v363-led-strip">
+          ${ledgerCardsHtml}
+          <button type="button" class="v363-led-card is-add" id="v363-led-manage">
+            <span class="v363-lc-plus">+</span>
+            <strong class="v363-lc-bal" style="font-size:0.8rem;">${L('নতুন / ম্যানেজ', 'New / Manage')}</strong>
+            <small class="v363-lc-sub">${L('খাতা যোগ বা এডিট', 'Add or rename')}</small>
           </button>
+        </div>
 
-          <div class="v303-row" style="cursor:default;">
-            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.clipboard, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('ক্লিন লেজার হোম ভিউ', 'Calm Ledger Home View')}</span>
-              <span class="v303-row-sub">${L('আজ/মাস/মোট সারাংশ ও তারিখভিত্তিক শান্ত তালিকা', 'Minimal summary card & date-grouped ledger on Home')}</span>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-calmhome" ${prefs.calmHomeLedger ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div class="v303-row" style="cursor:default;">
-            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('অটো ক্যাটাগরি নির্বাচন', 'Auto Category Select')}</span>
-              <span class="v303-row-sub">${L('আগের এন্ট্রি দেখে নোট থেকেই ক্যাটাগরি বাছাই হবে', 'From the description, as in your past entries')}</span>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-autocat" ${prefs.autoCategory ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div class="v303-row" style="cursor:default;">
-            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.calcMini, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('ইনলাইন ক্যালকুলেটর অ্যামাউন্ট', 'Inline Amount Calculator')}</span>
-              <span class="v303-row-sub">${L('টাকার ঘরে 120+45+80 লিখেই সরাসরি যোগফল বসান', 'Quick math sum inside the transaction amount box')}</span>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-calc" ${prefs.inlineCalc ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
+        <div class="v361-sec-lbl">${L('অ্যাকাউন্টিং নিয়ম ও লাইভ ফর্মুলা', 'Accounting Rules & Live Formula')}</div>
+        <div class="v363-formula-box" id="v363-formula-box">
+          <span class="v363-fb-tag">${L('লাইভ হিসাব ফর্মুলা', 'ACTIVE FORMULA')}</span>
+          <strong id="v363-formula-txt">${esc(buildLiveFormulaText(prefs, cycleDay))}</strong>
         </div>
 
         <div class="v303-group">
           <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.calendar, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('মাসিক সাইকেল শুরুর তারিখ', 'Monthly Cycle Start Day')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('বেতন বা মাসের হিসাব যে তারিখ থেকে শুরু হয় (১–২৮)', 'Day of month your billing cycle starts (1–28)')}</span>
+            </div>
+            <select id="v363-cycle-day" class="v363-mini-sel" aria-label="Cycle Day">
+              ${Array.from({ length: 28 }, (_, i) => i + 1).map((d) => `<option value="${d}" ${cycleDay === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="v303-row" style="cursor:default;">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.clock, '')}</span>
             <div class="v303-row-main">
-              <span class="v303-row-title">${L('গত মাসের অবশিষ্ট যোগ', "Last Month's Remaining")}</span>
-              <span class="v303-row-sub">${L('নতুন মাসে গত মাসের অবশিষ্ট ব্যালেন্স অটো যুক্ত হবে', 'Added to the new month automatically')}</span>
+              <span class="v303-row-title">${L('গত মাসের অবশিষ্ট যোগ', "Carry Over Last Month")}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('নতুন মাসে গত মাসের অবশিষ্ট ব্যালেন্স অটো যুক্ত হবে', "Automatically carry last month's balance into the new month")}</span>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-carry" ${prefs.carryOverLastMonth ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="v303-pref-carry" ${prefs.carryOverLastMonth ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
 
           <div class="v303-row" style="cursor:default;">
             <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.walletMini, '')}</span>
             <div class="v303-row-main">
               <span class="v303-row-title">${L('অবশিষ্ট ব্যালেন্স আয় হিসেবে', 'Remaining Balance as Income')}</span>
-              <span class="v303-row-sub">${L('গত মাসের অবশিষ্ট এই মাসের আয়ে (ঘাটতি হলে ব্যয়ে) ধরবে', "Last month's remaining counts in income (expense when short)")}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('গত মাসের অবশিষ্ট এই মাসের আয়ে (ঘাটতি হলে ব্যয়ে) ধরবে', "Count last month's carry-over inside this month's income")}</span>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-reminc" ${prefs.remainingAsIncome ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="v303-pref-reminc" ${prefs.remainingAsIncome ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
 
           <div class="v303-row" style="cursor:default;">
             <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.swapArrows, '')}</span>
             <div class="v303-row-main">
-              <span class="v303-row-title">${L('আয়-ব্যয়ে বকেয়া যুক্ত', 'Dues in Income & Expense')}</span>
-              <span class="v303-row-sub">${L('হোম সারাংশে অপরিশোধিত পাওনা ও দেনা যুক্ত দেখাবে', 'Include unpaid receivables & payables in summary')}</span>
+              <span class="v303-row-title">${L('আয়-ব্যয়ে বকেয়া যুক্ত', 'Include Dues in Summary')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('হোম সারাংশে অপরিশোধিত পাওনা ও দেনা যুক্ত দেখাবে', 'Include unpaid receivables & payables in Home summary')}</span>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="v303-pref-dues" ${prefs.duesInSummary ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
+            <label class="switch"><input type="checkbox" id="v303-pref-dues" ${prefs.duesInSummary ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="v361-sec-lbl">${L('ওয়ালেট, ক্যাটাগরি ও বাজেট সতর্কতা', 'Wallets, Categories & Budget Alert')}</div>
+        <div class="v303-group">
+          ${wallets.length ? `
+            <div class="v303-row" style="cursor:default;">
+              <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.walletMini, '')}</span>
+              <div class="v303-row-main">
+                <span class="v303-row-title">${L('ডিফল্ট ওয়ালেট', 'Default Wallet')}</span>
+                <span class="v303-row-sub v363-wrap-sub">${L('নতুন লেনদেনে যে ওয়ালেট প্রথমে সিলেক্ট থাকবে', 'Pre-selected wallet for new entries')}</span>
+              </div>
+              <select id="v363-def-wal" class="v363-mini-sel" style="max-width:128px;">
+                ${wallets.map((w) => `<option value="${esc(w.id)}" ${(st.defaultWalletId || wallets[0].id) === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+
+          <div class="v303-sec-pad" style="border-top:1px solid var(--v303-divider);">
+            <div class="v303-opt-head">
+              <div class="v303-opt-title">${L('বাজেট সতর্কতা সীমা', 'Budget Warning Threshold')}</div>
+              <div class="v303-opt-sub">${L('মাসিক বাজেটের কত % খরচ হলে সতর্কতা দেখাবে', 'Alert when monthly budget spending crosses this %')}</div>
+            </div>
+            <div class="segment" style="margin:0;">
+              <button type="button" class="segment-btn ${budgetAlertPct === 70 ? 'active' : ''}" data-s-ba="70">70%</button>
+              <button type="button" class="segment-btn ${budgetAlertPct === 80 ? 'active' : ''}" data-s-ba="80">80%</button>
+              <button type="button" class="segment-btn ${budgetAlertPct === 90 ? 'active' : ''}" data-s-ba="90">90%</button>
+            </div>
+          </div>
+
+          <button type="button" class="v303-row" id="v363-open-wals">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.creditCard, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ওয়ালেট ম্যানেজার', 'Manage Wallets')}</span>
+              <span class="v303-row-sub">${L('ক্যাশ, বিকাশ, নগদ ও ব্যাংক ওয়ালেট সাজান', 'Add, edit or reconcile wallet balances')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v363-open-cats">
+            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.layoutGrid, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('কাস্টম ক্যাটাগরি ম্যানেজার', 'Manage Categories')}</span>
+              <span class="v303-row-sub">${L('নিজের মতো আয়-ব্যয়ের নতুন খাত যোগ করুন', 'Create custom income & expense categories')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+        </div>
+
+        <div class="v361-sec-lbl">${L('স্মার্ট এন্ট্রি ও অ্যাপ আচরণ', 'Smart Entry & Behavior')}</div>
+        <div class="v303-group">
+          <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.clipboard, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ক্লিন লেজার হোম ভিউ', 'Calm Ledger Home View')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('আজ/মাস/মোট সারাংশ ও তারিখভিত্তিক শান্ত তালিকা', 'Minimal summary card & date-grouped ledger on Home')}</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="v303-pref-calmhome" ${prefs.calmHomeLedger ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+
+          <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.sparkles, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('অটো ক্যাটাগরি নির্বাচন', 'Auto Category Select')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('আগের এন্ট্রি দেখে নোট থেকেই ক্যাটাগরি বাছাই হবে', 'Auto-pick category from note using your history')}</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="v303-pref-autocat" ${prefs.autoCategory ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+
+          <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.calcMini, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ইনলাইন ক্যালকুলেটর অ্যামাউন্ট', 'Inline Amount Calculator')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('টাকার ঘরে 120+45+80 লিখেই সরাসরি যোগফল বসান', 'Type math expressions like 120+45 right in amount box')}</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="v303-pref-calc" ${prefs.inlineCalc ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+
+          <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.activity, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('হ্যাপটিক ভাইব্রেশন ফিডব্যাক', 'Haptic Vibration Feedback')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('বাটন ট্যাপ ও সেভ করার সময় হালকা স্পর্শ অনুভূতি', 'Subtle tactile pulse on taps & saves')}</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="v363-pref-haptic" ${st.hapticEnabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
         </div>
       `;
       body.appendChild(smartCards);
+
+      smartCards.querySelectorAll('[data-sw-acc]').forEach((btn) => {
+        btn.onclick = async () => {
+          const aid = btn.getAttribute('data-sw-acc');
+          if (!aid || aid === S().activeAccountId) return;
+          U().haptic(10);
+          if (App.Core && typeof App.Core.switchAccount === 'function') {
+            await App.Core.switchAccount(aid);
+          } else {
+            S().activeAccountId = aid;
+            await S().saveSetting('activeAccountId', aid);
+            if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          }
+          if (App.Design && typeof App.Design.refreshAccountUI === 'function') App.Design.refreshAccountUI();
+          openAccountSettingsSubpage();
+        };
+      });
+      const ledMng = document.getElementById('v363-led-manage');
+      if (ledMng) ledMng.onclick = () => { if (App.UI && App.UI.openAccountModal) App.UI.openAccountModal(); };
+
+      const updateFormula = () => {
+        const fEl = document.getElementById('v363-formula-txt');
+        const cDay = Number((document.getElementById('v363-cycle-day') || {}).value || st.monthStartDay || 1);
+        if (fEl) fEl.textContent = buildLiveFormulaText(getLedgerPrefs(), cDay);
+      };
+
+      const cycEl = document.getElementById('v363-cycle-day');
+      if (cycEl) {
+        cycEl.onchange = async (e) => {
+          const d = Math.max(1, Math.min(28, Number(e.target.value) || 1));
+          await S().saveSetting('monthStartDay', d);
+          updateFormula();
+          renderCalmHomeLedger();
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          U().toast(L(`মাসিক সাইকেল ${d} তারিখ থেকে শুরু হবে`, `Monthly cycle starts on day ${d}`));
+        };
+      }
+
+      const defWalEl = document.getElementById('v363-def-wal');
+      if (defWalEl) {
+        defWalEl.onchange = async (e) => {
+          await S().saveSetting('defaultWalletId', e.target.value);
+          U().toast(L('ডিফল্ট ওয়ালেট আপডেট হয়েছে', 'Default wallet updated'));
+        };
+      }
+
+      smartCards.querySelectorAll('[data-s-ba]').forEach((b) => {
+        b.onclick = async () => {
+          U().haptic(7);
+          const pct = Number(b.getAttribute('data-s-ba')) || 80;
+          await S().saveSetting('budgetAlertPct', pct);
+          smartCards.querySelectorAll('[data-s-ba]').forEach((x) => x.classList.toggle('active', x === b));
+          U().toast(L(`বাজেট সতর্কতা ${pct}% সেট হয়েছে`, `Budget warning set to ${pct}%`));
+        };
+      });
+
+      document.getElementById('v363-open-wals').onclick = () => { if (App.UI && App.UI.openWalletsModal) App.UI.openWalletsModal(); };
+      document.getElementById('v363-open-cats').onclick = () => { if (App.UI && App.UI.openCategoriesModal) App.UI.openCategoriesModal(); };
 
       const bindToggle = (id, prefKey, refreshHome) => {
         const el = document.getElementById(id);
@@ -6154,11 +6633,10 @@ window.App = window.App || {};
         el.onchange = (e) => {
           U().haptic(8);
           saveLedgerPref(prefKey, e.target.checked);
+          updateFormula();
           if (refreshHome) renderCalmHomeLedger();
         };
       };
-      const wCustBtn = document.getElementById('v308-open-widget-cust');
-      if (wCustBtn) wCustBtn.onclick = () => openHomeWidgetsCustomizerModal();
       bindToggle('v303-pref-calmhome', 'calmHomeLedger', true);
       bindToggle('v303-pref-autocat', 'autoCategory', false);
       bindToggle('v303-pref-calc', 'inlineCalc', false);
@@ -6166,7 +6644,14 @@ window.App = window.App || {};
       bindToggle('v303-pref-reminc', 'remainingAsIncome', true);
       bindToggle('v303-pref-dues', 'duesInSummary', true);
 
-      /* Mount all existing legacy Account Settings cards right underneath (zero feature loss) */
+      const hapEl = document.getElementById('v363-pref-haptic');
+      if (hapEl) {
+        hapEl.onchange = async (e) => {
+          await S().saveSetting('hapticEnabled', e.target.checked);
+          U().toast(e.target.checked ? L('হ্যাপটিক ফিডব্যাক চালু', 'Haptic feedback ON') : L('হ্যাপটিক ফিডব্যাক বন্ধ', 'Haptic feedback OFF'));
+        };
+      }
+
       (settingsBuckets.account || []).forEach((node) => {
         if (node && node.parentNode) {
           node.style.display = '';
@@ -6881,16 +7366,16 @@ window.App = window.App || {};
   /* --- v3.0.8 WORKING HOME WIDGETS ENGINE (Live Show/Hide & Reorder on Calm Home!) --- */
   const HOME_WIDGETS_KEY = 'ortholipi_v308_home_widgets';
   const DEFAULT_HOME_WIDGETS = [
-    { id: 'summary', bn: 'মোট ব্যালেন্স ও সারাংশ কার্ড', en: 'Total Balance & Summary Card', on: true },
-    { id: 'quickDock', bn: 'কুইক অ্যাকশন ডক (+আয় / -ব্যয় / ট্রান্সফার / SMS)', en: 'Quick Action Dock (Add / Transfer / SMS)', on: true },
-    { id: 'insight', bn: 'স্মার্ট ইনসাইট ও সঞ্চয় তথ্য', en: 'Smart Insight & Savings', on: true },
-    { id: 'wallets', bn: 'ওয়ালেট সমূহ', en: 'Wallets Strip', on: true },
-    { id: 'quickEntry', bn: 'কুইক এন্ট্রি শর্টকাট (+আয় / -ব্যয়)', en: 'Quick Entry Shortcuts', on: false },
+    { id: 'summary', bn: 'মোট ব্যালেন্স ও সারাংশ', en: 'Balance & Summary Card', on: true },
+    { id: 'quickDock', bn: 'কুইক অ্যাকশন ডক', en: 'Quick Action Dock', on: true },
+    { id: 'insight', bn: 'স্মার্ট ইনসাইট ও সঞ্চয়', en: 'Smart Insights', on: true },
+    { id: 'wallets', bn: 'ওয়ালেট স্ট্রিপ', en: 'Wallets Strip', on: true },
+    { id: 'quickEntry', bn: 'কুইক এন্ট্রি বাটন', en: 'Quick Entry Buttons', on: false },
     { id: 'budget', bn: 'বাজেট সতর্কতা', en: 'Budget Alerts', on: false },
-    { id: 'dues', bn: 'দেনা-পাওনা সারসংক্ষেপ', en: 'Dues & Receivables Summary', on: false },
-    { id: 'notes', bn: 'নোটস ও বাকি টাস্ক সমূহ', en: 'Notes & Pending Tasks', on: true },
-    { id: 'forecast', bn: 'স্মার্ট ফোরকাস্ট ও কুইক বার (১-লাইন / SMS)', en: 'Smart Forecast & Quick Bar (1-Line / SMS)', on: true },
-    { id: 'ledger', bn: 'সাম্প্রতিক লেনদেন ও সার্চ', en: 'Search & Recent Transactions', on: true }
+    { id: 'dues', bn: 'দেনা-পাওনা সারসংক্ষেপ', en: 'Dues Summary', on: false },
+    { id: 'notes', bn: 'নোটস ও বাকি টাস্ক', en: 'Notes & Tasks', on: true },
+    { id: 'forecast', bn: 'স্মার্ট ফোরকাস্ট বার', en: 'Smart Forecast Bar', on: true },
+    { id: 'ledger', bn: 'লেনদেন তালিকা ও সার্চ', en: 'Transactions & Search', on: true }
   ];
 
   function getHomeWidgetsConfig() {
@@ -6992,15 +7477,25 @@ window.App = window.App || {};
             ${L('হোম স্ক্রিনে কোন কার্ডগুলো দেখাবে এবং কোনটির পর কোনটি থাকবে তা সাজিয়ে নিন:', 'Choose which cards appear on Home and in what order:')}
           </div>
           <div class="v303-group" id="v308-hw-list"></div>
-          <button type="button" class="btn btn-primary btn-block" id="v308-hw-save">
-            ${L('পরিবর্তন সেভ করুন', 'Save Changes')}
-          </button>
+          <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="v363-hw-reset">${L('ডিফল্ট রিসেট', 'Reset Default')}</button>
+            <button type="button" class="btn btn-primary btn-sm" id="v308-hw-save">${L('পরিবর্তন সেভ করুন', 'Save Changes')}</button>
+          </div>
         </div>
       `
     );
 
     setTimeout(() => {
       renderBody();
+      const rstBtn = document.getElementById('v363-hw-reset');
+      if (rstBtn) {
+        rstBtn.onclick = () => {
+          U().haptic(8);
+          draft = DEFAULT_HOME_WIDGETS.map((w) => Object.assign({}, w));
+          renderBody();
+          U().toast(L('ডিফল্ট ক্রম লোড হয়েছে — সেভ চাপুন', 'Default order loaded — tap Save'));
+        };
+      }
       const saveBtn = document.getElementById('v308-hw-save');
       if (saveBtn) {
         saveBtn.onclick = () => {
@@ -9181,7 +9676,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.6.2');
+      : (window.APP_VERSION || '3.6.3');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

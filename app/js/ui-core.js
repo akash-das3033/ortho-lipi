@@ -736,7 +736,7 @@ window.App = window.App || {};
             <div class="form-group">
               <label class="form-label" id="tx-wallet-label">ওয়ালেট</label>
               <select id="tx-wallet" class="form-control">
-                ${wallets.map((w) => `<option value="${w.id}" ${existing && existing.walletId === w.id ? 'selected' : ''}>${U().escapeHtml(w.name)}</option>`).join('')}
+                ${wallets.map((w) => `<option value="${w.id}" ${(existing ? existing.walletId : ((S().settings && S().settings.defaultWalletId) || '')) === w.id ? 'selected' : ''}>${U().escapeHtml(w.name)}</option>`).join('')}
               </select>
             </div>
             <div class="form-group ${initialType === 'transfer' ? '' : 'hidden'}" id="tx-to-wallet-group">

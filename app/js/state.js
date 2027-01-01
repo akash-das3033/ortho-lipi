@@ -188,18 +188,21 @@ window.App = window.App || {};
     },
 
     formatMoney(amount, forceShow = false) {
-      if (!forceShow && App.State && App.State.settings && App.State.settings.privacyMode) {
-        return '৳ •••••';
+      const st = (App.State && App.State.settings) || {};
+      const sym = st.currencySymbol || '৳';
+      if (!forceShow && st.privacyMode) {
+        return `${sym} •••••`;
       }
       const rawNum = this.safeNum(amount);
       const num = Math.abs(rawNum) < 0.005 ? 0 : Math.round(rawNum * 100) / 100;
       const sign = num < 0 ? '-' : '';
       const abs = Math.abs(num);
-      const formatted = abs.toLocaleString('en-IN', {
+      const locale = st.numberFormat === 'intl' ? 'en-US' : 'en-IN';
+      const formatted = abs.toLocaleString(locale, {
         minimumFractionDigits: abs % 1 === 0 ? 0 : 2,
         maximumFractionDigits: 2
       });
-      return this.toDigits(`${sign}৳ ${formatted}`);
+      return this.toDigits(`${sign}${sym} ${formatted}`);
     },
 
     formatMoneyVisible(amount) {
