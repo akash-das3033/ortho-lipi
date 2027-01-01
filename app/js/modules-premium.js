@@ -869,9 +869,12 @@ window.App = window.App || {};
         <div class="cal-weekdays">${weekdays.map((d) => `<div>${d}</div>`).join('')}</div>
         <div class="cal-grid" style="margin-bottom:14px;">${cells.join('')}</div>
 
-        <div class="section-header" style="margin-top:4px;">
+        <div class="section-header" style="margin-top:4px;gap:8px;flex-wrap:wrap;">
           <span class="section-title">${U().formatDateBn(calState.selectedDate)}</span>
-          <button type="button" class="section-action" onclick="App.UI.openTransactionModal(null, '${calState.selectedDate}')">+ এই তারিখে যোগ</button>
+          <div style="display:inline-flex;align-items:center;gap:10px;">
+            <button type="button" class="section-action" onclick="U().closeModal();if(App.Finance&&App.Finance.openRecordsWithFilter){App.Finance.openRecordsWithFilter({datePreset:'custom',dateFrom:'${calState.selectedDate}',dateTo:'${calState.selectedDate}'});}">${(S().settings && S().settings.appLang === 'en') ? 'View in Records ↗' : 'হিসাবে দেখুন ↗'}</button>
+            <button type="button" class="section-action" onclick="App.UI.openTransactionModal(null, '${calState.selectedDate}')">+ এই তারিখে যোগ</button>
+          </div>
         </div>
 
         ${selInfo.items.length
@@ -912,7 +915,10 @@ window.App = window.App || {};
       if (selectedTag && tagMap[selectedTag]) {
         const info = tagMap[selectedTag];
         const html = `
-          <button type="button" class="btn btn-secondary btn-sm" style="margin-bottom:10px;" onclick="App.Premium.openTagsModal()">‹ সব ট্যাগ দেখুন</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="App.Premium.openTagsModal()">‹ সব ট্যাগ দেখুন</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="U().closeModal();if(App.Finance&&App.Finance.openRecordsWithFilter){App.Finance.openRecordsWithFilter({search:'${U().escapeHtml(selectedTag)}'});}">${(S().settings && S().settings.appLang === 'en') ? 'Filter in Records ↗' : 'হিসাবে দেখুন ↗'}</button>
+          </div>
           <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:10px;">
             <div><div class="setting-sub">মোট আয়</div><div style="font-weight:700;color:var(--income);">${U().formatMoneyVisible(info.inc)}</div></div>
             <div><div class="setting-sub">মোট ব্যয়</div><div style="font-weight:700;color:var(--expense);">${U().formatMoneyVisible(info.exp)}</div></div>

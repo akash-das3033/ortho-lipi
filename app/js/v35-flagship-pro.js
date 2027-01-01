@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.5.5 — Enterprise Flagship Pro Engine
+   Ortho Lipi v3.5.8 — Enterprise Flagship Pro Engine
    1. Speed Suite: bKash/Nagad/Bank SMS Paste Parser (Double-Entry Fee),
       1-Line Bangla/Banglish NLP + Voice Entry, Smart Forecast, Income Sorter
    2. True PC Desktop Software Layout: Fixed Left Sidebar + 2-Col Home,
@@ -254,7 +254,7 @@ window.App = window.App || {};
       alg: 'AES-256-GCM',
       kdf: 'PBKDF2-SHA256-120000',
       createdAt: new Date().toISOString(),
-      appVersion: window.APP_VERSION || '3.5.5',
+      appVersion: window.APP_VERSION || '3.5.8',
       salt: bytesToBase64(salt),
       iv: bytesToBase64(iv),
       checksum,
@@ -441,7 +441,7 @@ window.App = window.App || {};
     };
   }
 
-  function openSmsParserModal() {
+  function openSmsParserModal(prefillText = '') {
     const wallets = (S() && typeof S().getAccountWallets === 'function') ? S().getAccountWallets() : [];
     const cats = (S() && Array.isArray(S().categories)) ? S().categories : [];
 
@@ -572,6 +572,10 @@ window.App = window.App || {};
       };
 
       inp.addEventListener('input', renderParsed);
+      if (prefillText && typeof prefillText === 'string' && prefillText.trim()) {
+        inp.value = prefillText.trim();
+        renderParsed();
+      }
       if (clipBtn) {
         clipBtn.onclick = async () => {
           try {
@@ -615,7 +619,7 @@ window.App = window.App || {};
     return { type, amount, walletId, categoryId, note };
   }
 
-  function openQuickLineModal() {
+  function openQuickLineModal(prefillText = '') {
     const wallets = (S() && typeof S().getAccountWallets === 'function') ? S().getAccountWallets() : [];
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -693,6 +697,10 @@ window.App = window.App || {};
       };
 
       inp.addEventListener('input', updatePrev);
+      if (prefillText && typeof prefillText === 'string' && prefillText.trim()) {
+        inp.value = prefillText.trim();
+        updatePrev();
+      }
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -1313,7 +1321,7 @@ window.App = window.App || {};
         try {
           const dump = {};
           for (const st of DB().STORES) dump[st] = await DB().getAll(st);
-          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.5', data: dump }, pass);
+          const envelope = await encryptJsonE2EE({ app: 'OrthoLipi', version: window.APP_VERSION || '3.5.8', data: dump }, pass);
           const content = JSON.stringify(envelope, null, 2);
           const fname = `OrthoLipi-E2EE-Vault-${todayISO()}.olvault`;
           if (U().downloadFile) U().downloadFile(fname, content, 'application/json');
@@ -2205,7 +2213,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
     }
     const activeTab = (S() && S().activeTab) || document.documentElement.getAttribute('data-active-tab') || 'home';
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const ver = window.APP_VERSION || '3.5.5';
+    const ver = window.APP_VERSION || '3.5.8';
 
     const items = [
       { id: 'home', ico: 'home', lbl: L('হোম', 'Home'), k: '1' },
@@ -2522,6 +2530,28 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
   }
   window.__onNativeWidgetAction = handleLaunchAction;
 
+  function handleNativeSharedText(rawText) {
+    const txt = String(rawText || '').trim();
+    if (!txt) return;
+    const waitReady = (fn) => {
+      const pin = document.getElementById('pin-lock-screen');
+      if (pin && !pin.classList.contains('hidden')) {
+        setTimeout(() => waitReady(fn), 450);
+        return;
+      }
+      fn();
+    };
+    waitReady(() => {
+      const looksLikeSms = /(bkash|nagad|rocket|upay|trxid|txnid|cash out|send money|received tk|balance|debited|credited|fee tk|বিকাশ|নগদ|রকেট)/i.test(txt) || txt.length > 55;
+      if (looksLikeSms) {
+        openSmsParserModal(txt);
+      } else {
+        openQuickLineModal(txt);
+      }
+    });
+  }
+  window.__onNativeSharedText = handleNativeSharedText;
+
   let liveSyncTimer = 0;
   function scheduleLiveUpdates() {
     if (liveSyncTimer) clearTimeout(liveSyncTimer);
@@ -2604,6 +2634,11 @@ table{width:100%;border-collapse:collapse;font-size:13.5px;}th,td{padding:9px 8p
       if (hash.includes('action=add_income')) handleLaunchAction('add_income');
       else if (hash.includes('action=add_expense')) handleLaunchAction('add_expense');
       else if (hash.includes('action=quick_add')) handleLaunchAction('quick_add');
+      if (window.__pendingSharedText) {
+        const st = window.__pendingSharedText;
+        window.__pendingSharedText = null;
+        handleNativeSharedText(st);
+      }
     }, 520);
   });
 })();

@@ -709,7 +709,7 @@ window.App = window.App || {};
       origReports();
       const picker = document.getElementById('rep-month-picker');
       const el = document.getElementById('view-reports');
-      if (!picker || !el || document.getElementById('v29-report-insights')) return;
+      if (!picker || !el || document.getElementById('v29-report-insights') || document.getElementById('v358-exec-reports')) return;
       const ym = picker.value || U().currentMonthKey();
       const firstSummaryCard = el.querySelectorAll('.card')[1];
       if (firstSummaryCard) {

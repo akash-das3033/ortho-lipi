@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.5.5';
+  const WHATS_NEW_VER = '3.5.8';
 
   function isEn() {
     return Boolean(
@@ -723,7 +723,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.5.5');
+        : (window.APP_VERSION || '3.5.8');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -1025,19 +1025,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'shieldCheck',
-        title: L('স্ট্যাটাস বার, কিবোর্ড ও স্প্ল্যাশ স্ক্রিন জিরো-ওভারল্যাপ ফিক্স', 'Zero-Overlap StatusBar, Keyboard & Splash Fixes'),
-        desc: L('কিবোর্ড খুললে মডাল আর স্ট্যাটাস বারে ঢুকবে না, প্রোফাইল/সেটিংস সাব-পেজ হেডার নিখুঁত সেফ-এরিয়া পাবে এবং স্প্ল্যাশে পুরোনো বার ফ্ল্যাশ করবে না।', 'Fixed keyboard modal & sub-page header collisions with Android StatusBar, plus eliminated splash screen overlay flicker.')
+        ico: 'sparkles',
+        title: L('হিসাব (Records) আল্ট্রা: রানিং ব্যালেন্স, ৩-গ্রুপিং, স্প্লিট ও রসিদ গ্যালারি', 'Records Ultra: Running Balance, 3-Grouping, Split & Vault'),
+        desc: L('ওয়ালেট সিলেক্টে ব্যাংক-স্টাইল রানিং ব্যালেন্স, তারিখ/ক্যাটাগরি/ওয়ালেট গ্রুপিং, সেভড স্মার্ট ভিউ, অটো ডুপ্লিকেট গার্ড, >500 কুয়েরি সার্চ, স্প্লিট এন্ট্রি ও রসিদ গ্যালারি।', 'Bank-style wallet running balance, Date/Category/Wallet grouping, saved views, duplicate guard, >500 smart queries, split entries & receipt gallery.')
       },
       {
-        ico: 'sparkles',
-        title: L('হিসাব (Records) ও মেস ম্যানেজার সম্পূর্ণ পলিশ ও i18n ফিক্স', 'Records & Mess Manager Polish + Full i18n Fix'),
-        desc: L('হিসাব ট্যাবে ল্যাগ-মুক্ত স্মুথ সার্চ ও নীল ফোকাস রিং, মেসে ২-লাইন হেডার (কাটা তারিখ/চিপ ফিক্স) এবং ইংরেজি মোডে সব ক্যাটাগরি ও বারের সঠিক অনুবাদ।', 'Smooth flicker-free Records search, 2-row Mess header (zero truncated dates/chips), and complete English translations.')
+        ico: 'activity',
+        title: L('রিপোর্ট ও বিশ্লেষণ (Part 2) এক্সিকিউটিভ রিডিজাইন ও ক্যাশ রানওয়ে', 'Executive Reports Redesign, Health Score & Cash Runway'),
+        desc: L('০–১০০ ফিন্যান্সিয়াল হেলথ স্কোর, ক্যাশ রানওয়ে দিন গণনা, ইন্টারেক্টিভ ৬/১২ মাসের ক্যাশ-ফ্লো চার্ট ও গত মাসের তুলনায় ক্যাটাগরি ডিফ র‍্যাংকিং—সবকিছুতে ১-ট্যাপ ড্রিল-ডাউন।', '0–100 financial health score, cash runway days, interactive 6/12-month cash-flow charts, and category diff ranking with 1-tap drill-down.')
       },
       {
         ico: 'bolt',
-        title: L('টোস্ট পজিশন, -৳ রিডেবিলিটি ও হাই-কনট্রাস্ট আপডেট বাটন', 'Toast Position, Clear -৳ Numerals & Update Button'),
-        desc: L('টোস্ট নোটিফিকেশন + বাটনের ওপরে পরিষ্কার দেখাবে, -৳ অঙ্ক আরও স্পষ্ট হবে এবং সেটিংসের আপডেট চেক বাটন হাই-কনট্রাস্ট করা হয়েছে।', 'Lifted toast above FAB, improved currency symbol clarity, and upgraded the Settings Check Update button contrast.')
+        title: L('Android Share-to-OrthoLipi অটো SMS পার্সার (Part 3)', 'Android Share-to-OrthoLipi Auto SMS Parser'),
+        desc: L('ফোনের মেসেজ অ্যাপ থেকে বিকাশ/নগদ/ব্যাংক SMS সরাসরি Share → Ortho Lipi দিলেই অঙ্ক, চার্জ ও ওয়ালেট অটো বসে যাবে।', 'Share any bKash/Nagad/Bank SMS directly from Android Messages to Ortho Lipi to auto-parse amount, fee & wallet.')
       }
     ];
 
@@ -2835,6 +2835,14 @@ window.App = window.App || {};
       rightBtn.innerHTML = makeSvg(EXTRA_SVG_PATHS.search, '');
       rightBtn.setAttribute('aria-label', L('সার্চ', 'Search'));
       rightBtn.onclick = () => {
+        if (active === 'transactions' || active === 'records') {
+          const recInp = document.getElementById('tx-search-input');
+          if (recInp && document.activeElement !== recInp) {
+            recInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => recInp.focus(), 80);
+            return;
+          }
+        }
         if (App.Power && typeof App.Power.openCommandPalette === 'function') {
           App.Power.openCommandPalette();
         } else {
@@ -5565,7 +5573,44 @@ window.App = window.App || {};
       <button type="button" class="v353-flt-chip is-${ch.id}${homeTypeFilter === ch.id ? ' active' : ''}" data-tf="${ch.id}">
         <span>${ch.label}</span><span class="v353-flt-cnt">${ch.n}</span>
       </button>
-    `).join('');
+    `).join('') + `
+      <button type="button" class="v357-home-seeall" id="v357-home-to-records">
+        ${L('সব হিসাব →', 'All Records →')}
+      </button>
+    `;
+    const seeAllBtn = document.getElementById('v357-home-to-records');
+    if (seeAllBtn) {
+      seeAllBtn.onclick = () => {
+        U().haptic(7);
+        if (App.Finance && typeof App.Finance.openRecordsWithFilter === 'function') {
+          const opts = {
+            type: homeTypeFilter || 'all',
+            walletId: homeWalletFilter || 'all',
+            search: homeSearchQuery || ''
+          };
+          if (homePeriod === 'today') {
+            opts.datePreset = 'today';
+          } else if (homePeriod === 'month') {
+            const curYM = homeMonthYM || getCurMonthKeySafe();
+            if (curYM === getCurMonthKeySafe()) {
+              opts.datePreset = 'month';
+            } else {
+              const rng = (S() && typeof S().getCycleRange === 'function')
+                ? S().getCycleRange(curYM)
+                : { start: `${curYM}-01`, end: `${curYM}-31` };
+              opts.datePreset = 'custom';
+              opts.dateFrom = rng.start;
+              opts.dateTo = rng.end;
+            }
+          } else {
+            opts.datePreset = 'all';
+          }
+          App.Finance.openRecordsWithFilter(opts);
+        } else if (App.UI && typeof App.UI.switchTab === 'function') {
+          App.UI.switchTab('transactions');
+        }
+      };
+    }
     bar.querySelectorAll('[data-tf]').forEach((btn) => {
       btn.onclick = () => {
         U().haptic(6);
@@ -6322,9 +6367,12 @@ window.App = window.App || {};
     };
   }
 
-  function renderCmpChipHtml(kind, pct, mode, hasPrev, curAmt, prevAmt, isPriv) {
+  function renderCmpChipHtml(kind, pct, mode, hasPrev, curAmt, prevAmt, isPriv, curCount) {
     if (mode === 'total') {
-      return `<span class="v351-cmp-chip is-muted">${kind === 'inc' ? L('মোট হিসাব', 'All-time') : L('মোট হিসাব', 'All-time')}</span>`;
+      return `<span class="v351-cmp-chip is-muted">${L('মোট হিসাব', 'All-time')}</span>`;
+    }
+    if (curCount === 0) {
+      return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('আজ নতুন', 'New day') : L('মাস শুরু', 'Month start')}</button>`;
     }
     if (!hasPrev) {
       return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('নতুন দিন', 'New day') : L('নতুন মাস', 'New month')}</button>`;
@@ -6332,6 +6380,9 @@ window.App = window.App || {};
     if (pct === null) {
       const zeroTxt = curAmt > 0 ? L('আগে ৳০', 'From ৳0') : '— 0%';
       return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${zeroTxt}</button>`;
+    }
+    if (curAmt <= 0 && prevAmt > 0) {
+      return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">${mode === 'today' ? L('আজ ৳০', '৳0 today') : L('এখনো ৳০', '৳0 so far')}</button>`;
     }
     if (pct === 0) {
       return `<button type="button" class="v351-cmp-chip is-muted" data-cmp-open="${kind}">— 0%</button>`;
@@ -6345,7 +6396,7 @@ window.App = window.App || {};
       const multStr = mult >= 10 ? `${Math.round(mult)}×` : `${mult.toFixed(1).replace(/\.0$/, '')}×`;
       valTxt = `${arrow} ${multStr}`;
     } else {
-      valTxt = `${arrow} ${Math.min(99, Math.abs(pct))}%`;
+      valTxt = `${arrow} ${Math.abs(pct)}%`;
     }
     const cls = `${isGood ? 'is-good' : 'is-bad'}${isPriv ? ' is-priv' : ''}`;
     return `<button type="button" class="v351-cmp-chip ${cls}" data-cmp-open="${kind}" aria-label="${L('তুলনামূলক বিবরণ দেখুন', 'View comparison')}">${valTxt}</button>`;
@@ -6448,8 +6499,8 @@ window.App = window.App || {};
     }
 
     const cmp = computePeriodComparison(homePeriod, curYM, homeWalletFilter);
-    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, cmp.curInc, cmp.prevInc, isPriv);
-    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, cmp.curExp, cmp.prevExp, isPriv);
+    const incChipHtml = renderCmpChipHtml('inc', cmp.incPct, cmp.mode, cmp.hasPrev, cmp.curInc, cmp.prevInc, isPriv, cmp.curCount);
+    const expChipHtml = renderCmpChipHtml('exp', cmp.expPct, cmp.mode, cmp.hasPrev, cmp.curExp, cmp.prevExp, isPriv, cmp.curCount);
     const ratioPct = income > 0 ? Math.min(100, Math.round((expense / income) * 100)) : (expense > 0 ? 100 : 0);
     const ratioRawPct = income > 0 ? Math.round((expense / income) * 100) : 0;
     const savedPct = income > 0 ? Math.max(0, 100 - ratioRawPct) : 0;
@@ -8129,7 +8180,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.5.5');
+      : (window.APP_VERSION || '3.5.8');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';
@@ -8491,6 +8542,7 @@ window.App = window.App || {};
         if (sClr) sClr.classList.remove('show');
         applyFintechDisplayState();
         updateContextTopBar();
+        if (App.Finance && typeof App.Finance.resetRecordsState === 'function') App.Finance.resetRecordsState();
         renderCalmHomeLedger();
         renderCalmSettingsHubOnly();
         if (activeSubpageId === 'profile') openProfileSubpage();
