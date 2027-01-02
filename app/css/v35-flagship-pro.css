@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.6.4 — World-Class Security & Diagnostics Stylesheet
+   Ortho Lipi v3.7.0 — Clean Flagship Release 1 Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -5443,4 +5443,209 @@ html[data-theme="dark"] .v364-al-btn.active {
   background: var(--surface-2);
   color: var(--text);
   white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   20. v3.7.0 FLAGSHIP FULL-BLEED FIRST-LAUNCH & LOGIN POLISH
+   --------------------------------------------------------- */
+#onboarding-screen.v370-ob-full {
+  background: linear-gradient(155deg, #0b1120 0%, #172554 58%, #0f3a4a 100%) !important;
+  padding: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 28px)) + 14px) 20px calc(env(safe-area-inset-bottom, 0px) + 22px) !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+}
+#onboarding-screen.v370-ob-full #onboarding-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: 440px !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.v370-ob-stage {
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  color: #ffffff;
+}
+.v370-ob-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v370-ob-lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.v370-ob-lang button {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.v370-ob-lang button.active {
+  background: #ffffff;
+  color: #0f172a;
+}
+.v370-ob-skip {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.v370-ob-step-lbl {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.v370-ob-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 16px 6px;
+}
+.v370-ob-emblem {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(59, 130, 246, 0.26));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+.v370-ob-title {
+  margin: 4px 0 0;
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.v370-ob-sub {
+  margin: 0;
+  max-width: 320px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+.v370-ob-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.v370-ob-pills span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.v370-ob-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.v370-ob-phead h2 { margin: 0; font-size: 1.18rem; font-weight: 800; color: #ffffff; }
+.v370-ob-phead p { margin: 4px 0 0; font-size: 0.78rem; color: rgba(255, 255, 255, 0.74); }
+.v370-ob-lbl { display: block; font-size: 0.76rem; font-weight: 700; color: rgba(255, 255, 255, 0.84); margin-bottom: 7px; }
+.v370-ob-inp {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  outline: none;
+}
+.v370-ob-inp::placeholder { color: rgba(255, 255, 255, 0.45); }
+.v370-ob-tgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.v370-ob-tbtn {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v370-ob-tbtn.active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0f172a;
+}
+
+.v370-ob-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v370-ob-cta-pri,
+.v370-ob-cta-sec {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 15px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.v370-ob-cta-pri {
+  border: none;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+.v370-ob-cta-pri svg { width: 18px; height: 18px; }
+.v370-ob-cta-sec {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
