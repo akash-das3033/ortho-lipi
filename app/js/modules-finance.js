@@ -646,16 +646,12 @@ window.App = window.App || {};
         </div>
       ` : '';
 
-      const groupSwitchHtml = `
-        <div class="v358-grp-bar no-translate">
-          <span class="v358-grp-lbl">${RL('গ্রুপ:', 'Group:')}</span>
-          <div class="v358-grp-pills" role="tablist">
-            <button type="button" class="v358-grp-btn${groupMode === 'date' ? ' active' : ''}" onclick="App.Finance.setRecordsGroupBy('date')">${RL('তারিখ', 'Date')}</button>
-            <button type="button" class="v358-grp-btn${groupMode === 'category' ? ' active' : ''}" onclick="App.Finance.setRecordsGroupBy('category')">${RL('ক্যাটাগরি', 'Category')}</button>
-            <button type="button" class="v358-grp-btn${groupMode === 'wallet' ? ' active' : ''}" onclick="App.Finance.setRecordsGroupBy('wallet')">${RL('ওয়ালেট', 'Wallet')}</button>
-          </div>
+      const groupSwitchHtml = groupMode !== 'date' ? `
+        <div class="v371-grp-pill-bar no-translate">
+          <span>${RL('গ্রুপিং:', 'Grouped by:')} <strong>${groupMode === 'category' ? RL('ক্যাটাগরি', 'Category') : RL('ওয়ালেট', 'Wallet')}</strong></span>
+          <button type="button" class="v362-link-btn" onclick="App.Finance.setRecordsGroupBy('date')">${RL('তারিখ ভিউ', 'By Date')}</button>
         </div>
-      `;
+      ` : '';
 
       const renderRow = (t) => {
         const isInc = t.type === 'income';
@@ -945,8 +941,6 @@ window.App = window.App || {};
       if (!el) return;
       const base = this._getBaseFilteredTransactions();
       const filtered = this.getFilteredTransactions();
-      const wallets = S().getAccountWallets();
-      const cats = S().categories || [];
       const esc = (s) => U().escapeHtml(String(s || ''));
 
       document.body.classList.toggle('v356-bulk-active', recSelectMode);
@@ -957,196 +951,69 @@ window.App = window.App || {};
         else if (t.type === 'expense') exp += U().safeNum(t.amount);
       });
       const net = inc - exp;
-      const isPriv = Boolean(S() && S().settings && S().settings.privacyMode);
-      const ratioPct = inc > 0 ? Math.min(100, Math.round((exp / inc) * 100)) : (exp > 0 ? 100 : 0);
-      const ratioRaw = inc > 0 ? Math.round((exp / inc) * 100) : 0;
-      const ratioCls = (inc <= 0 && exp > 0) || ratioRaw >= 95 ? 'is-danger' : (ratioRaw >= 70 ? 'is-warn' : 'is-ok');
-      const ratioTxt = isPriv
-        ? '••••'
-        : (inc > 0 ? RL(`${ratioRaw}% ব্যয়`, `${ratioRaw}% spent`) : (exp > 0 ? RL('আয় নেই', 'No income') : RL('কোনো হিসাব নেই', 'No activity')));
-
-      const counts = { all: base.length, income: 0, expense: 0, transfer: 0 };
-      base.forEach((t) => { if (counts[t.type] !== undefined) counts[t.type] += 1; });
 
       let advCount = 0;
       if (txFilter.categoryId !== 'all') advCount += 1;
       if (txFilter.walletId !== 'all') advCount += 1;
       if (txFilter.dateFrom || txFilter.dateTo) advCount += 1;
       if (txFilter.minAmt !== '' || txFilter.maxAmt !== '') advCount += 1;
+      if (txFilter.sortBy && txFilter.sortBy !== 'newest') advCount += 1;
+      if (txFilter.groupBy && txFilter.groupBy !== 'date') advCount += 1;
+      if (txFilter.onlyReceipts) advCount += 1;
+      if (txFilter.onlyDuplicates) advCount += 1;
 
-      const presets = [
-        ['all', RL('সব সময়', 'All Time')],
-        ['today', RL('আজ', 'Today')],
-        ['7d', RL('৭ দিন', '7 Days')],
-        ['month', RL('এই মাস', 'This Month')],
-        ['prevMonth', RL('গত মাস', 'Last Month')]
-      ];
-      if (txFilter.datePreset === 'custom') {
-        presets.push(['custom', RL('কাস্টম', 'Custom')]);
-      }
-
-      const typeTabs = [
-        ['all', RL('সব', 'All'), counts.all],
-        ['income', RL('আয়', 'Income'), counts.income],
-        ['expense', RL('ব্যয়', 'Expense'), counts.expense]
-      ];
-      if (counts.transfer > 0 || txFilter.type === 'transfer') {
-        typeTabs.push(['transfer', RL('ট্রান্সফার', 'Transfer'), counts.transfer]);
-      }
+      const svs = getSavedRecordViews();
 
       el.innerHTML = `
-        <div class="v356-rec-shell${recSelectMode ? ' v356-selecting' : ''}">
+        <div class="v356-rec-shell v371-rec-diet${recSelectMode ? ' v356-selecting' : ''}">
           <div class="v356-rec-left-col">
-            <!-- 1. Interactive Executive Records Vault Card (Cross-Linked to Reports & Export) -->
-            <div class="v356-sum-card no-translate">
-              <div class="v356-sum-head">
-                <div class="v356-sum-title-wrap">
-                  <span class="v356-sum-badge">${RL('ফিল্টার্ড সারাংশ', 'Filtered Ledger')}</span>
-                </div>
-                <div class="v356-sum-tools">
-                  <select id="v356-sort-sel" class="v356-sort-pill" aria-label="${RL('সর্ট করুন', 'Sort by')}">
-                    <option value="newest" ${txFilter.sortBy === 'newest' ? 'selected' : ''}>${RL('নতুন আগে', 'Newest')}</option>
-                    <option value="oldest" ${txFilter.sortBy === 'oldest' ? 'selected' : ''}>${RL('পুরোনো আগে', 'Oldest')}</option>
-                    <option value="amt_desc" ${txFilter.sortBy === 'amt_desc' ? 'selected' : ''}>${RL('বেশি টাকা', 'Highest ৳')}</option>
-                    <option value="amt_asc" ${txFilter.sortBy === 'amt_asc' ? 'selected' : ''}>${RL('কম টাকা', 'Lowest ৳')}</option>
-                  </select>
-                  <button type="button" class="v356-util-btn${recSelectMode ? ' is-on' : ''}" onclick="App.Finance.toggleRecSelectMode()">
-                    ${recSelectMode ? RL('বাতিল', 'Done') : RL('সিলেক্ট', 'Select')}
-                  </button>
-                  <button type="button" class="v356-util-btn" onclick="App.Finance.jumpRecordsToReports()" title="${RL('রিপোর্টে দেখুন', 'Open in Reports')}">
-                    ${RL('রিপোর্ট ↗', 'Report ↗')}
-                  </button>
-                  <button type="button" class="v356-util-btn" onclick="App.Finance.openRecordsExportSheet()" title="${RL('এক্সপোর্ট', 'Export')}">
-                    ${RL('এক্সপোর্ট', 'Export')}
-                  </button>
-                </div>
+            <!-- ROW 1: Clean Search Pill + Filter Sheet Button + Tools Overflow Button -->
+            <div class="v371-rec-bar1 no-translate">
+              <div class="v355-rec-search-pill">
+                <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="tx-search-input" class="v355-rec-search-inp" autocomplete="off"
+                  placeholder="${RL('নোট, #ট্যাগ, ক্যাটাগরি বা >500...', 'Search notes, #tags or >500...')}"
+                  value="${esc(txFilter.search)}" />
+                <button type="button" id="tx-search-clr" class="v303-search-clear${txFilter.search ? ' show' : ''}" aria-label="Clear">×</button>
               </div>
-
-              <!-- Interactive Tappable Metric Tiles -->
-              <div class="v356-sum-grid">
-                <button type="button" class="v356-sum-tile is-inc${txFilter.type === 'income' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', '${txFilter.type === 'income' ? 'all' : 'income'}')">
-                  <span class="v356-st-lbl">${RL('আয়', 'Income')}</span>
-                  <strong id="tx-sum-inc" class="v356-st-val">${esc(recFmtMoney(inc))}</strong>
-                </button>
-                <button type="button" class="v356-sum-tile is-exp${txFilter.type === 'expense' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', '${txFilter.type === 'expense' ? 'all' : 'expense'}')">
-                  <span class="v356-st-lbl">${RL('ব্যয়', 'Expense')}</span>
-                  <strong id="tx-sum-exp" class="v356-st-val">${esc(recFmtMoney(exp))}</strong>
-                </button>
-                <button type="button" class="v356-sum-tile is-net${txFilter.type === 'all' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', 'all')">
-                  <span id="tx-sum-cnt" class="v356-st-lbl">${RL(`নিট (${filtered.length}টি)`, `Net (${filtered.length})`)}</span>
-                  <strong id="tx-sum-net" class="v356-st-val${net < 0 ? ' is-neg' : ''}">${esc(recFmtMoney(net))}</strong>
-                </button>
-              </div>
-
-              <div class="v356-ratio-row">
-                <div class="v354-meter-track">
-                  <div id="v356-rec-rfill" class="v354-meter-fill ${ratioCls}" style="width:${isPriv ? 0 : ratioPct}%;"></div>
-                </div>
-                <span id="v356-rec-rlbl" class="v356-ratio-txt">${esc(ratioTxt)}</span>
-              </div>
-
-              <!-- Live Top-3 Category Proportion Bar & Clickable Chips -->
-              <div id="v357-cat-break-host">${this._buildTopCatBreakdownHtml(filtered)}</div>
+              <button type="button" id="tx-toggle-filter-btn" class="v371-rec-btn${advCount > 0 ? ' is-on' : ''}" onclick="App.Finance.openRecordsFilterSheet()" aria-label="${RL('ফিল্টার', 'Filters')}">
+                <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+                ${advCount > 0 ? `<span>${advCount}</span>` : ''}
+              </button>
+              <button type="button" class="v371-rec-btn${recSelectMode ? ' is-on' : ''}" onclick="${recSelectMode ? 'App.Finance.toggleRecSelectMode(false)' : 'App.Finance.openRecordsToolsSheet()'}" aria-label="${RL('আরও টুলস', 'More Tools')}">
+                ${recSelectMode ? '✓' : '<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>'}
+              </button>
             </div>
 
-            <!-- 2. Interactive Wallet Balance Strip (Synced with Home & Wallets Manager) -->
-            ${this._buildWalletStripHtml(wallets)}
+            <!-- ROW 2: Slim Interactive Summary Strip (1-Tap Income / Expense / All Filter!) -->
+            <div class="v371-rec-strip no-translate">
+              <button type="button" class="v371-rs-tile is-inc${txFilter.type === 'income' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', '${txFilter.type === 'income' ? 'all' : 'income'}')">
+                <span>${RL('আয়', 'Income')}</span>
+                <strong id="tx-sum-inc">${esc(recFmtMoney(inc))}</strong>
+              </button>
+              <button type="button" class="v371-rs-tile is-exp${txFilter.type === 'expense' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', '${txFilter.type === 'expense' ? 'all' : 'expense'}')">
+                <span>${RL('ব্যয়', 'Expense')}</span>
+                <strong id="tx-sum-exp">${esc(recFmtMoney(exp))}</strong>
+              </button>
+              <button type="button" class="v371-rs-tile is-net${txFilter.type === 'all' ? ' is-picked' : ''}" onclick="App.Finance.setTxFilter('type', 'all')">
+                <span id="tx-sum-cnt">${RL(`নিট (${filtered.length})`, `Net (${filtered.length})`)}</span>
+                <strong id="tx-sum-net" class="${net < 0 ? 'is-neg' : ''}">${esc(recFmtMoney(net))}</strong>
+              </button>
+            </div>
 
-            <!-- 3. Search, Quick Date Presets, Type Bar, Advanced Drawer & Connected Tools Strip -->
-            <div class="v356-filter-card no-translate">
-              <div class="v355-rec-search-row">
-                <div class="v355-rec-search-pill">
-                  <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="search" id="tx-search-input" class="v355-rec-search-inp" autocomplete="off"
-                    placeholder="${RL('নোট, #ট্যাগ, ক্যাটাগরি বা >500 / <200 লিখুন...', 'Search notes, #tags, or >500 / <200...')}"
-                    value="${esc(txFilter.search)}" />
-                  <button type="button" id="tx-search-clr" class="v303-search-clear${txFilter.search ? ' show' : ''}" aria-label="Clear">×</button>
-                </div>
-                <button type="button" id="tx-toggle-filter-btn" class="v355-rec-flt-btn ${txFilter.showAdvanced || advCount > 0 ? 'is-on' : ''}">
-                  ${RL('ফিল্টার', 'Filter')}${advCount > 0 ? ` · ${advCount}` : ''}
-                </button>
-              </div>
+            <!-- Desktop-only Top-3 Category Breakdown (hidden on phones to maximize transaction space!) -->
+            <div id="v357-cat-break-host" class="v371-desk-only no-translate">${this._buildTopCatBreakdownHtml(filtered)}</div>
 
-              <!-- 1-Tap Quick Date Presets -->
-              <div class="v356-preset-bar" role="tablist">
-                ${presets.map(([pk, pl]) => `
-                  <button type="button" class="v356-preset-pill${txFilter.datePreset === pk ? ' active' : ''}" onclick="App.Finance.applyDatePreset('${pk}')">${esc(pl)}</button>
-                `).join('')}
-              </div>
-
-              <!-- Live-Count Type Filter Bar -->
-              <div class="v353-flt-bar" style="margin-top:8px;" role="tablist">
-                ${typeTabs.map(([val, lbl, cnt]) => `
-                  <button type="button" class="v353-flt-chip is-${val}${txFilter.type === val ? ' active' : ''}" onclick="App.Finance.setTxFilter('type', '${val}')">
-                    <span>${esc(lbl)}</span><span id="v356-tcnt-${val}" class="v353-flt-cnt">${cnt}</span>
-                  </button>
-                `).join('')}
-              </div>
-
-              <!-- Collapsible Advanced Filter Drawer -->
-              <div id="tx-advanced-filter" class="v356-adv-drawer${txFilter.showAdvanced ? '' : ' hidden'}">
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">${RL('ক্যাটাগরি', 'Category')}</label>
-                    <select id="tx-f-cat" class="form-control" style="min-height:38px;">
-                      <option value="all">${RL('সব ক্যাটাগরি', 'All Categories')}</option>
-                      ${cats.map((c) => `<option value="${esc(c.id)}" ${txFilter.categoryId === c.id ? 'selected' : ''}>${esc(trRecLabel(c.name))}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">${RL('ওয়ালেট', 'Wallet')}</label>
-                    <select id="tx-f-wallet" class="form-control" style="min-height:38px;">
-                      <option value="all">${RL('সব ওয়ালেট', 'All Wallets')}</option>
-                      ${wallets.map((w) => `<option value="${esc(w.id)}" ${txFilter.walletId === w.id ? 'selected' : ''}>${esc(trRecLabel(w.name))}</option>`).join('')}
-                    </select>
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">${RL('শুরুর তারিখ', 'From Date')}</label>
-                    <input type="date" id="tx-f-from" class="form-control" style="min-height:38px;" value="${esc(txFilter.dateFrom)}" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">${RL('শেষ তারিখ', 'To Date')}</label>
-                    <input type="date" id="tx-f-to" class="form-control" style="min-height:38px;" value="${esc(txFilter.dateTo)}" />
-                  </div>
-                </div>
-                <div class="form-row">
-                  <div class="form-group" style="margin-bottom:4px;">
-                    <label class="form-label">${RL(`ন্যূনতম টাকা (${recCurrSym()})`, `Min Amount (${recCurrSym()})`)}</label>
-                    <input type="number" step="any" min="0" id="tx-f-min" class="form-control" style="min-height:38px;" placeholder="0" value="${esc(txFilter.minAmt)}" />
-                  </div>
-                  <div class="form-group" style="margin-bottom:4px;">
-                    <label class="form-label">${RL(`সর্বোচ্চ টাকা (${recCurrSym()})`, `Max Amount (${recCurrSym()})`)}</label>
-                    <input type="number" step="any" min="0" id="tx-f-max" class="form-control" style="min-height:38px;" placeholder="${RL('যেকোনো', 'Any')}" value="${esc(txFilter.maxAmt)}" />
-                  </div>
-                </div>
-                ${advCount > 0 ? `<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top:8px;" onclick="App.Finance.resetTxFilters()">${RL('সব ফিল্টার রিসেট করুন', 'Reset All Filters')}</button>` : ''}
-              </div>
-
-              <!-- Connected Power Tools Strip (v30-smart-finance appends Deep Search & Heatmap here!) -->
-              <div class="chip-bar v356-tools-strip">
-                <button type="button" class="chip" onclick="App.Premium.openCalendarModal()">${IC().render('svg:calendar', 'ui-svg ui-svg-sm')} ${RL('ক্যালেন্ডার', 'Calendar')}</button>
-                <button type="button" class="chip" onclick="App.Premium.openTagsModal()">${IC().render('svg:tag', 'ui-svg ui-svg-sm')} ${RL('#ট্যাগ', '#Tags')}</button>
-                <button type="button" class="chip" onclick="App.UI.openRecurringModal()">${IC().render('svg:repeat', 'ui-svg ui-svg-sm')} ${RL('রিপিট', 'Repeat')}</button>
-                <button type="button" class="chip" onclick="if(App.V35&&App.V35.openQuickLine)App.V35.openQuickLine();">${IC().render('svg:bolt', 'ui-svg ui-svg-sm')} ${RL('১-লাইন', '1-Line')}</button>
-                <button type="button" class="chip" onclick="if(App.V35&&App.V35.openSmsParser)App.V35.openSmsParser();">${IC().render('svg:mobile', 'ui-svg ui-svg-sm')} SMS</button>
-                <button type="button" class="chip" onclick="App.Finance.openBudgetsModal()">${IC().render('svg:budget', 'ui-svg ui-svg-sm')} ${RL('বাজেট', 'Budget')}</button>
-                <button type="button" class="chip" onclick="App.Finance.openDebtsModal()">${IC().render('svg:debt', 'ui-svg ui-svg-sm')} ${RL('দেনা-পাওনা', 'Debts')}</button>
-                <button type="button" class="chip" onclick="App.Finance.openSplitTransactionModal()">${IC().render('svg:split', 'ui-svg ui-svg-sm')} ${RL('স্প্লিট এন্ট্রি', 'Split Entry')}</button>
-                <button type="button" class="chip${txFilter.onlyReceipts ? ' active' : ''}" onclick="App.Finance.openReceiptVaultModal()">${IC().render('svg:camera', 'ui-svg ui-svg-sm')} ${RL('রসিদ গ্যালারি', 'Receipts')}</button>
-              </div>
-              ${(() => {
-                const svs = getSavedRecordViews();
-                if (!svs.length) return '';
-                return `<div class="v358-saved-bar">${svs.map((v, i) => `
+            ${svs.length ? `
+              <div class="v358-saved-bar no-translate" style="margin-top:0;padding-top:2px;border:none;">
+                ${svs.map((v, i) => `
                   <span class="v358-sv-pill">
                     <button type="button" class="v358-sv-go" onclick="App.Finance.applySavedRecordView(${i})">★ ${esc(v.name)}</button>
                     <button type="button" class="v358-sv-del" onclick="App.Finance.deleteSavedRecordView(${i})" aria-label="Remove">×</button>
                   </span>
-                `).join('')}</div>`;
-              })()}
-            </div>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
 
           <div class="v356-rec-right-col">
@@ -1178,60 +1045,199 @@ window.App = window.App || {};
           this._refreshRecordsLiveOnly();
         };
       }
+    },
 
-      const sortSel = document.getElementById('v356-sort-sel');
-      if (sortSel) {
-        sortSel.onchange = (e) => {
-          txFilter.sortBy = e.target.value || 'newest';
-          txFilter.pageLimit = 60;
-          this._refreshRecordsLiveOnly();
-        };
-      }
+    openRecordsFilterSheet() {
+      U().haptic(7);
+      const wallets = S().getAccountWallets();
+      const cats = S().categories || [];
+      const esc = (s) => U().escapeHtml(String(s || ''));
+      const presets = [
+        ['all', RL('সব সময়', 'All Time')],
+        ['today', RL('আজ', 'Today')],
+        ['7d', RL('৭ দিন', '7 Days')],
+        ['month', RL('এই মাস', 'This Month')],
+        ['prevMonth', RL('গত মাস', 'Last Month')]
+      ];
 
-      const fltBtn = document.getElementById('tx-toggle-filter-btn');
-      if (fltBtn) {
-        fltBtn.onclick = () => {
-          txFilter.showAdvanced = !txFilter.showAdvanced;
-          this.renderTransactions();
-        };
-      }
+      U().openModal(
+        RL('ফিল্টার ও সাজানো', 'Filter & View'),
+        `
+          <div class="v371-flt-sheet no-translate">
+            <div>
+              <label class="form-label">${RL('সময়সীমা', 'Date Range')}</label>
+              <div class="v356-preset-bar" style="margin-top:4px;">
+                ${presets.map(([pk, pl]) => `<button type="button" class="v356-preset-pill${txFilter.datePreset === pk ? ' active' : ''}" data-fs-pre="${pk}">${esc(pl)}</button>`).join('')}
+              </div>
+            </div>
 
-      const fCat = document.getElementById('tx-f-cat');
-      const fWal = document.getElementById('tx-f-wallet');
-      const fFrom = document.getElementById('tx-f-from');
-      const fTo = document.getElementById('tx-f-to');
-      const fMin = document.getElementById('tx-f-min');
-      const fMax = document.getElementById('tx-f-max');
-      if (fCat) fCat.onchange = (e) => this.setTxFilter('categoryId', e.target.value);
-      if (fWal) fWal.onchange = (e) => this.setTxFilter('walletId', e.target.value);
-      if (fFrom) {
-        fFrom.onchange = (e) => {
-          txFilter.dateFrom = e.target.value || '';
-          txFilter.datePreset = (txFilter.dateFrom || txFilter.dateTo) ? 'custom' : 'all';
-          txFilter.pageLimit = 60;
-          this.renderTransactions();
+            <div class="form-row">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('শুরু', 'From')}</label>
+                <input type="date" id="v371-fs-from" class="form-control" style="min-height:38px;" value="${esc(txFilter.dateFrom)}" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('শেষ', 'To')}</label>
+                <input type="date" id="v371-fs-to" class="form-control" style="min-height:38px;" value="${esc(txFilter.dateTo)}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('ধরন', 'Type')}</label>
+                <select id="v371-fs-type" class="form-control" style="min-height:38px;">
+                  <option value="all" ${txFilter.type === 'all' ? 'selected' : ''}>${RL('সব', 'All')}</option>
+                  <option value="expense" ${txFilter.type === 'expense' ? 'selected' : ''}>${RL('ব্যয়', 'Expense')}</option>
+                  <option value="income" ${txFilter.type === 'income' ? 'selected' : ''}>${RL('আয়', 'Income')}</option>
+                  <option value="transfer" ${txFilter.type === 'transfer' ? 'selected' : ''}>${RL('ট্রান্সফার', 'Transfer')}</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('ওয়ালেট', 'Wallet')}</label>
+                <select id="v371-fs-wal" class="form-control" style="min-height:38px;">
+                  <option value="all">${RL('সব ওয়ালেট', 'All Wallets')}</option>
+                  ${wallets.map((w) => {
+                    const bal = (S() && typeof S().getWalletBalance === 'function') ? U().safeNum(S().getWalletBalance(w.id)) : U().safeNum(w.initialBalance);
+                    return `<option value="${esc(w.id)}" ${txFilter.walletId === w.id ? 'selected' : ''}>${esc(trRecLabel(w.name))} (${esc(recFmtMoney(bal))})</option>`;
+                  }).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">${RL('ক্যাটাগরি', 'Category')}</label>
+              <select id="v371-fs-cat" class="form-control" style="min-height:38px;">
+                <option value="all">${RL('সব ক্যাটাগরি', 'All Categories')}</option>
+                ${cats.map((c) => `<option value="${esc(c.id)}" ${txFilter.categoryId === c.id ? 'selected' : ''}>${esc(trRecLabel(c.name))}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('সর্ট', 'Sort By')}</label>
+                <select id="v371-fs-sort" class="form-control" style="min-height:38px;">
+                  <option value="newest" ${txFilter.sortBy === 'newest' ? 'selected' : ''}>${RL('নতুন আগে', 'Newest First')}</option>
+                  <option value="oldest" ${txFilter.sortBy === 'oldest' ? 'selected' : ''}>${RL('পুরোনো আগে', 'Oldest First')}</option>
+                  <option value="amt_desc" ${txFilter.sortBy === 'amt_desc' ? 'selected' : ''}>${RL('বেশি টাকা', 'Highest Amount')}</option>
+                  <option value="amt_asc" ${txFilter.sortBy === 'amt_asc' ? 'selected' : ''}>${RL('কম টাকা', 'Lowest Amount')}</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL('গ্রুপিং', 'Group By')}</label>
+                <select id="v371-fs-grp" class="form-control" style="min-height:38px;">
+                  <option value="date" ${txFilter.groupBy === 'date' ? 'selected' : ''}>${RL('তারিখ', 'Date')}</option>
+                  <option value="category" ${txFilter.groupBy === 'category' ? 'selected' : ''}>${RL('ক্যাটাগরি', 'Category')}</option>
+                  <option value="wallet" ${txFilter.groupBy === 'wallet' ? 'selected' : ''}>${RL('ওয়ালেট', 'Wallet')}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL(`ন্যূনতম (${recCurrSym()})`, `Min (${recCurrSym()})`)}</label>
+                <input type="number" step="any" min="0" id="v371-fs-min" class="form-control" style="min-height:38px;" placeholder="0" value="${esc(txFilter.minAmt)}" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">${RL(`সর্বোচ্চ (${recCurrSym()})`, `Max (${recCurrSym()})`)}</label>
+                <input type="number" step="any" min="0" id="v371-fs-max" class="form-control" style="min-height:38px;" placeholder="${RL('যেকোনো', 'Any')}" value="${esc(txFilter.maxAmt)}" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:4px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="v371-fs-reset">${RL('রিসেট', 'Reset')}</button>
+              <button type="button" class="btn btn-primary btn-sm" id="v371-fs-apply">${RL('প্রয়োগ করুন', 'Apply Filters')}</button>
+            </div>
+          </div>
+        `
+      );
+
+      let pickedPreset = txFilter.datePreset || 'all';
+      document.querySelectorAll('[data-fs-pre]').forEach((b) => {
+        b.onclick = () => {
+          pickedPreset = b.getAttribute('data-fs-pre');
+          document.querySelectorAll('[data-fs-pre]').forEach((x) => x.classList.toggle('active', x === b));
+          const today = U().todayISO();
+          const fEl = document.getElementById('v371-fs-from');
+          const tEl = document.getElementById('v371-fs-to');
+          if (pickedPreset === 'all') { if (fEl) fEl.value = ''; if (tEl) tEl.value = ''; }
+          else if (pickedPreset === 'today') { if (fEl) fEl.value = today; if (tEl) tEl.value = today; }
+          else if (pickedPreset === '7d') { if (fEl) fEl.value = U().offsetDateISO(-6); if (tEl) tEl.value = today; }
+          else if (pickedPreset === 'month') { const r = getMonthRangeSafe(U().currentMonthKey()); if (fEl) fEl.value = r.start; if (tEl) tEl.value = r.end; }
+          else if (pickedPreset === 'prevMonth') { const r = getMonthRangeSafe(getPrevMonthKeySafe(U().currentMonthKey())); if (fEl) fEl.value = r.start; if (tEl) tEl.value = r.end; }
         };
-      }
-      if (fTo) {
-        fTo.onchange = (e) => {
-          txFilter.dateTo = e.target.value || '';
-          txFilter.datePreset = (txFilter.dateFrom || txFilter.dateTo) ? 'custom' : 'all';
-          txFilter.pageLimit = 60;
-          this.renderTransactions();
-        };
-      }
-      let amtTimer = null;
-      const bindAmt = (inp, key) => {
-        if (!inp) return;
-        inp.oninput = (e) => {
-          txFilter[key] = e.target.value;
-          txFilter.pageLimit = 60;
-          if (amtTimer) clearTimeout(amtTimer);
-          amtTimer = setTimeout(() => this._refreshRecordsLiveOnly(), 110);
-        };
+      });
+
+      const fFrom = document.getElementById('v371-fs-from');
+      const fTo = document.getElementById('v371-fs-to');
+      if (fFrom) fFrom.onchange = () => { pickedPreset = 'custom'; };
+      if (fTo) fTo.onchange = () => { pickedPreset = 'custom'; };
+
+      document.getElementById('v371-fs-reset').onclick = () => { U().closeModal(); this.resetTxFilters(); };
+      document.getElementById('v371-fs-apply').onclick = () => {
+        txFilter.datePreset = pickedPreset;
+        txFilter.dateFrom = (fFrom && fFrom.value) || '';
+        txFilter.dateTo = (fTo && fTo.value) || '';
+        txFilter.type = (document.getElementById('v371-fs-type') || {}).value || 'all';
+        txFilter.walletId = (document.getElementById('v371-fs-wal') || {}).value || 'all';
+        txFilter.categoryId = (document.getElementById('v371-fs-cat') || {}).value || 'all';
+        txFilter.sortBy = (document.getElementById('v371-fs-sort') || {}).value || 'newest';
+        txFilter.groupBy = (document.getElementById('v371-fs-grp') || {}).value || 'date';
+        txFilter.minAmt = (document.getElementById('v371-fs-min') || {}).value || '';
+        txFilter.maxAmt = (document.getElementById('v371-fs-max') || {}).value || '';
+        txFilter.pageLimit = 60;
+        U().closeModal();
+        this.renderTransactions();
       };
-      bindAmt(fMin, 'minAmt');
-      bindAmt(fMax, 'maxAmt');
+    },
+
+    openRecordsToolsSheet() {
+      U().haptic(7);
+      const tile = (ico, lbl, tone, id) => `
+        <button type="button" class="v359-pro-tile" id="${id}">
+          <span class="v359-pt-ico tone-${tone}">${IC().render('svg:' + ico, 'ui-svg ui-svg-sm')}</span>
+          <span class="v359-pt-txt"><strong>${lbl}</strong></span>
+        </button>
+      `;
+
+      U().openModal(
+        RL('হিসাব টুলস ও অ্যাকশন', 'Ledger Tools & Actions'),
+        `
+          <div class="v359-pro-hub no-translate">
+            <div class="v359-pro-grid">
+              ${tile('list', RL('মাল্টি-সিলেক্ট এডিট', 'Bulk Select'), 'blue', 'v371-rt-sel')}
+              ${tile('share', RL('এক্সপোর্ট (PDF/CSV)', 'Export PDF/CSV'), 'emerald', 'v371-rt-exp')}
+              ${tile('chart', RL('রিপোর্টে দেখুন ↗', 'Open Reports ↗'), 'violet', 'v371-rt-rep')}
+              ${tile('split', RL('স্প্লিট এন্ট্রি', 'Split Entry'), 'teal', 'v371-rt-spl')}
+              ${tile('camera', RL('রসিদ গ্যালারি', 'Receipt Vault'), 'amber', 'v371-rt-rv')}
+              ${tile('calendar', RL('ক্যালেন্ডার ভিউ', 'Calendar'), 'indigo', 'v371-rt-cal')}
+              ${tile('tag', RL('#ট্যাগ লিস্ট', '#Tags'), 'sky', 'v371-rt-tag')}
+              ${tile('repeat', RL('রিপিট এন্ট্রি', 'Recurring'), 'cyan', 'v371-rt-rec')}
+              ${tile('bolt', RL('১-লাইন এন্ট্রি', '1-Line Entry'), 'amber', 'v371-rt-ql')}
+              ${tile('mobile', RL('SMS পার্সার', 'SMS Parser'), 'emerald', 'v371-rt-sms')}
+              ${tile('budget', RL('বাজেট', 'Budgets'), 'blue', 'v371-rt-bdg')}
+              ${tile('debt', RL('দেনা-পাওনা', 'Debts'), 'rose', 'v371-rt-dbt')}
+              ${tile('wallet', RL('ওয়ালেট ম্যানেজার', 'Wallets'), 'teal', 'v371-rt-wal')}
+              ${tile('chart', RL('ডিপ সার্চ / হিটম্যাপ', 'Deep Search'), 'violet', 'v371-rt-ds')}
+            </div>
+          </div>
+        `
+      );
+
+      const wire = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = () => { U().closeModal(); fn(); }; };
+      wire('v371-rt-sel', () => this.toggleRecSelectMode(true));
+      wire('v371-rt-exp', () => this.openRecordsExportSheet());
+      wire('v371-rt-rep', () => this.jumpRecordsToReports());
+      wire('v371-rt-spl', () => this.openSplitTransactionModal());
+      wire('v371-rt-rv', () => this.openReceiptVaultModal());
+      wire('v371-rt-cal', () => { if (App.Premium && App.Premium.openCalendarModal) App.Premium.openCalendarModal(); });
+      wire('v371-rt-tag', () => { if (App.Premium && App.Premium.openTagsModal) App.Premium.openTagsModal(); });
+      wire('v371-rt-rec', () => { if (App.UI && App.UI.openRecurringModal) App.UI.openRecurringModal(); });
+      wire('v371-rt-ql', () => { if (App.V35 && App.V35.openQuickLine) App.V35.openQuickLine(); });
+      wire('v371-rt-sms', () => { if (App.V35 && App.V35.openSmsParser) App.V35.openSmsParser(); });
+      wire('v371-rt-bdg', () => this.openBudgetsModal());
+      wire('v371-rt-dbt', () => this.openDebtsModal());
+      wire('v371-rt-wal', () => { if (App.UI && App.UI.openWalletsModal) App.UI.openWalletsModal(); });
+      wire('v371-rt-ds', () => { if (App.SmartFinance && App.SmartFinance.openDeepSearchModal) App.SmartFinance.openDeepSearchModal(); });
     },
 
     openRecordsWithFilter(opts = {}) {

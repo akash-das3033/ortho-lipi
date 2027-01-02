@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.7.0';
+  const WHATS_NEW_VER = '3.7.1';
 
   function isEn() {
     return Boolean(
@@ -730,7 +730,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.7.0');
+        : (window.APP_VERSION || '3.7.1');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -965,19 +965,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'rocket',
-        title: L('নতুন ফ্ল্যাগশিপ ফার্স্ট-লঞ্চ, সিঙ্গেল স্প্ল্যাশ ও ১-ট্যাপ লগইন', 'Flagship First Launch, Single Splash & Instant Sign-In'),
-        desc: L('ডাবল স্প্ল্যাশ সরিয়ে তাৎক্ষণিক লঞ্চ, ডার্ক ওয়েলকাম স্ক্রিনে স্পষ্ট স্ট্যাটাস বার এবং ১-ট্যাপেই ঝামেলাহীন লগইন ও রিস্টোর।', 'Instant single-splash launch, crisp high-contrast dark welcome screen, and 1-tap Sign-In / Cloud Restore.')
+        ico: 'clipboard',
+        title: L('Records ট্যাব ভিজ্যুয়াল ডায়েট (সরাসরি লেনদেনে ফোকাস)', 'Records Visual Diet (Transactions First)'),
+        desc: L('৮টি বারের বদলে মাত্র ২ সারি — স্ক্রিন খুললেই ৬৫%+ জায়গায় আপনার লেনদেন, আর সব ফিল্টার ও টুল ১-ট্যাপ শিটে।', 'Clean 2-row header showing 65%+ transactions immediately, with all filters & power tools 1 tap away.')
       },
       {
-        ico: 'shieldCheck',
-        title: L('Privacy Policy ক্র্যাশ ফিক্স ও সব ডুপ্লিকেট সেটিংস নির্মূল', 'Privacy Policy Crash Fix & Zero Duplicate Settings'),
-        desc: L('নিরাপদ ইন-অ্যাপ Privacy Policy মডাল এবং সেটিংস ও নতুন লেনদেন থেকে সব পুরোনো ডুপ্লিকেট কার্ড ও ডুপ্লিকেট ট্যাগ সারি সম্পূর্ণ অপসারণ।', 'Safe in-app Privacy Policy modal and complete elimination of all duplicate legacy settings cards & tag rows.')
+        ico: 'calcMini',
+        title: L('ব্যাংক-স্টাইল মিনিমাল Add Transaction ফর্ম', 'Minimal Bank-Style Add Transaction'),
+        desc: L('বড় হিরো অ্যামাউন্ট বক্স, +50/+100/+500/+1000 কুইক পিল এবং অপ্রয়োজনীয় বার সরিয়ে দ্রুত ৩-সেকেন্ডে হিসাব এন্ট্রি।', 'Hero amount box, 1-tap quick amount pills & zero clutter for 3-second logging.')
       },
       {
-        ico: 'globe',
-        title: L('ক্লাউড রিস্টোরে ১০০% ভাষা সিঙ্ক', '100% Language Sync on Cloud Restore'),
-        desc: L('ক্লাউড রিস্টোর বা ভাষা বদলের সাথে সাথেই বটম-ন্যাভ, ডিফল্ট খাতা, ওয়ালেট ও রিপোর্ট কার্ড এক ভাষায় আপডেট হবে।', 'Bottom nav, default ledgers, wallets & report cards sync immediately into your chosen language.')
+        ico: 'sliders',
+        title: L('Apple/Revolut স্টাইল কম-লেখার সেটিংস ও শূন্য ওভারল্যাপ', 'Apple-Minimal Settings & Zero UI Overlap'),
+        desc: L('অতিরিক্ত ২-লাইনের ব্যাখ্যা কমিয়ে পরিচ্ছন্ন সেটিংস, আর রিপোর্ট/টুলস/সেটিংস থেকে ↑ Top, + বাটন ও টোস্ট সংঘর্ষ সম্পূর্ণ সমাধান।', 'Clean single-line Settings with live state values, plus zero FAB/Top-pill/Toast overlaps across all tabs.')
       }
     ];
 
@@ -3579,7 +3579,7 @@ window.App = window.App || {};
     PORTABLE_SETTING_KEYS.forEach((k) => { if (st[k] !== undefined) preset[k] = st[k]; });
     const payload = {
       app: 'OrthoLipi_SettingsPreset',
-      version: window.APP_VERSION || '3.7.0',
+      version: window.APP_VERSION || '3.7.1',
       exportedAt: new Date().toISOString(),
       settings: preset,
       ledgerPrefs: getLedgerPrefs(),
@@ -4725,7 +4725,7 @@ window.App = window.App || {};
       activeSubpageBucket = 'health';
       const esc = (s) => U().escapeHtml(String(s || ''));
       const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
-        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.7.0');
+        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.7.1');
       const isNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
       const isStandalone = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       const envLbl = isNative ? 'Android APK (Capacitor)' : (isStandalone ? 'Installed PWA' : 'Web Browser');
@@ -4891,7 +4891,7 @@ window.App = window.App || {};
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.rocket, '')}</span>
             <div class="v303-row-main">
               <span class="v303-row-title">${L('অ্যাপ ভার্সন ও আপডেট', 'App Version & Updates')}</span>
-              <span class="v303-row-sub">Ortho Lipi v${esc(window.APP_VERSION || '3.7.0')}</span>
+              <span class="v303-row-sub">Ortho Lipi v${esc(window.APP_VERSION || '3.7.1')}</span>
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
@@ -5796,147 +5796,90 @@ window.App = window.App || {};
           </button>
         </div>
 
-        <!-- Group 1: Cloud, Devices & Accounts Center -->
-        <div class="v303-group">
+        <!-- Group 1: Cloud & Accounts -->
+        <div class="v303-group v371-min-set">
           <button type="button" class="v303-row" id="v303-hub-cloud">
             <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup')}</span>
-                <span class="v303-badge-soft ${signedIn ? 'v303-badge-ok' : 'v303-badge-info'}">${signedIn ? esc(syncShortLbl) : L('লগইন', 'Sign in')}</span>
-              </div>
-              <span class="v303-row-sub">${L('Google Drive ব্যাকআপ, রিস্টোর ও AES-256 ভল্ট', 'Google Drive backup, restore & encrypted vault')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('ক্লাউড সিঙ্ক ও ব্যাকআপ', 'Cloud Sync & Backup')}</span></div>
+            <span class="v371-row-val ${signedIn ? 'is-ok' : ''}">${signedIn ? esc(syncShortLbl) : L('লগইন', 'Sign in')}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
-          <button type="button" class="v303-row" id="v361-hub-devices">
-            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.phone, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('অ্যাকাউন্ট সুইচার ও ডিভাইসসমূহ', 'Accounts & Logged-In Devices')}</span>
-                ${savedCount > 0 ? `<span class="v303-badge-soft">${savedCount}</span>` : ''}
-              </div>
-              <span class="v303-row-sub">${L('জিমেইল সুইচ, সক্রিয় সেশন ও লগইন মাধ্যম', 'Switch Gmail, manage sessions & sign-in methods')}</span>
-            </div>
-            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-          </button>
-        </div>
-
-        <!-- Group 2: Account Settings, Appearance & Language -->
-        <div class="v303-group">
           <button type="button" class="v303-row" id="v303-hub-account">
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.sliders, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('অ্যাকাউন্ট ও অ্যাপ সেটিংস', 'Account & Ledger Settings')}</span>
-                <span class="v303-badge-soft">${esc(activeLedgerName.slice(0, 14))}</span>
-              </div>
-              <span class="v303-row-sub">${L('খাতা, কারেন্সি, অফলাইন সুইচ ও ব্যবহারবিধি', 'Ledgers, wallets, preferences & guide')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('হিসাব খাতা ও নিয়ম', 'Ledgers & Accounting')}</span></div>
+            <span class="v371-row-val">${esc(activeLedgerName.slice(0, 14))}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-appearance">
             <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.palette, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('ডিজাইন, থিম ও ফন্ট', 'Appearance & Font')}</span>
-                <span class="v303-badge-soft v303-badge-info">${esc(themeLabel)}</span>
-              </div>
-              <span class="v303-row-sub">${L('লাইট, ডার্ক, AMOLED, রঙ ও ফন্ট সাইজ', 'Theme mode, accent color & typography')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('ডিজাইন, থিম ও ফন্ট', 'Appearance & Font')}</span></div>
+            <span class="v371-row-val">${esc(themeLabel)}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-lang">
             <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.globe, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('ভাষা ও মুদ্রা', 'Language & Region')}</span>
-                <span class="v303-badge-soft">${isEn() ? 'English' : 'বাংলা'} · ${esc(curSym)}</span>
-              </div>
-              <span class="v303-row-sub">${L('বাংলা / English ও সংখ্যার ফরম্যাট', 'Interface language & currency format')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('ভাষা ও মুদ্রা', 'Language & Currency')}</span></div>
+            <span class="v371-row-val">${isEn() ? 'English' : 'বাংলা'} · ${esc(curSym)}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
         </div>
 
-        <!-- Group 3: Security & Diagnostics -->
-        <div class="v303-group">
+        <!-- Group 2: Security & System -->
+        <div class="v303-group v371-min-set">
           <button type="button" class="v303-row" id="v303-hub-security">
             <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.shieldCheck, '')}</span>
-            <div class="v303-row-main">
-              <div class="v303-row-line">
-                <span class="v303-row-title">${L('লগইন ও সিকিউরিটি', 'Login & Security')}</span>
-                ${secScore > 0 ? `<span class="v303-badge-soft ${secScore >= 60 ? 'v303-badge-ok' : ''}">${secScore}%</span>` : ''}
-              </div>
-              <span class="v303-row-sub">${L('পিন লক, ফিঙ্গারপ্রিন্ট ও প্রাইভেসি', 'PIN lock, fingerprint & privacy vault')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('লগইন ও সিকিউরিটি', 'Login & Security')}</span></div>
+            <span class="v371-row-val ${secScore >= 60 ? 'is-ok' : ''}">${secScore}%</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-health">
             <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.activity, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('হেলথ, স্পিড ও ডেটাবেস রিপেয়ার', 'Health, Speed & Diagnostics')}</span>
-              <span class="v303-row-sub">${L('অটো-রিপেয়ার, অপ্টিমাইজার ও ক্র্যাশ লগ', 'Self-healer, optimizer & crash log')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('ডায়াগনস্টিকস ও রিপেয়ার', 'Diagnostics & Repair')}</span></div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
+
+          <button type="button" class="v303-row" id="v303-hub-reminders">
+            <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.bell, '')}</span>
+            <div class="v303-row-main"><span class="v303-row-title">${L('রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy')}</span></div>
+            <span class="v371-row-val">${st.dailyReminderEnabled ? esc(st.dailyReminderTime || '21:00') : L('বন্ধ', 'Off')}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
         </div>
 
-        <!-- Group 4: Reminders, Share & About -->
-        <div class="v303-group">
-          <button type="button" class="v303-row" id="v303-hub-reminders">
-            <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.bell, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('দৈনিক রিমাইন্ডার ও নীতিমালা', 'Reminders & Policy')}</span>
-              <span class="v303-row-sub">${L('নোটিফিকেশন সময়, নীতিমালা ও ডেভেলপার', 'Daily alert time, privacy & developer')}</span>
-            </div>
+        <!-- Group 3: Share & Support -->
+        <div class="v303-group v371-min-set">
+          <button type="button" class="v303-row" id="v303-hub-mcard">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.award || EXTRA_SVG_PATHS.sparkles, '')}</span>
+            <div class="v303-row-main"><span class="v303-row-title">${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}</span></div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-share">
             <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.share2, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('বন্ধুদের সাথে অ্যাপ শেয়ার করুন', 'Share App with Friends')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('অ্যাপ শেয়ার করুন', 'Share App')}</span></div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v310-hub-rating">
             <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.star, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('রেটিং, রিভিউ ও সাপোর্ট', 'Ratings, Reviews & Support')}</span>
-              <span class="v303-row-sub">${L('রেটিং দিন • ফিচার ভোট • সরাসরি যোগাযোগ', 'Rate app • Vote features • Contact developer')}</span>
-            </div>
-            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-          </button>
-
-          <button type="button" class="v303-row" id="v303-hub-mcard">
-            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.award || EXTRA_SVG_PATHS.sparkles, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('মাসিক রিপোর্ট কার্ড', 'Monthly Report Card')}</span>
-              <span class="v303-row-sub">${L('আয়-ব্যয় ও সঞ্চয়ের ছবি সেভ বা শেয়ার করুন', 'Save or share a clean monthly summary card')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('রেটিং ও রিভিউ', 'Rate & Review')}</span></div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-feedback">
             <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.message, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('মতামত ও বাগ রিপোর্ট', 'Feedback & Bug Report')}</span>
-              <span class="v303-row-sub">${L('পরামর্শ দিন বা কোনো সমস্যা সরাসরি জানান', 'Share ideas or report an issue directly')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('মতামত ও সাপোর্ট', 'Feedback & Support')}</span></div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
 
           <button type="button" class="v303-row" id="v303-hub-dev">
             <span class="v303-row-ico v303-ico-slate">${makeSvg(EXTRA_SVG_PATHS.infoCircle, '')}</span>
-            <div class="v303-row-main">
-              <span class="v303-row-title">${L('ডেভেলপার পরিচিতি ও সাপোর্ট', 'About Developer & Support')}</span>
-            </div>
+            <div class="v303-row-main"><span class="v303-row-title">${L('ডেভেলপার পরিচিতি', 'About Developer')}</span></div>
+            <span class="v371-row-val">v${esc(window.APP_VERSION || '3.7.1')}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
         </div>
@@ -6001,13 +5944,7 @@ window.App = window.App || {};
     document.getElementById('v361-pill-data').onclick = () => openHealthBucketSmart();
 
     document.getElementById('v303-hub-cloud').onclick = () => openCloudBucketSmart();
-    document.getElementById('v361-hub-devices').onclick = () => {
-      if (App.CloudAuth && typeof App.CloudAuth.openQuickAccountSwitcher === 'function') {
-        App.CloudAuth.openQuickAccountSwitcher();
-      } else {
-        openCloudBucketSmart();
-      }
-    };
+
     document.getElementById('v303-hub-account').onclick = () => openAccountSettingsSubpage();
     document.getElementById('v303-hub-appearance').onclick = () => openAppearanceSubpage();
     document.getElementById('v303-hub-lang').onclick = () => openLanguageSubpage();
@@ -8916,7 +8853,7 @@ window.App = window.App || {};
       const t = (b.textContent || '').trim();
       return t === '×' || t === '÷';
     });
-    if (amtInp && prefs.inlineCalc && !hasBuiltInCalc && !modalBody.querySelector('#v303-calc-wrap')) {
+    if (amtInp && amtInp.id !== 'tx-amount' && prefs.inlineCalc && !hasBuiltInCalc && !modalBody.querySelector('#v303-calc-wrap')) {
       const wrap = document.createElement('div');
       wrap.id = 'v303-calc-wrap';
       wrap.className = 'no-translate';
@@ -10234,7 +10171,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.7.0');
+      : (window.APP_VERSION || '3.7.1');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

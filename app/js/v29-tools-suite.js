@@ -1502,7 +1502,7 @@ window.App = window.App || {};
         btn.type = 'button';
         btn.className = 'btn btn-secondary btn-block no-print';
         btn.style.cssText = 'margin-top:8px;border-color:var(--primary);color:var(--primary);';
-        btn.textContent = '✨ Ortho Lipi Recap (স্টোরি সামারি কার্ড বানান)';
+        btn.textContent = (App.State && App.State.settings && App.State.settings.appLang === 'en') ? 'Monthly Story Recap Card' : 'মাসিক স্টোরি রিক্যাপ কার্ড';
         btn.onclick = () => App.ToolsSuite.openRecapModal();
         el.appendChild(btn);
       };

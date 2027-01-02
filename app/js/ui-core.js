@@ -724,81 +724,109 @@ window.App = window.App || {};
       let pendingReceipt = existing ? (existing.receiptImage || '') : '';
       let userPickedCategoryManually = Boolean(existing);
 
+      const isEnUI = Boolean((S() && S().settings && S().settings.appLang === 'en') || document.documentElement.getAttribute('lang') === 'en');
+      const TL = (bn, en) => (isEnUI ? en : bn);
+      const curSym = (S() && S().settings && S().settings.currencySymbol) || '৳';
+      const trW = (nm) => {
+        if (!isEnUI) return nm;
+        const m = { 'নগদ টাকা': 'Cash', 'বিকাশ': 'bKash', 'নগদ': 'Nagad', 'রকেট': 'Rocket', 'ব্যাংক': 'Bank' };
+        return m[nm] || nm;
+      };
+
       const html = `
-        <form id="tx-form">
-          <div class="segment" id="tx-type-segment">
-            <button type="button" class="segment-btn" data-type="expense">ব্যয়</button>
-            <button type="button" class="segment-btn" data-type="income">আয়</button>
-            <button type="button" class="segment-btn" data-type="transfer">ট্রান্সফার</button>
+        <form id="tx-form" class="v371-tx-form">
+          <div class="segment v371-tx-seg" id="tx-type-segment">
+            <button type="button" class="segment-btn" data-type="expense">${TL('ব্যয়', 'Expense')}</button>
+            <button type="button" class="segment-btn" data-type="income">${TL('আয়', 'Income')}</button>
+            <button type="button" class="segment-btn" data-type="transfer">${TL('ট্রান্সফার', 'Transfer')}</button>
           </div>
           <input type="hidden" id="tx-type" value="${initialType}" />
 
-          <div class="form-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <label class="form-label" style="margin:0;">টাকার পরিমাণ (৳) — যেমন: 120+45</label>
-              <button type="button" id="tx-calc-toggle" class="section-action" style="display:inline-flex;align-items:center;gap:4px;">
-                ${IC().render('svg:calc', 'ui-svg ui-svg-sm')} ক্যালকুলেটর
+          <!-- Bank-Style Hero Amount Box + 1-Tap Quick Amounts -->
+          <div class="form-group v371-amt-group">
+            <div class="v371-amt-box">
+              <span class="v371-amt-sym">${U().escapeHtml(curSym)}</span>
+              <input type="text" inputmode="decimal" id="tx-amount" class="v371-amt-inp" placeholder="0" required value="${existing ? existing.amount : ''}" autocomplete="off" />
+              <button type="button" id="tx-calc-toggle" class="v371-calc-ico" aria-label="${TL('ক্যালকুলেটর', 'Calculator')}" title="${TL('ক্যালকুলেটর', 'Calculator')}">
+                ${IC().render('svg:calc', 'ui-svg ui-svg-sm')}
               </button>
             </div>
-            <input type="text" inputmode="decimal" id="tx-amount" class="form-control" placeholder="যেমন: ২৫০ বা ১২০+৪৫" required value="${existing ? existing.amount : ''}" style="font-size:1.25rem;font-weight:700;" />
+            <div class="v371-qamt-row">
+              ${[50, 100, 500, 1000].map((v) => `<button type="button" class="v371-qamt-pill" data-qamt="${v}">+${U().escapeHtml(curSym)}${v}</button>`).join('')}
+            </div>
             ${App.Premium ? App.Premium.renderCalculatorHTML('tx-calc-pad') : ''}
           </div>
 
-          <div class="form-group">
-            <label class="form-label">নোট / বিবরণ (#ট্যাগ লিখতে পারেন, যেমন: #ট্যুর)</label>
-            <input type="text" id="tx-note" class="form-control" placeholder="যেমন: রিকশা ভাড়া, চা নাস্তা #আড্ডা" value="${existing ? U().escapeHtml(existing.note || '') : ''}" />
+          <!-- Clean Note Input -->
+          <div class="form-group v371-field-tight">
+            <input type="text" id="tx-note" class="form-control" placeholder="${TL('বিবরণ বা #ট্যাগ লিখুন (যেমন: দুপুরের খাবার)', 'Add note or #tag (e.g. Lunch)')}" value="${existing ? U().escapeHtml(existing.note || '') : ''}" autocomplete="off" />
           </div>
 
-          <div class="form-group" id="tx-cat-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <label class="form-label">ক্যাটাগরি <span id="auto-cat-hint" style="color:var(--primary);font-weight:700;"></span></label>
-              <button type="button" class="section-action" style="font-size:0.78rem;" onclick="App.UI.openCategoriesModal()">+ নতুন ক্যাটাগরি</button>
+          <!-- Category + Quick Add Category -->
+          <div class="form-group v371-field-tight" id="tx-cat-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label class="form-label" style="margin:0;">${TL('ক্যাটাগরি', 'Category')} <span id="auto-cat-hint" style="color:var(--primary);font-weight:700;"></span></label>
+              <button type="button" class="section-action" style="font-size:0.74rem;" onclick="App.UI.openCategoriesModal()">+ ${TL('নতুন', 'New')}</button>
             </div>
             <select id="tx-category" class="form-control"></select>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" id="tx-wallet-label">ওয়ালেট</label>
+          <!-- Wallet + Date Row -->
+          <div class="form-row v371-field-tight">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" id="tx-wallet-label">${TL('ওয়ালেট', 'Wallet')}</label>
               <select id="tx-wallet" class="form-control">
-                ${wallets.map((w) => `<option value="${w.id}" ${(existing ? existing.walletId : ((S().settings && S().settings.defaultWalletId) || '')) === w.id ? 'selected' : ''}>${U().escapeHtml(w.name)}</option>`).join('')}
+                ${wallets.map((w) => `<option value="${w.id}" ${(existing ? existing.walletId : ((S().settings && S().settings.defaultWalletId) || '')) === w.id ? 'selected' : ''}>${U().escapeHtml(trW(w.name))}</option>`).join('')}
               </select>
             </div>
-            <div class="form-group ${initialType === 'transfer' ? '' : 'hidden'}" id="tx-to-wallet-group">
-              <label class="form-label">কোন ওয়ালেটে যাবে</label>
+            <div class="form-group ${initialType === 'transfer' ? '' : 'hidden'}" id="tx-to-wallet-group" style="margin:0;">
+              <label class="form-label">${TL('প্রাপক ওয়ালেট', 'To Wallet')}</label>
               <select id="tx-to-wallet" class="form-control">
-                ${wallets.map((w, idx) => `<option value="${w.id}" ${(existing && existing.toWalletId === w.id) || (!existing && idx === 1) ? 'selected' : ''}>${U().escapeHtml(w.name)}</option>`).join('')}
+                ${wallets.map((w, idx) => `<option value="${w.id}" ${(existing && existing.toWalletId === w.id) || (!existing && idx === 1) ? 'selected' : ''}>${U().escapeHtml(trW(w.name))}</option>`).join('')}
               </select>
             </div>
-            <div class="form-group">
-              <label class="form-label">তারিখ</label>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">${TL('তারিখ', 'Date')}</label>
               <input type="date" id="tx-date" class="form-control" required value="${initialDate}" />
             </div>
           </div>
 
-          <!-- রিসিট বা বিলের ছবি অ্যাটাচ -->
-          <div class="form-group">
+          <!-- Compact Receipt Row -->
+          <div class="form-group v371-field-tight">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                ${IC().render('svg:camera', 'ui-svg ui-svg-sm')} রিসিট / বিলের ছবি যোগ করুন
+              <label class="v371-rcpt-btn">
+                ${IC().render('svg:camera', 'ui-svg ui-svg-sm')}
+                <span>${pendingReceipt ? TL('রসিদ বদলান', 'Change Receipt') : TL('রসিদ ছবি', 'Attach Receipt')}</span>
                 <input type="file" id="tx-receipt-input" accept="image/*" style="display:none;" />
               </label>
-              <button type="button" id="tx-receipt-remove" class="btn btn-danger btn-sm ${pendingReceipt ? '' : 'hidden'}">ছবি মুছুন</button>
+              <button type="button" id="tx-receipt-remove" class="btn btn-danger btn-sm ${pendingReceipt ? '' : 'hidden'}">${TL('মুছুন', 'Remove')}</button>
             </div>
             <div id="tx-receipt-preview-wrap">
-              ${pendingReceipt ? `<img src="${pendingReceipt}" alt="রিসিট" class="receipt-thumb" />` : ''}
+              ${pendingReceipt ? `<img src="${pendingReceipt}" alt="Receipt" class="receipt-thumb" />` : ''}
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-top:14px;">
-            ${existing ? `<button type="button" id="tx-delete-btn" class="btn btn-danger btn-sm" style="flex:0 0 76px;">মুছুন</button>` : ''}
-            ${existing ? `<button type="button" id="tx-dup-btn" class="btn btn-secondary btn-sm" style="flex:0 0 84px;">কপি</button>` : ''}
-            <button type="submit" class="btn btn-primary btn-block">${existing ? 'আপডেট করুন' : 'সেভ করুন'}</button>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            ${existing ? `<button type="button" id="tx-delete-btn" class="btn btn-danger btn-sm" style="flex:0 0 72px;">${TL('মুছুন', 'Delete')}</button>` : ''}
+            ${existing ? `<button type="button" id="tx-dup-btn" class="btn btn-secondary btn-sm" style="flex:0 0 72px;">${TL('কপি', 'Copy')}</button>` : ''}
+            <button type="submit" class="btn btn-primary btn-block" style="min-height:44px;font-weight:700;border-radius:13px;">${existing ? TL('আপডেট করুন', 'Update') : TL('সেভ করুন', 'Save')}</button>
           </div>
         </form>
       `;
 
-      U().openModal(existing ? 'লেনদেন সম্পাদনা' : 'নতুন লেনদেন যোগ করুন', html);
+      U().openModal(existing ? TL('লেনদেন সম্পাদনা', 'Edit Transaction') : TL('নতুন লেনদেন', 'New Transaction'), html);
+
+      document.querySelectorAll('.v371-qamt-pill').forEach((btn) => {
+        btn.onclick = () => {
+          U().haptic(7);
+          const addV = Number(btn.getAttribute('data-qamt')) || 0;
+          const inp = document.getElementById('tx-amount');
+          if (!inp) return;
+          const cur = U().safeNum(U().normalizeDigits(inp.value));
+          inp.value = String(Math.round((cur + addV) * 100) / 100);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+      });
 
       if (App.Premium) App.Premium.bindCalculator('tx-amount', 'tx-calc-toggle', 'tx-calc-pad');
 

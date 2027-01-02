@@ -942,7 +942,7 @@ window.App = window.App || {};
       const origTxModal = App.UI.openTransactionModal.bind(App.UI);
       App.UI.openTransactionModal = function (txId = null, prefillDate = null) {
         origTxModal(txId, prefillDate);
-        injectSmartInputBarInTxForm();
+        /* v3.7.1: SMS & 1-Line live cleanly on Home Dock & Records Tools — keep Add Transaction form minimal */
       };
     }
 

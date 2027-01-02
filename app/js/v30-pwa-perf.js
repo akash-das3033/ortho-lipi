@@ -631,32 +631,28 @@ window.App = window.App || {};
     btn.id = 'v30-top-pill';
     btn.className = 'v30-top-pill no-translate';
     const syncTopPillLabel = () => {
-      const wantLbl = L('উপরে', 'Top');
       btn.setAttribute('aria-label', L('উপরে যান', 'Back to top'));
-      const sp = btn.querySelector('span');
-      if (sp) {
-        if (sp.textContent !== wantLbl) sp.textContent = wantLbl;
-      } else {
-        btn.innerHTML = `${svg('arrowUp')} <span>${wantLbl}</span>`;
-      }
+      if (!btn.querySelector('svg')) btn.innerHTML = svg('arrowUp');
     };
     syncTopPillLabel();
     btn.onclick = () => main.scrollTo({ top: 0, behavior: 'smooth' });
     document.body.appendChild(btn);
-    setTimeout(syncTopPillLabel, 450);
-    setTimeout(syncTopPillLabel, 1400);
 
     let scrollTick = false;
+    const refreshPill = () => {
+      const activeTab = document.documentElement.getAttribute('data-active-tab') || 'home';
+      const allowTab = activeTab === 'home' || activeTab === 'transactions';
+      const modalEl = document.getElementById('modal-overlay');
+      const modalOpen = Boolean(modalEl && !modalEl.classList.contains('hidden'));
+      const showPill = allowTab && !modalOpen && main.scrollTop > 600;
+      btn.classList.toggle('is-show', showPill);
+    };
     main.addEventListener('scroll', () => {
       if (scrollTick) return;
       scrollTick = true;
       requestAnimationFrame(() => {
         scrollTick = false;
-        syncTopPillLabel();
-        const activeTab = document.documentElement.getAttribute('data-active-tab') || '';
-        const nearBottom = (main.scrollHeight - main.scrollTop - main.clientHeight) < 88;
-        const showPill = main.scrollTop > 420 && !(activeTab === 'more' && nearBottom);
-        btn.classList.toggle('is-show', showPill);
+        refreshPill();
       });
     }, { passive: true });
   }
