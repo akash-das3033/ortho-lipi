@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.7.1 — Minimal Flagship Release 2 Stylesheet
+   Ortho Lipi v3.7.2 — Final Flagship Release 3 Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -5889,3 +5889,115 @@ html[data-theme="dark"] .v371-rs-tile.is-net strong.is-neg { color: #fb7185; }
 }
 .v371-row-val.is-ok { color: #059669; font-weight: 700; }
 html[data-theme="dark"] .v371-row-val.is-ok { color: #34d399; }
+
+/* ---------------------------------------------------------
+   22. v3.7.2 NATIVE FULL-SCREEN SLIDE-IN MODULE ARCHITECTURE
+   (Eliminates jumpy half-screen Mess/Tuition modals & clipped headers!)
+   --------------------------------------------------------- */
+@media (max-width: 959px) {
+  #modal-overlay:has(.v359-mess-shell),
+  #modal-overlay:has(.v359-pro-hub),
+  #modal-overlay:has(.v360-mx-shell),
+  #modal-overlay:has(.v360-sim-wrap),
+  #modal-overlay:has([class*="tuit-"]),
+  #modal-overlay:has(#tuition-root) {
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    background: var(--bg, #f4f6fa) !important;
+  }
+
+  #modal-overlay:has(.v359-mess-shell) #modal-sheet,
+  #modal-overlay:has(.v359-pro-hub) #modal-sheet,
+  #modal-overlay:has(.v360-mx-shell) #modal-sheet,
+  #modal-overlay:has(.v360-sim-wrap) #modal-sheet,
+  #modal-overlay:has([class*="tuit-"]) #modal-sheet,
+  #modal-overlay:has(#tuition-root) #modal-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 100dvh !important;
+    border-radius: 0 !important;
+    border: none !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+
+  #modal-overlay:has(.v359-mess-shell) .modal-handle,
+  #modal-overlay:has(.v359-pro-hub) .modal-handle,
+  #modal-overlay:has(.v360-mx-shell) .modal-handle,
+  #modal-overlay:has(.v360-sim-wrap) .modal-handle,
+  #modal-overlay:has([class*="tuit-"]) .modal-handle,
+  #modal-overlay:has(#tuition-root) .modal-handle {
+    display: none !important;
+  }
+
+  #modal-overlay:has(.v359-mess-shell) .modal-header,
+  #modal-overlay:has(.v359-pro-hub) .modal-header,
+  #modal-overlay:has(.v360-mx-shell) .modal-header,
+  #modal-overlay:has(.v360-sim-wrap) .modal-header,
+  #modal-overlay:has([class*="tuit-"]) .modal-header,
+  #modal-overlay:has(#tuition-root) .modal-header {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 28px)) + 10px) !important;
+    padding-bottom: 11px !important;
+    flex-shrink: 0 !important;
+    background: var(--surface) !important;
+    border-bottom: 1px solid var(--border) !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+
+  #modal-overlay:has(.v359-mess-shell) #modal-body,
+  #modal-overlay:has(.v359-pro-hub) #modal-body,
+  #modal-overlay:has(.v360-mx-shell) #modal-body,
+  #modal-overlay:has(.v360-sim-wrap) #modal-body,
+  #modal-overlay:has([class*="tuit-"]) #modal-body,
+  #modal-overlay:has(#tuition-root) #modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    padding: 12px 14px calc(env(safe-area-inset-bottom, 0px) + 28px) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Desktop Stable Full-Height Executive Drawer for Mess & Tuition */
+@media (min-width: 960px) {
+  html body.v30-web-wide .modal-sheet:has(.v359-mess-shell),
+  html body.v30-web-wide .modal-sheet:has(.v359-pro-hub),
+  html body.v30-web-wide .modal-sheet:has([class*="tuit-"]) {
+    max-width: 760px !important;
+    height: 88dvh !important;
+    max-height: 88dvh !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body.v30-web-wide .modal-sheet:has(.v359-mess-shell) #modal-body,
+  html body.v30-web-wide .modal-sheet:has(.v359-pro-hub) #modal-body,
+  html body.v30-web-wide .modal-sheet:has([class*="tuit-"]) #modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Ensure Mess Shell fills full container cleanly without inner clipping */
+.v359-mess-shell {
+  min-height: 100%;
+  padding-bottom: 18px;
+}
+.v359-mess-hdr {
+  position: relative;
+  z-index: 2;
+}
+.v359-ms-name svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
