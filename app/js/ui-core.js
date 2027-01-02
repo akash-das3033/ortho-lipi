@@ -1386,7 +1386,7 @@ window.App = window.App || {};
               </div>
             </div>
           `).join('')}
-        </div>` : '<div class="empty-state"><div class="empty-state-icon">🔁</div><p class="empty-state-text">বাসা ভাড়া, ওয়াইফাই বিল বা মাসিক বেতন এখানে সেট করলে নির্দিষ্ট তারিখে অটো যুক্ত হবে এবং আগে থেকেই রিমাইন্ডার দেখাবে।</p></div>'}
+        </div>` : '<div class="empty-state"><div class="empty-state-icon">${IC().render('svg:repeat', 'ui-svg')}</div><p class="empty-state-text">বাসা ভাড়া, ওয়াইফাই বিল বা মাসিক বেতন এখানে সেট করলে নির্দিষ্ট তারিখে অটো যুক্ত হবে এবং আগে থেকেই রিমাইন্ডার দেখাবে।</p></div>'}
       `;
       U().openModal('রিপিট ট্রানজেকশন', html);
     },

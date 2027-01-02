@@ -254,7 +254,7 @@ window.App = window.App || {};
       const html = `
         ${tabsBar}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong>📋 ${U().escapeHtml(cur.name)} (${U().toDigits(checkedItems.length)}/${U().toDigits(items.length)})</strong>
+          <strong>${U().escapeHtml(cur.name)} (${U().toDigits(checkedItems.length)}/${U().toDigits(items.length)})</strong>
           <button type="button" class="btn btn-danger btn-sm" style="min-height:28px;padding:2px 9px;font-size:0.75rem;" onclick="App.ToolsSuite.deleteChecklist('${cur.id}')">লিস্ট মুছুন</button>
         </div>
 
@@ -455,14 +455,14 @@ window.App = window.App || {};
               <div class="card" style="padding:12px;cursor:pointer;" onclick="App.ToolsSuite.openTourModal('${t.id}')">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                   <div>
-                    <strong style="font-size:0.98rem;">🧳 ${U().escapeHtml(t.title)}</strong>
+                    <strong style="font-size:0.98rem;">${U().escapeHtml(t.title)}</strong>
                     <div class="setting-sub">${U().formatDateBn(t.date)} • ${U().toDigits((t.members || []).length)} জন • ${U().toDigits((t.expenses || []).length)}টি খরচ</div>
                   </div>
                   <strong style="color:var(--primary);">${U().formatMoneyVisible(c.total)}</strong>
                 </div>
               </div>
             `;
-          }).join('') : '<div class="empty-state"><div class="empty-state-icon">🧳</div><div class="empty-state-text">কয়েক দিনের ট্যুর, পিকনিক বা অনুষ্ঠানের প্রতিটি খরচ এখানে লিখে রাখলে শেষে ১ ক্লিকে সবার হিসাব নিষ্পত্তি হবে!</div></div>'}
+          }).join('') : '<div class="empty-state"><div class="empty-state-text">কয়েক দিনের ট্যুর, পিকনিক বা অনুষ্ঠানের প্রতিটি খরচ এখানে লিখে রাখলে শেষে ১ ক্লিকে সবার হিসাব নিষ্পত্তি হবে!</div></div>'}
         `;
         U().openModal('মাল্টি-ডে ট্যুর ও ইভেন্ট ম্যানেজার', html);
 
@@ -542,7 +542,7 @@ window.App = window.App || {};
           </div>
 
           <div class="card" style="padding:12px;">
-            <strong style="display:block;margin-bottom:8px;">📌 কে কাকে কত দিবে (চূড়ান্ত নিষ্পত্তি):</strong>
+            <strong style="display:block;margin-bottom:8px;">কে কাকে কত দিবে (চূড়ান্ত নিষ্পত্তি):</strong>
             ${calc.settlements.length ? calc.settlements.map((st) => `
               <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:0.88rem;border-top:1px solid var(--border);">
                 <span><strong>${U().escapeHtml(st.from)}</strong> ➔ <strong>${U().escapeHtml(st.to)}</strong></span>
@@ -847,7 +847,7 @@ window.App = window.App || {};
               `;
             }).join('')}
           </div>
-        ` : '<div class="empty-state"><div class="empty-state-icon">🧾</div><div class="empty-state-text">লেনদেন যোগ করার সময় রিসিটের ছবি দিলে সব রিসিট এখানে একসাথে গ্যালারি আকারে জমবে।</div></div>';
+        ` : '<div class="empty-state"><div class="empty-state-text">লেনদেন যোগ করার সময় রিসিটের ছবি দিলে সব রিসিট এখানে একসাথে গ্যালারি আকারে জমবে।</div></div>';
       } else {
         body = `
           <button type="button" class="btn btn-primary btn-sm btn-block" style="margin-bottom:10px;" onclick="App.ToolsSuite.openWarrantyForm()">+ নতুন গ্যাজেট / ওয়ারেন্টি যোগ</button>
@@ -875,7 +875,7 @@ window.App = window.App || {};
                 </div>
               </div>
             `;
-          }).join('') : '<div class="empty-state"><div class="empty-state-icon">🛡️</div><div class="empty-state-text">ফোন, ল্যাপটপ, রাউটার বা ফ্রিজের ওয়ারেন্টি কার্ডের ছবি ও মেয়াদ এখানে সেভ রাখুন—শেষ হওয়ার ৩০ দিন আগে নোটিফিকেশন পাবেন।</div></div>'}
+          }).join('') : '<div class="empty-state"><div class="empty-state-text">ফোন, ল্যাপটপ, রাউটার বা ফ্রিজের ওয়ারেন্টি কার্ডের ছবি ও মেয়াদ এখানে সেভ রাখুন—শেষ হওয়ার ৩০ দিন আগে নোটিফিকেশন পাবেন।</div></div>'}
         `;
       }
 
@@ -1388,47 +1388,52 @@ window.App = window.App || {};
     const toolsView = document.getElementById('view-tools');
     if (!toolsView || document.getElementById('v29-pro-tools-section')) return;
 
+    const isEn = Boolean(S() && S().settings && S().settings.appLang === 'en');
+    const L = (bn, en) => (isEn ? en : bn);
+    const svg = (p) => `<svg class="ui-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+
     const toursCnt = getTours().length;
     const emiCnt = getEmiList().length;
     const warCnt = getWarranties().length;
 
     const sec = document.createElement('div');
     sec.id = 'v29-pro-tools-section';
+    sec.className = 'no-translate';
     sec.style.marginTop = '16px';
     sec.innerHTML = `
       <div class="section-header" style="margin-top:0;">
-        <span class="section-title">স্মার্ট ফিন্যান্স ও লাইফস্টাইল</span>
+        <span class="section-title">${L('স্মার্ট ফিন্যান্স ও লাইফস্টাইল', 'Smart Finance & Lifestyle')}</span>
       </div>
       <div class="tools-grid">
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openChallengeModal()">
-          <div class="tool-tile-icon" style="background:rgba(16,185,129,0.14);color:#059669;">🎯</div>
-          <div class="tool-tile-title">সঞ্চয় চ্যালেঞ্জ</div>
-          <div class="tool-tile-sub">৩০-দিন ও ৫২-সপ্তাহ গ্রিড</div>
+          <div class="tool-tile-icon" style="background:rgba(16,185,129,0.14);color:#059669;">${svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>')}</div>
+          <div class="tool-tile-title">${L('সঞ্চয় চ্যালেঞ্জ', 'Savings Challenge')}</div>
+          <div class="tool-tile-sub">${L('৩০-দিন ও ৫২-সপ্তাহ', '30-Day & 52-Week')}</div>
         </button>
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openTourModal()">
-          <div class="tool-tile-icon" style="background:rgba(59,130,246,0.14);color:#2563eb;">🧳</div>
-          <div class="tool-tile-title">ট্যুর ও ইভেন্ট</div>
-          <div class="tool-tile-sub">${toursCnt ? U().toDigits(toursCnt) + 'টি ট্যুর সক্রিয়' : 'মাল্টি-ডে বিল ও নিষ্পত্তি'}</div>
+          <div class="tool-tile-icon" style="background:rgba(59,130,246,0.14);color:#2563eb;">${svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="12" y1="11" x2="12" y2="16"/>')}</div>
+          <div class="tool-tile-title">${L('ট্যুর ও ইভেন্ট', 'Tours & Events')}</div>
+          <div class="tool-tile-sub">${toursCnt ? L(`${U().toDigits(toursCnt)}টি সক্রিয়`, `${toursCnt} active`) : L('মাল্টি-ডে বিল ও ভাগ', 'Group split bills')}</div>
         </button>
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openEmiModal()">
-          <div class="tool-tile-icon" style="background:rgba(124,58,237,0.14);color:#7c3aed;">🏦</div>
-          <div class="tool-tile-title">DPS / FDR ও EMI</div>
-          <div class="tool-tile-sub">${emiCnt ? U().toDigits(emiCnt) + 'টি স্কিম চালু' : 'কিস্তি ও মেয়াদ ট্র্যাকার'}</div>
+          <div class="tool-tile-icon" style="background:rgba(124,58,237,0.14);color:#7c3aed;">${svg('<path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M12 10v11"/><path d="M18 10v11"/>')}</div>
+          <div class="tool-tile-title">${L('DPS / FDR ও EMI', 'DPS / FDR & EMI')}</div>
+          <div class="tool-tile-sub">${emiCnt ? L(`${U().toDigits(emiCnt)}টি চালু`, `${emiCnt} active`) : L('কিস্তি ও মেয়াদ', 'Installment tracker')}</div>
         </button>
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openVaultModal()">
-          <div class="tool-tile-icon" style="background:rgba(245,158,11,0.16);color:#d97706;">🛡️</div>
-          <div class="tool-tile-title">রিসিট ও ওয়ারেন্টি</div>
-          <div class="tool-tile-sub">${warCnt ? U().toDigits(warCnt) + 'টি ওয়ারেন্টি কার্ড' : 'রিসিট গ্যালারি ও ভল্ট'}</div>
+          <div class="tool-tile-icon" style="background:rgba(245,158,11,0.16);color:#d97706;">${svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>')}</div>
+          <div class="tool-tile-title">${L('রিসিট ও ওয়ারেন্টি', 'Receipts & Warranty')}</div>
+          <div class="tool-tile-sub">${warCnt ? L(`${U().toDigits(warCnt)}টি কার্ড`, `${warCnt} cards`) : L('গ্যালারি ও ভল্ট', 'Receipt vault')}</div>
         </button>
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openZakatCalcModal()">
-          <div class="tool-tile-icon" style="background:rgba(13,148,136,0.14);color:#0d9488;">🕌</div>
-          <div class="tool-tile-title">যাকাত ও ক্যালকুলেটর</div>
-          <div class="tool-tile-sub">যাকাত, ডিসকাউন্ট, ভ্যাট ও EMI</div>
+          <div class="tool-tile-icon" style="background:rgba(13,148,136,0.14);color:#0d9488;">${svg('<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/>')}</div>
+          <div class="tool-tile-title">${L('যাকাত ও ক্যালকুলেটর', 'Zakat & Calculators')}</div>
+          <div class="tool-tile-sub">${L('যাকাত, ভ্যাট ও EMI', 'Zakat, VAT & EMI')}</div>
         </button>
         <button type="button" class="tool-tile" onclick="App.ToolsSuite.openRecapModal()">
-          <div class="tool-tile-icon" style="background:rgba(225,29,72,0.14);color:#e11d48;">✨</div>
-          <div class="tool-tile-title">Ortho Lipi Recap</div>
-          <div class="tool-tile-sub">স্টোরি সামারি PNG পোস্টার</div>
+          <div class="tool-tile-icon" style="background:rgba(225,29,72,0.14);color:#e11d48;">${svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>')}</div>
+          <div class="tool-tile-title">${L('মাসিক রিক্যাপ', 'Monthly Recap')}</div>
+          <div class="tool-tile-sub">${L('স্টোরি PNG পোস্টার', 'Story PNG poster')}</div>
         </button>
       </div>
     `;

@@ -135,7 +135,7 @@ window.App = window.App || {};
   }
   function guardUnlocked(ym = mState.monthKey) {
     if (isMonthLocked(ym)) {
-      U().toast('🔒 এই মাসটি লক করা আছে! পরিবর্তন করতে মেস সেটিংস থেকে আনলক করুন।');
+      U().toast('এই মাসটি লক করা আছে! পরিবর্তন করতে মেস সেটিংস থেকে আনলক করুন।');
       return false;
     }
     return true;
@@ -492,7 +492,7 @@ window.App = window.App || {};
             <label class="form-label">আনলক করার ৪ সংখ্যার গোপন পিন দিন *</label>
             <input type="password" inputmode="numeric" maxlength="4" id="mgl-pin" class="form-control" value="${U().escapeHtml(appPin)}" placeholder="যেমন: 1234" required autofocus />
           </div>
-          <button type="submit" class="btn btn-primary btn-block">🔒 শুধু মেস মোড চালু করুন</button>
+          <button type="submit" class="btn btn-primary btn-block">শুধু মেস মোড চালু করুন</button>
         </form>
       `;
       U().openModal('গেস্ট / শুধু মেস মোড', html);
@@ -503,7 +503,7 @@ window.App = window.App || {};
         mState.guestPin = pin;
         mState.guestLock = true;
         U().haptic(18);
-        U().toast('🔒 শুধু মেস মোড চালু হয়েছে — বের হতে পিন লাগবে');
+        U().toast('শুধু মেস মোড চালু হয়েছে — বের হতে পিন লাগবে');
         this.render(false);
       };
     },
@@ -517,7 +517,7 @@ window.App = window.App || {};
           </div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-secondary" onclick="App.Mess.render(false)">মেসে ফিরুন</button>
-            <button type="submit" class="btn btn-primary btn-block">🔓 আনলক করুন</button>
+            <button type="submit" class="btn btn-primary btn-block">আনলক করুন</button>
           </div>
         </form>
       `;
@@ -533,7 +533,7 @@ window.App = window.App || {};
         mState.guestLock = false;
         mState.guestPin = '';
         U().haptic(14);
-        U().toast('🔓 মেস-অনলি লক বন্ধ হয়েছে');
+        U().toast('মেস-অনলি লক বন্ধ হয়েছে');
         this.render(false);
       };
     },
@@ -787,7 +787,7 @@ window.App = window.App || {};
             <div class="v359-mh-row1">
               <button type="button" class="v359-mess-switcher" onclick="App.Mess.openMessSwitcher()">
                 <span class="v359-ms-dot"></span>
-                <span class="v359-ms-name">${locked ? '🔒 ' : ''}${esc(mState.config.messName || ML('আমার মেস', 'My Mess'))}</span>
+                <span class="v359-ms-name">${locked ? SVG.lock + ' ' : ''}${esc(mState.config.messName || ML('আমার মেস', 'My Mess'))}</span>
                 <span class="v359-ms-caret">▾</span>
               </button>
               <div class="v359-mh-actions">
@@ -814,7 +814,7 @@ window.App = window.App || {};
           </div>
 
           ${mState.guestLock ? `<div class="v359-alert-strip is-err"><span>${ML('শুধু মেস মোড চালু (ব্যক্তিগত হিসাব লক)', 'Mess-Only Lock Active (Personal Ledger Protected)')}</span><button type="button" onclick="App.Mess.promptGuestUnlock()">${ML('আনলক', 'Unlock')}</button></div>` : ''}
-          ${locked ? `<div class="v359-alert-strip is-warn"><span>🔒 ${esc(formatMessMonthLabel(mState.monthKey))} ${ML('লক করা আছে', 'is locked')}</span><button type="button" onclick="App.Mess.toggleMonthLock()">${ML('আনলক', 'Unlock')}</button></div>` : ''}
+          ${locked ? `<div class="v359-alert-strip is-warn"><span>${esc(formatMessMonthLabel(mState.monthKey))} ${ML('লক করা আছে', 'is locked')}</span><button type="button" onclick="App.Mess.toggleMonthLock()">${ML('আনলক', 'Unlock')}</button></div>` : ''}
 
           <!-- Single-Line Non-Wrapping 5-Tab Executive Bar -->
           <div class="v359-mess-tabs" role="tablist">
@@ -908,7 +908,7 @@ window.App = window.App || {};
       const settlements = computeOptimalSettlements(calc.memberStats);
 
       return `
-        ${rateAlert ? `<div class="v359-alert-strip is-err"><span>⚠️ ${ML('মিল রেট অ্যালার্ট:', 'Meal Rate Alert:')} ${esc(money(calc.mealRate))} &gt; ${esc(money(rateLimit))}</span></div>` : ''}
+        ${rateAlert ? `<div class="v359-alert-strip is-err"><span>${ML('মিল রেট অ্যালার্ট:', 'Meal Rate Alert:')} ${esc(money(calc.mealRate))} &gt; ${esc(money(rateLimit))}</span></div>` : ''}
 
         <!-- Executive Emerald-Slate Mess Vault Hero -->
         <div class="v359-hero">
@@ -1427,8 +1427,8 @@ window.App = window.App || {};
 
           <div class="v360-mx-hint">
             ${locked
-              ? ML('🔒 মাসটি লক করা আছে (শুধু দেখার জন্য)', '🔒 Month is locked (read-only)')
-              : ML('💡 যেকোনো ঘরে ট্যাপ করলেই মিল বদলাবে (0 → 1 → 2 → 2.5 → 3) ও রেট লাইভ আপডেট হবে। তারিখে ট্যাপ করলে ওই দিনের বিস্তারিত খুলবে।', '💡 Tap any cell to cycle meals (0 → 1 → 2 → 2.5 → 3) with live rate updates. Tap a date to open detailed slots.')}
+              ? ML('মাসটি লক করা আছে (শুধু দেখার জন্য)', 'Month is locked (read-only)')
+              : ML('যেকোনো ঘরে ট্যাপ করলেই মিল বদলাবে (0 → 1 → 2 → 2.5 → 3) ও রেট লাইভ আপডেট হবে। তারিখে ট্যাপ করলে বিস্তারিত খুলবে।', 'Tap any cell to cycle meals (0 → 1 → 2 → 2.5 → 3) with live rate updates. Tap a date for slots.')}
           </div>
 
           ${members.length ? `
@@ -1781,7 +1781,7 @@ window.App = window.App || {};
             items[idx].name = e.target.value;
             const hint = priceHints[e.target.value.trim().toLowerCase()];
             const hintEl = document.getElementById('bz-price-hint');
-            if (hintEl) hintEl.textContent = hint ? `💡 সর্বশেষ দাম: ${U().formatMoneyVisible(hint.price)}${hint.qty ? ' (' + hint.qty + ')' : ''}` : '';
+            if (hintEl) hintEl.textContent = hint ? `সর্বশেষ দাম: ${U().formatMoneyVisible(hint.price)}${hint.qty ? ' (' + hint.qty + ')' : ''}` : '';
           };
         });
         c.querySelectorAll('.bz-q').forEach((el) => { el.oninput = (e) => { items[+e.target.dataset.i].qty = e.target.value; }; });
@@ -1794,7 +1794,7 @@ window.App = window.App || {};
         renderRows();
         const hint = priceHints[presetName.toLowerCase()];
         const hintEl = document.getElementById('bz-price-hint');
-        if (hintEl) hintEl.textContent = hint ? `💡 সর্বশেষ দাম: ${U().formatMoneyVisible(hint.price)}${hint.qty ? ' (' + hint.qty + ')' : ''}` : '';
+        if (hintEl) hintEl.textContent = hint ? `সর্বশেষ দাম: ${U().formatMoneyVisible(hint.price)}${hint.qty ? ' (' + hint.qty + ')' : ''}` : '';
       };
       this._rmBz = (i) => { items.length <= 1 ? items = [{ name: '', qty: '', price: '' }] : items.splice(i, 1); renderRows(); recalcTotal(); };
       this._pickExpType = (tp) => {
@@ -1856,7 +1856,7 @@ window.App = window.App || {};
 
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
             <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-              📷 মেমো/ভাউচার ছবি
+              মেমো / ভাউচার ছবি
               <input type="file" id="mbz-receipt-inp" accept="image/*" style="display:none;" />
             </label>
             <button type="button" id="mbz-receipt-rm" class="btn btn-danger btn-sm ${pendingReceipt ? '' : 'hidden'}">ছবি মুছুন</button>
@@ -2459,7 +2459,7 @@ window.App = window.App || {};
           </label>
           <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:10px;">সেটিংস সেভ করুন</button>
           <button type="button" class="btn ${locked ? 'btn-danger' : 'btn-secondary'} btn-sm btn-block" onclick="App.Mess.toggleMonthLock()">
-            ${locked ? `🔓 ${U().formatMonthBn(mState.monthKey)} আনলক করুন` : `🔒 ${U().formatMonthBn(mState.monthKey)} লক করুন (হিসাব ক্লোজ)`}
+            ${locked ? `${U().formatMonthBn(mState.monthKey)} আনলক করুন` : `${U().formatMonthBn(mState.monthKey)} লক করুন (হিসাব ক্লোজ)`}
           </button>
         </form>
       `);
@@ -2489,7 +2489,7 @@ window.App = window.App || {};
       const next = !mState.extras.lockedMonths[mState.monthKey];
       mState.extras.lockedMonths[mState.monthKey] = next;
       await this.saveExtras();
-      U().toast(next ? `🔒 ${U().formatMonthBn(mState.monthKey)} লক করা হয়েছে` : `🔓 ${U().formatMonthBn(mState.monthKey)} আনলক করা হয়েছে`);
+      U().toast(next ? `${U().formatMonthBn(mState.monthKey)} লক করা হয়েছে` : `${U().formatMonthBn(mState.monthKey)} আনলক করা হয়েছে`);
       this.open();
     },
 
@@ -2504,13 +2504,13 @@ window.App = window.App || {};
       const wj = mState.extras.waterJars[mState.monthKey] || { count: 0, pricePerJar: 40 };
       U().openModal('মেস প্রো টুলস', `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openAutoAudit()">🔍 অটো অডিট</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openSubMeter()">⚡ সাব-মিটার ক্যালক</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openWaterJar()">💧 পানির জার (${U().toDigits(wj.count)})</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openMaidLog()">🧹 বুয়ার অনুপস্থিতি</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openContacts()">📞 জরুরি নম্বর</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openToLetGenerator()">📢 টু-লেট পোস্ট</button>
-          <button type="button" class="btn btn-primary btn-sm" style="grid-column:span 2;" onclick="App.Mess.shareHandoverReport()">📋 ম্যানেজার হ্যান্ডওভার রিপোর্ট</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openAutoAudit()">অটো অডিট</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openSubMeter()">সাব-মিটার ক্যালক</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openWaterJar()">পানির জার (${U().toDigits(wj.count)})</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openMaidLog()">বুয়ার অনুপস্থিতি</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openContacts()">জরুরি নম্বর</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="App.Mess.openToLetGenerator()">টু-লেট পোস্ট</button>
+          <button type="button" class="btn btn-primary btn-sm" style="grid-column:span 2;" onclick="App.Mess.shareHandoverReport()">ম্যানেজার হ্যান্ডওভার রিপোর্ট</button>
         </div>
         <button type="button" class="btn btn-secondary btn-block" onclick="App.Mess.open()">‹ মেস ড্যাশবোর্ডে ফিরুন</button>
       `);

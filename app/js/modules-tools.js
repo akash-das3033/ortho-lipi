@@ -112,7 +112,7 @@ window.App = window.App || {};
           <div class="card" style="padding:12px;${n.pinned ? 'border-color:var(--primary);' : ''}">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
               <div style="font-weight:700;font-size:0.98rem;cursor:pointer;flex:1;" onclick="App.Tools.openNoteForm('${n.id}')">
-                ${n.pinned ? '📌 ' : ''}${U().escapeHtml(n.title || 'শিরোনামহীন নোট')}
+                ${n.pinned ? '<span class="badge badge-primary" style="font-size:0.64rem;margin-right:4px;">Pinned</span>' : ''}${U().escapeHtml(n.title || 'শিরোনামহীন নোট')}
               </div>
               <div style="display:flex;gap:6px;flex-shrink:0;">
                 <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;min-height:28px;" onclick="App.Tools.togglePinNote('${n.id}')">${n.pinned ? 'আনপিন' : 'পিন'}</button>

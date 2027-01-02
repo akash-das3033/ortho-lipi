@@ -638,7 +638,7 @@ window.App = window.App || {};
 
       const dupBannerHtml = (!txFilter.onlyDuplicates && !dupBannerDismissed && dupIds.size >= 2) ? `
         <div class="v358-dup-banner no-translate">
-          <span>⚠️ ${RL(`${dupIds.size}টি সম্ভাব্য ডুপ্লিকেট লেনদেন পাওয়া গেছে`, `${dupIds.size} possible duplicate entries found`)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${RL(`${dupIds.size}টি সম্ভাব্য ডুপ্লিকেট`, `${dupIds.size} possible duplicates`)}</span>
           <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
             <button type="button" class="v358-dup-btn" onclick="App.Finance.toggleDuplicatesFilter()">${RL('যাচাই', 'Review')}</button>
             <button type="button" class="v358-dup-x" onclick="App.Finance.dismissDuplicateBanner()" aria-label="Dismiss">×</button>

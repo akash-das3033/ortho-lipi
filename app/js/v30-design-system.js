@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.7.1';
+  const WHATS_NEW_VER = '3.7.2';
 
   function isEn() {
     return Boolean(
@@ -730,7 +730,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.7.1');
+        : (window.APP_VERSION || '3.7.2');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -965,19 +965,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
-        ico: 'clipboard',
-        title: L('Records ট্যাব ভিজ্যুয়াল ডায়েট (সরাসরি লেনদেনে ফোকাস)', 'Records Visual Diet (Transactions First)'),
-        desc: L('৮টি বারের বদলে মাত্র ২ সারি — স্ক্রিন খুললেই ৬৫%+ জায়গায় আপনার লেনদেন, আর সব ফিল্টার ও টুল ১-ট্যাপ শিটে।', 'Clean 2-row header showing 65%+ transactions immediately, with all filters & power tools 1 tap away.')
+        ico: 'utensils',
+        title: L('নেটিভ ফুল-স্ক্রিন মেস ও টিউশন শিট (জিরো হাইট-জাম্প)', 'Native Full-Screen Mess & Tuition Views'),
+        desc: L('মেস ও টিউশন এখন পূর্ণ-স্ক্রিন নেটিভ স্লাইড-ইন পেজে খুলবে — ট্যাব বদলালেও আর অর্ধেক ছোট হবে না এবং হেডারও কাটবে না।', 'Mess & Tuition open as true edge-to-edge full-screen views with sticky headers and zero height jumping.')
       },
       {
-        ico: 'calcMini',
-        title: L('ব্যাংক-স্টাইল মিনিমাল Add Transaction ফর্ম', 'Minimal Bank-Style Add Transaction'),
-        desc: L('বড় হিরো অ্যামাউন্ট বক্স, +50/+100/+500/+1000 কুইক পিল এবং অপ্রয়োজনীয় বার সরিয়ে দ্রুত ৩-সেকেন্ডে হিসাব এন্ট্রি।', 'Hero amount box, 1-tap quick amount pills & zero clutter for 3-second logging.')
+        ico: 'sparkles',
+        title: L('ইউনিফায়েড SVG আইকন সিস্টেম (কাঁচা ইমোজি মুক্ত UI)', 'Unified SVG Icon System (Clean Primary UI)'),
+        desc: L('টুলস, মেস, হিসাব ও নোটে কাঁচা ইমোজি বাদ দিয়ে আধুনিক ১.৭৫px SVG আইকন এবং ১০০% বাংলা/ইংরেজি সামঞ্জস্য।', 'Replaced raw UI emojis across Tools, Mess & Ledger with crisp 1.75px SVGs and full bilingual polish.')
       },
       {
-        ico: 'sliders',
-        title: L('Apple/Revolut স্টাইল কম-লেখার সেটিংস ও শূন্য ওভারল্যাপ', 'Apple-Minimal Settings & Zero UI Overlap'),
-        desc: L('অতিরিক্ত ২-লাইনের ব্যাখ্যা কমিয়ে পরিচ্ছন্ন সেটিংস, আর রিপোর্ট/টুলস/সেটিংস থেকে ↑ Top, + বাটন ও টোস্ট সংঘর্ষ সম্পূর্ণ সমাধান।', 'Clean single-line Settings with live state values, plus zero FAB/Top-pill/Toast overlaps across all tabs.')
+        ico: 'rocket',
+        title: L('esbuild স্পিড মিনিফিকেশন ও জিরো-ফ্ল্যাশ নেটিভ লঞ্চ', 'esbuild Speed Minification & Zero-Flash Launch'),
+        desc: L('APK বিল্ডে অটো JS/CSS মিনিফিকেশন এবং নেটিভ ডার্ক স্প্ল্যাশ ব্যাকগ্রাউন্ড ম্যাচিংয়ের ফলে বাজেট ফোনেও দ্রুত ও মসৃণ স্টার্ট।', 'Automated JS/CSS minification and color-matched native WebView boot for instant zero-flash launch.')
       }
     ];
 
@@ -3579,7 +3579,7 @@ window.App = window.App || {};
     PORTABLE_SETTING_KEYS.forEach((k) => { if (st[k] !== undefined) preset[k] = st[k]; });
     const payload = {
       app: 'OrthoLipi_SettingsPreset',
-      version: window.APP_VERSION || '3.7.1',
+      version: window.APP_VERSION || '3.7.2',
       exportedAt: new Date().toISOString(),
       settings: preset,
       ledgerPrefs: getLedgerPrefs(),
@@ -4725,7 +4725,7 @@ window.App = window.App || {};
       activeSubpageBucket = 'health';
       const esc = (s) => U().escapeHtml(String(s || ''));
       const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
-        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.7.1');
+        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.7.2');
       const isNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
       const isStandalone = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       const envLbl = isNative ? 'Android APK (Capacitor)' : (isStandalone ? 'Installed PWA' : 'Web Browser');
@@ -4891,7 +4891,7 @@ window.App = window.App || {};
             <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.rocket, '')}</span>
             <div class="v303-row-main">
               <span class="v303-row-title">${L('অ্যাপ ভার্সন ও আপডেট', 'App Version & Updates')}</span>
-              <span class="v303-row-sub">Ortho Lipi v${esc(window.APP_VERSION || '3.7.1')}</span>
+              <span class="v303-row-sub">Ortho Lipi v${esc(window.APP_VERSION || '3.7.2')}</span>
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
@@ -5879,7 +5879,7 @@ window.App = window.App || {};
           <button type="button" class="v303-row" id="v303-hub-dev">
             <span class="v303-row-ico v303-ico-slate">${makeSvg(EXTRA_SVG_PATHS.infoCircle, '')}</span>
             <div class="v303-row-main"><span class="v303-row-title">${L('ডেভেলপার পরিচিতি', 'About Developer')}</span></div>
-            <span class="v371-row-val">v${esc(window.APP_VERSION || '3.7.1')}</span>
+            <span class="v371-row-val">v${esc(window.APP_VERSION || '3.7.2')}</span>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
           </button>
         </div>
@@ -10171,7 +10171,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.7.1');
+      : (window.APP_VERSION || '3.7.2');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

@@ -636,7 +636,7 @@ window.App = window.App || {};
           <div>অ্যাডভান্স ভাড়া জমা: <strong style="color:var(--income);">${H().money(secDep)}</strong></div>
           <div>চলতি মাসের ব্যালেন্স: <strong style="color:${curBal >= 0 ? 'var(--income)' : 'var(--expense)'};">${curBal >= 0 ? 'পাবে ' : 'দিবে '}${H().money(Math.abs(curBal))}</strong></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;" />
-          <div style="font-size:1.05rem;">${finalNet >= 0 ? '✅ চূড়ান্ত ফেরত পাবে:' : '📌 চূড়ান্ত পরিশোধ করবে:'} <strong style="color:${finalNet >= 0 ? 'var(--income)' : 'var(--expense)'};">${H().money(Math.abs(finalNet))}</strong></div>
+          <div style="font-size:1.05rem;">${finalNet >= 0 ? 'চূড়ান্ত ফেরত পাবে:' : 'চূড়ান্ত পরিশোধ করবে:'} <strong style="color:${finalNet >= 0 ? 'var(--income)' : 'var(--expense)'};">${H().money(Math.abs(finalNet))}</strong></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn btn-primary btn-block" data-msg="${U().escapeHtml(slipText)}" onclick="App.Utils.openShareBox(this.dataset.msg, '${U().escapeHtml(mem.phone || '')}')">ক্লিয়ারেন্স স্লিপ শেয়ার করুন</button>
@@ -860,9 +860,9 @@ window.App = window.App || {};
           আপনার ব্যক্তিগত আয়-ব্যয় ছাড়াই <strong>শুধুমাত্র “${U().escapeHtml(st.config.messName)}”</strong>-এর সম্পূর্ণ হিসাব এক্সপোর্ট করে নতুন ম্যানেজারকে দিন। তিনি ইমপোর্ট করলেই আগের জায়গা থেকে হিসাব চালাতে পারবেন।
         </p>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <button type="button" class="btn btn-primary btn-block" onclick="App.MessPro.exportMessOnlyJSON()">📤 শুধু এই মেসের ব্যাকআপ নিন (.json)</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="App.MessPro.exportMessOnlyJSON()">শুধু এই মেসের ব্যাকআপ নিন (.json)</button>
           <label class="btn btn-secondary btn-block" style="cursor:pointer;">
-            📥 মেস হ্যান্ডওভার ফাইল ইমপোর্ট করুন (.json)
+            মেস হ্যান্ডওভার ফাইল ইমপোর্ট করুন (.json)
             <input type="file" id="mp-mess-import-inp" accept=".json,application/json" style="display:none;" />
           </label>
         </div>

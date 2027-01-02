@@ -814,7 +814,7 @@ window.App = window.App || {};
 
     openPrivacyPolicy() {
       const en = isEn();
-      const curVer = U().escapeHtml(window.APP_VERSION || APP_VERSION || '3.7.1');
+      const curVer = U().escapeHtml(window.APP_VERSION || APP_VERSION || '3.7.2');
       const html = en ? `
         <div style="font-size:0.88rem;line-height:1.65;color:var(--text);">
           <p style="margin-bottom:10px;"><strong>Last Updated:</strong> January 2027 • <strong>Ortho Lipi v${curVer} LTS</strong></p>
