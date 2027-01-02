@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/v30-collab-export.css" />
   <link rel="stylesheet" href="css/v30-pwa-perf.css" />
   <link rel="stylesheet" href="css/v35-flagship-pro.css" />
-  <script>window.APP_VERSION = '3.6.4';</script>
+  <script>window.APP_VERSION = '3.7.0';</script>
   <style>
     html[data-theme="dark"] body,
     html[data-theme="dark"] #splash-screen { background: #11151c !important; color: #e2e8f0 !important; }
@@ -31,7 +31,8 @@
     html[data-theme="light"] #splash-screen { background: #f4f6fa !important; color: #1e293b !important; }
     #splash-screen .splash-title { color: inherit !important; }
     #splash-screen .splash-sub { opacity: 0.72; }
-    html[data-boot-pin-pending="true"] #splash-screen { display: none !important; }
+    html[data-boot-pin-pending="true"] #splash-screen,
+    html[data-native-launch="true"] #splash-screen { display: none !important; }
     html[data-boot-pin-pending="true"] #pin-lock-screen { display: flex !important; opacity: 1 !important; visibility: visible !important; }
     html[data-boot-pin-pending="true"] #main-content,
     html[data-boot-pin-pending="true"] .bottom-nav,
@@ -88,6 +89,11 @@
   <script>
     (function(){
       try {
+        if (window.Capacitor || /Capacitor/i.test(navigator.userAgent || '') || window.location.protocol === 'capacitor:' || (window.location.hostname === 'localhost' && /Android/i.test(navigator.userAgent || ''))) {
+          document.documentElement.setAttribute('data-native-launch', 'true');
+          var spEl = document.getElementById('splash-screen');
+          if (spEl) spEl.classList.add('hidden');
+        }
         if (document.documentElement.getAttribute('lang') === 'en') {
           var t = document.querySelector('#splash-screen .splash-title');
           var s = document.querySelector('#splash-screen .splash-sub');
