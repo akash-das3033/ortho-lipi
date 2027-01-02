@@ -1,5 +1,5 @@
 /* =========================================================
-   Ortho Lipi v3.7.0 — Clean Flagship Release 1 Stylesheet
+   Ortho Lipi v3.7.1 — Minimal Flagship Release 2 Stylesheet
    • True PC Desktop Software Layout (Fixed Sidebar + 2-Col Home)
    • SMS Parser, 1-Line NLP + Voice, Income Sorter, CSV Importer
    • E2EE Vault, Hash-Chained Audit Log, Anomaly Radar, What-If Sim
@@ -5649,3 +5649,243 @@ html[data-theme="dark"] .v364-al-btn.active {
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
+
+/* ---------------------------------------------------------
+   21. v3.7.1 VISUAL DIET, BANK-STYLE ADD TX & ZERO OVERLAP
+   --------------------------------------------------------- */
+/* 1. Hide + FAB on Reports, Tools & Settings so it NEVER covers bottom buttons! */
+html[data-active-tab="reports"] #fab-quick-add,
+html[data-active-tab="tools"] #fab-quick-add,
+html[data-active-tab="more"] #fab-quick-add,
+html[data-active-tab="reports"] .fab,
+html[data-active-tab="tools"] .fab,
+html[data-active-tab="more"] .fab {
+  display: none !important;
+}
+
+/* 2. Sleek compact icon-only Scroll-to-Top button tucked bottom-left (ZERO overlap!) */
+#v30-top-pill,
+.v30-top-pill {
+  left: 16px !important;
+  right: auto !important;
+  bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 14px) !important;
+  transform: translateY(12px) !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22) !important;
+}
+#v30-top-pill.is-show,
+.v30-top-pill.is-show {
+  transform: translateY(0) !important;
+}
+html[data-active-tab="reports"] #v30-top-pill,
+html[data-active-tab="tools"] #v30-top-pill,
+html[data-active-tab="more"] #v30-top-pill {
+  display: none !important;
+}
+
+/* 3. Top-Floating Toast Pill (NEVER covers bottom buttons, modals, or currency pickers!) */
+.toast-container {
+  top: calc(max(env(safe-area-inset-top, 0px), var(--ol-native-sat, 28px)) + 12px) !important;
+  bottom: auto !important;
+  z-index: 10090 !important;
+  max-width: 390px !important;
+}
+.toast {
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28) !important;
+}
+
+/* Generous bottom clearance on every view */
+#view-reports,
+#view-tools,
+#view-more,
+#view-transactions {
+  padding-bottom: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 28px) !important;
+}
+
+/* 4. Records Tab Visual Diet (2-Row Revolut/Wise Header — 65%+ viewport for Transactions!) */
+.v371-rec-diet { gap: 8px !important; }
+.v371-rec-bar1 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.v371-rec-bar1 .v355-rec-search-pill {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+}
+.v371-rec-btn {
+  height: 42px;
+  min-width: 42px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v371-rec-btn.is-on {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+html[data-theme="dark"] .v371-rec-btn.is-on {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.v371-rec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.v371-rs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 7px 5px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: center;
+  min-width: 0;
+}
+.v371-rs-tile span { font-size: 0.65rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.v371-rs-tile strong { font-size: 0.84rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.v371-rs-tile.is-inc strong { color: #059669; }
+.v371-rs-tile.is-exp strong { color: #dc2626; }
+.v371-rs-tile.is-net strong { color: var(--text); }
+.v371-rs-tile.is-net strong.is-neg { color: #dc2626; }
+html[data-theme="dark"] .v371-rs-tile.is-inc strong { color: #34d399; }
+html[data-theme="dark"] .v371-rs-tile.is-exp strong,
+html[data-theme="dark"] .v371-rs-tile.is-net strong.is-neg { color: #fb7185; }
+.v371-rs-tile.is-inc.is-picked { border-color: rgba(16, 185, 129, 0.52); background: rgba(16, 185, 129, 0.08); }
+.v371-rs-tile.is-exp.is-picked { border-color: rgba(244, 63, 94, 0.48); background: rgba(244, 63, 94, 0.08); }
+.v371-rs-tile.is-net.is-picked { border-color: rgba(37, 99, 235, 0.4); }
+
+.v371-desk-only { display: none; }
+@media (min-width: 960px) {
+  html body.v30-web-wide .v371-desk-only { display: block; }
+}
+.v371-grp-pill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.v371-flt-sheet { display: flex; flex-direction: column; gap: 11px; }
+
+/* 5. Bank-Style Minimal Add Transaction Form */
+.v371-tx-form { display: flex; flex-direction: column; gap: 10px; }
+.v371-tx-seg { margin-bottom: 2px !important; }
+.v371-amt-group { margin-bottom: 0 !important; }
+.v371-amt-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  transition: border-color 0.15s ease;
+}
+.v371-amt-box:focus-within { border-color: #2563eb; }
+.v371-amt-sym {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.v371-amt-inp,
+.v371-amt-inp:focus {
+  flex: 1;
+  min-width: 0;
+  border: 0 none transparent !important;
+  outline: 0 none transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 0;
+}
+.v371-calc-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.v371-qamt-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 7px;
+}
+.v371-qamt-pill {
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.v371-qamt-pill:active { background: var(--surface-2); transform: scale(0.96); }
+.v371-field-tight { margin-bottom: 0 !important; }
+.v371-rcpt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 6. Apple / Revolut Minimal Settings Hub Right-Aligned State Values */
+.v371-min-set .v303-row { min-height: 50px; padding: 10px 13px; }
+.v371-row-val {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+.v371-row-val.is-ok { color: #059669; font-weight: 700; }
+html[data-theme="dark"] .v371-row-val.is-ok { color: #34d399; }
