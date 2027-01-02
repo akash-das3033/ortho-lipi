@@ -695,6 +695,7 @@ window.App = window.App || {};
      ======================================================= */
   App.Finish = {
     openSecretUserMonitor: loadRealtimeUserMonitor,
+    syncDailyReminder,
 
     openUpdateOptionsModal() {
       const en = isEn();
@@ -813,10 +814,10 @@ window.App = window.App || {};
 
     openPrivacyPolicy() {
       const en = isEn();
-      const curVer = U().escapeHtml(window.APP_VERSION || APP_VERSION || '3.4.0');
+      const curVer = U().escapeHtml(window.APP_VERSION || APP_VERSION || '3.7.0');
       const html = en ? `
         <div style="font-size:0.88rem;line-height:1.65;color:var(--text);">
-          <p style="margin-bottom:10px;"><strong>Last Updated:</strong> December 2026 • <strong>Ortho Lipi v${curVer} LTS</strong></p>
+          <p style="margin-bottom:10px;"><strong>Last Updated:</strong> January 2027 • <strong>Ortho Lipi v${curVer} LTS</strong></p>
           <p style="margin-bottom:10px;"><strong>1. Offline-First Local Storage:</strong> By default, all your income, expenses, wallets, debts, tuition, and mess records stay privately on your own device (IndexedDB).</p>
           <p style="margin-bottom:10px;"><strong>2. Optional Private Cloud &amp; Google Drive Backup:</strong> Cloud Sync (Firebase) and 15 GB Google Drive Backup (<code>appDataFolder</code>) only run if you sign in and turn them on. Your vault is private to your account — Ortho Lipi never reads your other Drive files, never sells data, and shows zero ads.</p>
           <p style="margin-bottom:10px;"><strong>3. Permissions:</strong> Biometrics unlock the app locally, Notifications run only if Daily Reminders are enabled, and Storage/Share works only when you export or share reports.</p>

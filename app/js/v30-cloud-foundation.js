@@ -1279,7 +1279,7 @@ window.App = window.App || {};
       name: info.name,
       type: info.type,
       platform: info.platform,
-      appVersion: window.APP_VERSION || '3.6.4',
+      appVersion: window.APP_VERSION || '3.7.0',
       signedInAt: (userSession && userSession.signedInAt) || Date.now(),
       lastSeenAt: Date.now()
     };
@@ -2112,7 +2112,7 @@ window.App = window.App || {};
     return {
       app: 'HisabPro',
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      appVersion: window.APP_VERSION || '3.6.4',
+      appVersion: window.APP_VERSION || '3.7.0',
       updatedAt: Date.now(),
       deviceId: getDeviceId(),
       totalItems,
@@ -2120,6 +2120,20 @@ window.App = window.App || {};
       localPrefs,
       data: exported.data
     };
+  }
+
+  async function dismissOnboardingAfterAuth() {
+    if (S() && S().settings && !S().settings.onboardingDone) {
+      try { await S().saveSetting('onboardingDone', true); } catch (_) {}
+    }
+    const ob = document.getElementById('onboarding-screen');
+    if (ob) {
+      ob.classList.add('hidden');
+      ob.classList.remove('v370-ob-full');
+      ob.setAttribute('aria-hidden', 'true');
+    }
+    const mo = document.getElementById('modal-overlay');
+    if (mo) mo.style.zIndex = '';
   }
 
   async function applySnapshotLocally(dataObj, nextTombstones, localPrefs = null) {
@@ -2154,20 +2168,23 @@ window.App = window.App || {};
         await S().saveSetting('profileEmail', userSession.email);
         rememberAccountInSwitcher(userSession);
       }
-      if (S().settings && !S().settings.onboardingDone) {
-        await S().saveSetting('onboardingDone', true);
-      }
-      const ob = document.getElementById('onboarding-screen');
-      if (ob && !ob.classList.contains('hidden')) {
-        ob.classList.add('hidden');
-        ob.setAttribute('aria-hidden', 'true');
+      await dismissOnboardingAfterAuth();
+      const restoredLang = (S().settings && S().settings.appLang === 'en') ? 'en' : 'bn';
+      try {
+        document.documentElement.setAttribute('lang', restoredLang);
+        localStorage.setItem('ortholipi_lang_v1', restoredLang);
+      } catch (_) {}
+      if (App.I18n && typeof App.I18n.setLang === 'function') {
+        try { await App.I18n.setLang(restoredLang); } catch (_) {}
       }
       if (App.UI) {
         App.UI.applyTheme();
         App.UI.refreshAll();
       }
-      if (App.Design && typeof App.Design.refreshAccountUI === 'function') {
-        App.Design.refreshAccountUI();
+      if (App.Design) {
+        if (typeof App.Design.applyDisplayState === 'function') App.Design.applyDisplayState();
+        if (typeof App.Design.syncNavLang === 'function') App.Design.syncNavLang();
+        if (typeof App.Design.refreshAccountUI === 'function') App.Design.refreshAccountUI();
       }
     } finally {
       isInternalDbWrite = false;
@@ -2664,6 +2681,7 @@ window.App = window.App || {};
     }
 
     if (!remoteMeta || !remoteAt) {
+      await dismissOnboardingAfterAuth();
       await syncNow({ manual: true, mode: 'push', silent: false });
       if (App.Design && typeof App.Design.refreshAccountUI === 'function') App.Design.refreshAccountUI();
       if (freshDriveTok && !driveFile) backupToGoogleDrive({ silent: true });
@@ -2712,6 +2730,7 @@ window.App = window.App || {};
 
     const runChoice = async (mode) => {
       U().closeModal();
+      await dismissOnboardingAfterAuth();
       syncMeta.lastRemoteAt = 0;
       await syncNow({ manual: true, mode, silent: false });
       if (S() && S().activeTab === 'more' && App.Tools) App.Tools.renderMore();
@@ -4157,6 +4176,11 @@ window.App = window.App || {};
       const origOpen = App.Utils.openModal.bind(App.Utils);
       App.Utils.openModal = function (title, html) {
         if (!isV30ModalOpen) { acViewSeq += 1; resetModalBack(); }
+        const ob = document.getElementById('onboarding-screen');
+        const mo = document.getElementById('modal-overlay');
+        if (mo) {
+          mo.style.zIndex = (ob && !ob.classList.contains('hidden')) ? '10048' : '';
+        }
         return origOpen(title, html);
       };
     }
@@ -4190,7 +4214,7 @@ window.App = window.App || {};
       App.Premium._renderOnboardingStep = function () {
         origOb();
         const box = document.getElementById('onboarding-content');
-        if (!box || App.CloudAuth.isSignedIn() || document.getElementById('v30-ob-restore-wrap')) return;
+        if (!box || App.CloudAuth.isSignedIn() || document.getElementById('v30-ob-restore-wrap') || document.getElementById('v370-ob-welcome')) return;
         const wrap = document.createElement('div');
         wrap.id = 'v30-ob-restore-wrap';
         wrap.className = 'v30-ob-restore no-translate';

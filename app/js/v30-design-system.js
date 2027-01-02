@@ -17,7 +17,7 @@ window.App = window.App || {};
   const IC = () => App.Icons;
 
   const WHATS_NEW_KEY = 'ortholipi_v30_whats_new_seen';
-  const WHATS_NEW_VER = '3.6.4';
+  const WHATS_NEW_VER = '3.7.0';
 
   function isEn() {
     return Boolean(
@@ -49,7 +49,8 @@ window.App = window.App || {};
     'বোনাস / উপহার': 'Bonus / Gift',
     'অন্যান্য আয়': 'Other Income',
     'ব্যক্তিগত হিসাব': 'Personal Ledger',
-    'আমার ব্যক্তিগত হিসাব খাতা': 'My Personal Finance Ledger'
+    'আমার ব্যক্তিগত হিসাব খাতা': 'My Personal Finance Ledger',
+    'মূল খাতা': 'Main Ledger'
   };
   function trDefaultLabel(raw) {
     const s = String(raw || '').trim();
@@ -729,7 +730,7 @@ window.App = window.App || {};
       bar.className = 'v30-version-bar no-translate';
       const liveVer = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
         ? App.NativeAndroid.getInstalledAppVersion()
-        : (window.APP_VERSION || '3.6.4');
+        : (window.APP_VERSION || '3.7.0');
       bar.innerHTML = `
         <span>Ortho Lipi v${U().escapeHtml(liveVer)} LTS</span>
         <button type="button" class="v30-wn-trigger" id="v30-open-whats-new">
@@ -783,12 +784,23 @@ window.App = window.App || {};
         fontSize: st.fontSize || 'md',
         balances: {}
       };
-      S().getAccountWallets().forEach((w) => {
-        v30ObData.balances[w.id] = U().safeNum(w.initialBalance);
-      });
       overlay.classList.remove('hidden');
+      overlay.classList.add('v370-ob-full');
       overlay.setAttribute('aria-hidden', 'false');
       this._renderOnboardingStep();
+    };
+
+    App.Premium.skipOnboarding = async function () {
+      const overlay = document.getElementById('onboarding-screen');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('v370-ob-full');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      if (S() && typeof S().saveSetting === 'function') {
+        await S().saveSetting('onboardingDone', true);
+      }
+      if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
     };
 
     App.Premium._renderOnboardingStep = function () {
@@ -796,228 +808,150 @@ window.App = window.App || {};
       if (!box) return;
       const en = v30ObData.lang === 'en';
       const T = (bn, e) => (en ? e : bn);
-
-      const bar = `
-        <div class="v30-ob-bar" aria-label="Step ${v30ObStep} of 3">
-          <span class="v30-ob-seg ${v30ObStep >= 1 ? 'active' : ''}"></span>
-          <span class="v30-ob-seg ${v30ObStep >= 2 ? 'active' : ''}"></span>
-          <span class="v30-ob-seg ${v30ObStep >= 3 ? 'active' : ''}"></span>
-        </div>
-      `;
+      const esc = (s) => U().escapeHtml(String(s || ''));
 
       if (v30ObStep === 1) {
-        const canRestore = !(App.CloudAuth && App.CloudAuth.isSignedIn());
+        const signedIn = Boolean(App.CloudAuth && typeof App.CloudAuth.isSignedIn === 'function' && App.CloudAuth.isSignedIn());
         box.innerHTML = `
-          <div class="v30-ob-wrap no-translate">
-            ${bar}
-            <div class="v30-ob-hero">
-              <div class="v30-ob-badge">${makeSvg(EXTRA_SVG_PATHS.walletMini, '')}</div>
-              <div class="v30-ob-title">${T('অর্থলিপিতে স্বাগতম', 'Welcome to Ortho Lipi')}</div>
-              <div class="v30-ob-sub">${T('৩০ সেকেন্ডে আপনার ব্যক্তিগত হিসাব খাতা সাজিয়ে নিন', 'Set up your personal finance workspace in 30 seconds')}</div>
+          <div id="v370-ob-welcome" class="v370-ob-stage no-translate">
+            <div class="v370-ob-top">
+              <div class="v370-ob-lang" role="radiogroup">
+                <button type="button" class="${!en ? 'active' : ''}" id="v30-ob-lang-bn">বাংলা</button>
+                <button type="button" class="${en ? 'active' : ''}" id="v30-ob-lang-en">English</button>
+              </div>
+              <button type="button" class="v370-ob-skip" id="v30-ob-skip">${T('এড়িয়ে যান', 'Skip')}</button>
             </div>
 
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">${T('ভাষা নির্বাচন', 'Language')}</label>
-              <div class="segment" style="margin-bottom:0;">
-                <button type="button" class="segment-btn ${!en ? 'active' : ''}" id="v30-ob-lang-bn">বাংলা</button>
-                <button type="button" class="segment-btn ${en ? 'active' : ''}" id="v30-ob-lang-en">English</button>
+            <div class="v370-ob-center">
+              <div class="v370-ob-emblem">৳</div>
+              <h1 class="v370-ob-title">${T('অর্থলিপি', 'Ortho Lipi')}</h1>
+              <p class="v370-ob-sub">${T('আপনার ব্যক্তিগত আয়-ব্যয়, মেস ও টিউশন — সব হিসাব এক নিরাপদ ভল্টে।', 'Personal finance, wallets & ledgers — fast, private, offline-first.')}</p>
+              <div class="v370-ob-pills">
+                <span>${T('১০০% অফলাইন', 'Offline-First')}</span>
+                <span>${T('ক্লাউড সিঙ্ক', 'Cloud Sync')}</span>
+                <span>${T('বিজ্ঞাপনমুক্ত', 'Zero Ads')}</span>
               </div>
             </div>
 
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">${T('আপনার নাম', 'Your Name')}</label>
-              <input type="text" id="v30-ob-name" class="form-control" placeholder="${T('যেমন: আকাশ', 'e.g. Akash')}" value="${U().escapeHtml(v30ObData.name)}" />
-            </div>
-
-            <div class="v30-ob-actions">
-              <button type="button" class="btn btn-secondary" style="flex:0 0 92px;" id="v30-ob-skip">${T('এড়িয়ে যান', 'Skip')}</button>
-              <button type="button" class="btn btn-primary btn-block" id="v30-ob-next1">${T('পরবর্তী', 'Continue')}</button>
-            </div>
-
-            ${canRestore ? `
-              <div class="v30-ob-restore" style="margin-top:2px;">
-                <button type="button" class="v30-ob-restore-btn" id="v30-ob-restore-btn">
+            <div class="v370-ob-foot">
+              ${!signedIn ? `
+                <button type="button" class="v370-ob-cta-pri" id="v30-ob-restore-btn">
                   ${makeSvg(EXTRA_SVG_PATHS.cloud, '')}
-                  <span>${T('আগে অ্যাকাউন্ট ছিল? লগইন করে ডেটা ফেরত আনুন', 'Already have an account? Sign in to restore')}</span>
+                  <span>${T('অ্যাকাউন্টে লগইন / ডেটা ফেরত আনুন', 'Sign In or Restore Account')}</span>
                 </button>
-              </div>
-            ` : ''}
+              ` : ''}
+              <button type="button" class="${signedIn ? 'v370-ob-cta-pri' : 'v370-ob-cta-sec'}" id="v30-ob-next1">
+                <span>${T('নতুন অফলাইন খাতা শুরু করুন', 'Start Offline Workspace')}</span>
+              </button>
+            </div>
           </div>
         `;
 
         document.getElementById('v30-ob-lang-bn').onclick = () => {
-          v30ObData.name = (document.getElementById('v30-ob-name')?.value || '').trim();
           v30ObData.lang = 'bn';
           this._renderOnboardingStep();
         };
         document.getElementById('v30-ob-lang-en').onclick = () => {
-          v30ObData.name = (document.getElementById('v30-ob-name')?.value || '').trim();
           v30ObData.lang = 'en';
           this._renderOnboardingStep();
         };
         document.getElementById('v30-ob-skip').onclick = () => this.skipOnboarding();
         document.getElementById('v30-ob-next1').onclick = () => {
-          v30ObData.name = (document.getElementById('v30-ob-name')?.value || '').trim();
+          U().haptic(8);
           v30ObStep = 2;
           this._renderOnboardingStep();
         };
         const restBtn = document.getElementById('v30-ob-restore-btn');
         if (restBtn) {
           restBtn.onclick = () => {
+            U().haptic(10);
             if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') {
               App.CloudAuth.openAuthModal('signin');
               const mo = document.getElementById('modal-overlay');
-              if (mo) mo.style.zIndex = '9950';
+              if (mo) mo.style.zIndex = '10048';
             } else if (U() && typeof U().toast === 'function') {
-              U().toast(T('লগইন মডিউল লোড হচ্ছে, আবার চাপুন', 'Loading sign-in, tap again'));
+              U().toast(T('লগইন প্রস্তুত হচ্ছে, আবার ট্যাপ করুন', 'Sign-in loading, tap again'));
             }
           };
         }
-      } else if (v30ObStep === 2) {
-        box.innerHTML = `
-          <div class="v30-ob-wrap no-translate">
-            ${bar}
-            <div class="v30-ob-hero">
-              <div class="v30-ob-badge">${makeSvg(EXTRA_SVG_PATHS.palette, '')}</div>
-              <div class="v30-ob-title">${T('পছন্দের ডিজাইন বেছে নিন', 'Choose Your Look')}</div>
-              <div class="v30-ob-sub">${T('পরে যেকোনো সময় সেটিংস থেকে বদলাতে পারবেন', 'You can customize this anytime in Settings')}</div>
-            </div>
-
-            <div>
-              <label class="form-label" style="display:block;margin-bottom:6px;">${T('থিম', 'Theme')}</label>
-              <div class="v30-ob-theme-grid">
-                <button type="button" class="v30-ob-theme-card ${v30ObData.themeMode === 'light' ? 'active' : ''}" data-ob-tm="light">
-                  <span class="v30-ob-theme-preview p-light"></span>
-                  <span>${T('লাইট', 'Light')}</span>
-                </button>
-                <button type="button" class="v30-ob-theme-card ${v30ObData.themeMode === 'dark' ? 'active' : ''}" data-ob-tm="dark">
-                  <span class="v30-ob-theme-preview p-dark"></span>
-                  <span>${T('ডার্ক', 'Dark')}</span>
-                </button>
-                <button type="button" class="v30-ob-theme-card ${v30ObData.themeMode === 'amoled' ? 'active' : ''}" data-ob-tm="amoled">
-                  <span class="v30-ob-theme-preview p-amoled"></span>
-                  <span>AMOLED</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label class="form-label" style="display:block;margin-bottom:7px;">${T('অ্যাকসেন্ট রঙ', 'Accent Color')}</label>
-              <div class="v30-ob-swatches">
-                ${OB_ACCENTS.map((a) => `
-                  <button type="button" class="v30-ob-swatch ${v30ObData.accent === a.key ? 'active' : ''}"
-                    style="background:${a.color};" aria-label="${a.name}" data-ob-ac="${a.key}"></button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div>
-              <label class="form-label" style="display:block;margin-bottom:6px;">${T('লেখার সাইজ', 'Text Size')}</label>
-              <div class="v30-seg-4">
-                <button type="button" class="segment-btn ${v30ObData.fontSize === 'sm' ? 'active' : ''}" data-ob-fs="sm">${T('ছোট', 'Small')}</button>
-                <button type="button" class="segment-btn ${v30ObData.fontSize === 'md' ? 'active' : ''}" data-ob-fs="md">${T('মাঝারি', 'Medium')}</button>
-                <button type="button" class="segment-btn ${v30ObData.fontSize === 'lg' ? 'active' : ''}" data-ob-fs="lg">${T('বড়', 'Large')}</button>
-                <button type="button" class="segment-btn ${v30ObData.fontSize === 'xl' ? 'active' : ''}" data-ob-fs="xl">${T('বৃহৎ', 'XL')}</button>
-              </div>
-            </div>
-
-            <div class="v30-ob-actions">
-              <button type="button" class="btn btn-secondary" style="flex:0 0 92px;" id="v30-ob-back2">${T('পেছনে', 'Back')}</button>
-              <button type="button" class="btn btn-primary btn-block" id="v30-ob-next2">${T('পরবর্তী', 'Continue')}</button>
-            </div>
-          </div>
-        `;
-
-        box.querySelectorAll('[data-ob-tm]').forEach((b) => {
-          b.onclick = () => {
-            v30ObData.themeMode = b.getAttribute('data-ob-tm');
-            const eff = v30ObData.themeMode === 'light' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', eff);
-            document.documentElement.setAttribute('data-amoled', v30ObData.themeMode === 'amoled' ? 'true' : 'false');
-            this._renderOnboardingStep();
-          };
-        });
-        box.querySelectorAll('[data-ob-ac]').forEach((b) => {
-          b.onclick = () => {
-            v30ObData.accent = b.getAttribute('data-ob-ac');
-            document.documentElement.setAttribute('data-accent', v30ObData.accent);
-            this._renderOnboardingStep();
-          };
-        });
-        box.querySelectorAll('[data-ob-fs]').forEach((b) => {
-          b.onclick = () => {
-            v30ObData.fontSize = b.getAttribute('data-ob-fs');
-            document.documentElement.setAttribute('data-font', v30ObData.fontSize);
-            this._renderOnboardingStep();
-          };
-        });
-        document.getElementById('v30-ob-back2').onclick = () => { v30ObStep = 1; this._renderOnboardingStep(); };
-        document.getElementById('v30-ob-next2').onclick = () => { v30ObStep = 3; this._renderOnboardingStep(); };
       } else {
-        const wallets = S().getAccountWallets();
         box.innerHTML = `
-          <div class="v30-ob-wrap no-translate">
-            ${bar}
-            <div class="v30-ob-hero">
-              <div class="v30-ob-badge">${makeSvg(EXTRA_SVG_PATHS.banknote, '')}</div>
-              <div class="v30-ob-title">${T('শুরুর ব্যালেন্স', 'Starting Balances')}</div>
-              <div class="v30-ob-sub">${T('হাতে বা অ্যাকাউন্টে কত টাকা আছে লিখুন (ঐচ্ছিক)', 'Enter current balances or leave blank')}</div>
+          <div id="v370-ob-welcome" class="v370-ob-stage is-setup no-translate">
+            <div class="v370-ob-top">
+              <button type="button" class="v370-ob-skip" id="v30-ob-back2">‹ ${T('পেছনে', 'Back')}</button>
+              <span class="v370-ob-step-lbl">${T('দ্রুত সেটআপ', 'Quick Setup')}</span>
+              <button type="button" class="v370-ob-skip" id="v30-ob-skip2">${T('এড়িয়ে যান', 'Skip')}</button>
             </div>
 
-            <div>
-              ${wallets.map((w) => `
-                <div class="v30-ob-wal-row">
-                  <div class="v30-ob-wal-ico">${IC().render(w.icon, '')}</div>
-                  <div class="v30-ob-wal-name">${U().escapeHtml(w.name)}</div>
-                  <input type="number" step="any" min="0" class="form-control v30-ob-wal-inp" data-wid="${w.id}" placeholder="0" value="${v30ObData.balances[w.id] || ''}" />
+            <div class="v370-ob-panel">
+              <div class="v370-ob-phead">
+                <h2>${T('আপনার খাতা সাজিয়ে নিন', 'Personalize Workspace')}</h2>
+                <p>${T('পরে যেকোনো সময় সেটিংস থেকে বদলাতে পারবেন', 'You can change these anytime in Settings')}</p>
+              </div>
+
+              <div class="form-group" style="margin:0;">
+                <label class="v370-ob-lbl">${T('আপনার নাম', 'Your Name')}</label>
+                <input type="text" id="v30-ob-name" class="v370-ob-inp" autocomplete="name" placeholder="${T('যেমন: আকাশ', 'e.g. Akash')}" value="${esc(v30ObData.name)}" />
+              </div>
+
+              <div>
+                <label class="v370-ob-lbl">${T('পছন্দের থিম', 'Theme')}</label>
+                <div class="v370-ob-tgrid">
+                  ${[
+                    ['light', T('লাইট', 'Light')],
+                    ['dark', T('ডার্ক', 'Dark')],
+                    ['amoled', 'AMOLED']
+                  ].map(([m, l]) => `<button type="button" class="v370-ob-tbtn${v30ObData.themeMode === m ? ' active' : ''}" data-ob-tm="${m}">${l}</button>`).join('')}
                 </div>
-              `).join('')}
+              </div>
             </div>
 
-            <div class="v30-ob-actions">
-              <button type="button" class="btn btn-secondary" style="flex:0 0 92px;" id="v30-ob-back3">${T('পেছনে', 'Back')}</button>
-              <button type="button" class="btn btn-primary btn-block" id="v30-ob-finish">${T('শুরু করুন', 'Get Started')}</button>
+            <div class="v370-ob-foot">
+              <button type="button" class="v370-ob-cta-pri" id="v30-ob-finish">
+                <span>${T('শুরু করুন', 'Get Started')}</span>
+              </button>
             </div>
           </div>
         `;
 
-        document.getElementById('v30-ob-back3').onclick = () => {
-          box.querySelectorAll('.v30-ob-wal-inp').forEach((inp) => {
-            v30ObData.balances[inp.getAttribute('data-wid')] = Math.max(0, U().safeNum(inp.value));
-          });
-          v30ObStep = 2;
+        document.getElementById('v30-ob-back2').onclick = () => {
+          v30ObData.name = (document.getElementById('v30-ob-name')?.value || '').trim();
+          v30ObStep = 1;
           this._renderOnboardingStep();
         };
+        document.getElementById('v30-ob-skip2').onclick = () => this.skipOnboarding();
+        box.querySelectorAll('[data-ob-tm]').forEach((b) => {
+          b.onclick = () => {
+            U().haptic(7);
+            v30ObData.themeMode = b.getAttribute('data-ob-tm');
+            box.querySelectorAll('[data-ob-tm]').forEach((x) => x.classList.toggle('active', x === b));
+            setDisplayThemeMode(v30ObData.themeMode);
+          };
+        });
         document.getElementById('v30-ob-finish').onclick = async () => {
-          U().haptic(16);
-          box.querySelectorAll('.v30-ob-wal-inp').forEach((inp) => {
-            v30ObData.balances[inp.getAttribute('data-wid')] = Math.max(0, U().safeNum(inp.value));
-          });
-          if (v30ObData.name) await S().saveSetting('profileName', v30ObData.name);
-          await S().saveSetting('appLang', v30ObData.lang);
+          U().haptic(12);
+          const nm = (document.getElementById('v30-ob-name')?.value || '').trim();
+          if (nm) {
+            await S().saveSetting('profileName', nm);
+            saveProfileExt({ name: nm });
+          }
           await S().saveSetting('themeMode', v30ObData.themeMode);
           await S().saveSetting('theme', v30ObData.themeMode === 'light' ? 'light' : 'dark');
-          await S().saveSetting('accent', v30ObData.accent);
-          await S().saveSetting('fontSize', v30ObData.fontSize);
+          await S().saveSetting('appLang', v30ObData.lang);
           await S().saveSetting('onboardingDone', true);
-
-          for (const w of S().getAccountWallets()) {
-            if (v30ObData.balances[w.id] !== undefined) {
-              w.initialBalance = U().safeNum(v30ObData.balances[w.id]);
-              await DB().put('wallets', w);
-            }
-          }
-
+          applyFintechDisplayState();
           const overlay = document.getElementById('onboarding-screen');
           if (overlay) {
             overlay.classList.add('hidden');
+            overlay.classList.remove('v370-ob-full');
             overlay.setAttribute('aria-hidden', 'true');
           }
           if (App.I18n && typeof App.I18n.setLang === 'function') {
             await App.I18n.setLang(v30ObData.lang);
-          } else if (App.UI) {
-            App.UI.refreshAll();
           }
+          syncBottomNavLanguage();
+          if (App.UI && typeof App.UI.refreshAll === 'function') App.UI.refreshAll();
+          if (App.Design && typeof App.Design.refreshAccountUI === 'function') App.Design.refreshAccountUI();
           U().toast(en ? 'Your workspace is ready' : 'আপনার হিসাব খাতা প্রস্তুত');
         };
       }
@@ -1031,19 +965,19 @@ window.App = window.App || {};
     localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VER);
     const items = [
       {
+        ico: 'rocket',
+        title: L('নতুন ফ্ল্যাগশিপ ফার্স্ট-লঞ্চ, সিঙ্গেল স্প্ল্যাশ ও ১-ট্যাপ লগইন', 'Flagship First Launch, Single Splash & Instant Sign-In'),
+        desc: L('ডাবল স্প্ল্যাশ সরিয়ে তাৎক্ষণিক লঞ্চ, ডার্ক ওয়েলকাম স্ক্রিনে স্পষ্ট স্ট্যাটাস বার এবং ১-ট্যাপেই ঝামেলাহীন লগইন ও রিস্টোর।', 'Instant single-splash launch, crisp high-contrast dark welcome screen, and 1-tap Sign-In / Cloud Restore.')
+      },
+      {
         ico: 'shieldCheck',
-        title: L('ইন্টারঅ্যাক্টিভ সিকিউরিটি চেকআপ (০–১০০%), অটো-লক ও প্রাইভেসি শিল্ড', 'Security Checkup (0–100%), Auto-Lock & Privacy Shield'),
-        desc: L('অ্যাপ মিনিমাইজ করলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড প্রাইভেসি শিল্ড, রিয়েল অটো-লক টাইমার (সাথে সাথে/১/৫/১৫ মি) এবং ডিকয় পিন শর্টকাট।', 'Instant app-switcher privacy shield, real auto-lock timer (Immediate/1/5/15m) & direct Decoy PIN vault access.')
+        title: L('Privacy Policy ক্র্যাশ ফিক্স ও সব ডুপ্লিকেট সেটিংস নির্মূল', 'Privacy Policy Crash Fix & Zero Duplicate Settings'),
+        desc: L('নিরাপদ ইন-অ্যাপ Privacy Policy মডাল এবং সেটিংস ও নতুন লেনদেন থেকে সব পুরোনো ডুপ্লিকেট কার্ড ও ডুপ্লিকেট ট্যাগ সারি সম্পূর্ণ অপসারণ।', 'Safe in-app Privacy Policy modal and complete elimination of all duplicate legacy settings cards & tag rows.')
       },
       {
-        ico: 'keyLock',
-        title: L('৬টি ওয়ান-টাইম ইমার্জেন্সি রিকভারি কোড ও সিকিউরিটি অডিট লগ', '6 One-Time Emergency Recovery Codes & Audit Timeline'),
-        desc: L('GitHub/Google স্টাইল OL-XXXX-XXXX রিকভারি কোড যা সরাসরি পিন আনলকে কাজ করে, সাথে সাম্প্রতিক সব নিরাপত্তা ঘটনার টাইমলাইন লগ।', 'GitHub/Google-style OL-XXXX-XXXX recovery codes wired directly into PIN unlock, plus a live security activity log.')
-      },
-      {
-        ico: 'activity',
-        title: L('২২-স্টোর অটো-রিপেয়ার, ডিবাগ রিপোর্ট, রিমাইন্ডার ও পিসি শর্টকাট', '22-Store Auto-Repair, Debug Report, Reminders & PC Shortcuts'),
-        desc: L('এক-ট্যাপে ডেটাবেস ইন্টিগ্রিটি অটো-রিপেয়ার ও ডিবাগ কপি, দৈনিক রিমাইন্ডার ও কুইট আওয়ার্স এবং পিসি কিবোর্ড শর্টকাট চিট-শিট।', '1-tap IndexedDB integrity auto-repair, sanitized debug copy, daily reminders/quiet hours & PC shortcut cheat-sheet.')
+        ico: 'globe',
+        title: L('ক্লাউড রিস্টোরে ১০০% ভাষা সিঙ্ক', '100% Language Sync on Cloud Restore'),
+        desc: L('ক্লাউড রিস্টোর বা ভাষা বদলের সাথে সাথেই বটম-ন্যাভ, ডিফল্ট খাতা, ওয়ালেট ও রিপোর্ট কার্ড এক ভাষায় আপডেট হবে।', 'Bottom nav, default ledgers, wallets & report cards sync immediately into your chosen language.')
       }
     ];
 
@@ -3645,7 +3579,7 @@ window.App = window.App || {};
     PORTABLE_SETTING_KEYS.forEach((k) => { if (st[k] !== undefined) preset[k] = st[k]; });
     const payload = {
       app: 'OrthoLipi_SettingsPreset',
-      version: window.APP_VERSION || '3.6.4',
+      version: window.APP_VERSION || '3.7.0',
       exportedAt: new Date().toISOString(),
       settings: preset,
       ledgerPrefs: getLedgerPrefs(),
@@ -4621,14 +4555,7 @@ window.App = window.App || {};
               <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
             </button>
 
-            <button type="button" class="v303-row" id="v308-sec-vault">
-              <span class="v303-row-ico v303-ico-teal">${makeSvg(EXTRA_SVG_PATHS.shieldCheck, '')}</span>
-              <div class="v303-row-main">
-                <span class="v303-row-title">${L('অ্যাডভান্সড প্রাইভেসি ভল্ট', 'Advanced Privacy Vault')}</span>
-                <span class="v303-row-sub v363-wrap-sub">${L('অতিরিক্ত সিকিউরিটি ও লক অপশনসমূহ', 'Additional lock & privacy vault controls')}</span>
-              </div>
-              <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-            </button>
+
           </div>
 
           <!-- 4. Security Audit Timeline -->
@@ -4741,10 +4668,7 @@ window.App = window.App || {};
         if (App.CloudAuth && App.CloudAuth.isSignedIn() && typeof App.CloudAuth.openDevicesView === 'function') App.CloudAuth.openDevicesView();
         else if (App.CloudAuth && typeof App.CloudAuth.openAuthModal === 'function') App.CloudAuth.openAuthModal('signin');
       };
-      document.getElementById('v308-sec-vault').onclick = () => {
-        if (App.Vault && typeof App.Vault.openSecurityPrivacyModal === 'function') App.Vault.openSecurityPrivacyModal();
-        else if (App.Tools && typeof App.Tools.openPinSettingsModal === 'function') App.Tools.openPinSettingsModal();
-      };
+
       const clrAud = document.getElementById('v364-audit-clr');
       if (clrAud) clrAud.onclick = () => {
         try { localStorage.removeItem(SEC_AUDIT_KEY); } catch (_) {}
@@ -4801,7 +4725,7 @@ window.App = window.App || {};
       activeSubpageBucket = 'health';
       const esc = (s) => U().escapeHtml(String(s || ''));
       const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
-        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.6.4');
+        ? App.NativeAndroid.getInstalledAppVersion() : (window.APP_VERSION || '3.7.0');
       const isNative = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
       const isStandalone = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
       const envLbl = isNative ? 'Android APK (Capacitor)' : (isStandalone ? 'Installed PWA' : 'Web Browser');
@@ -4891,12 +4815,22 @@ window.App = window.App || {};
         copyTextSafe(JSON.stringify(dbg, null, 2), L('ডিবাগ রিপোর্ট', 'Debug Report'));
       };
 
-      (settingsBuckets.health || []).forEach((node) => {
-        if (node && node.parentNode) {
-          node.style.display = '';
-          body.appendChild(node);
-        }
-      });
+      const trashGrp = document.createElement('div');
+      trashGrp.className = 'v303-group no-translate';
+      trashGrp.style.marginTop = '2px';
+      trashGrp.innerHTML = `
+        <button type="button" class="v303-row" id="v370-diag-trash">
+          <span class="v303-row-ico v303-ico-amber">${makeSvg(EXTRA_SVG_PATHS.archive, '')}</span>
+          <div class="v303-row-main">
+            <span class="v303-row-title">${L('ট্র্যাশ বিন ও বছর আর্কাইভ', 'Trash Bin & Year Archive')}</span>
+            <span class="v303-row-sub">${L('মুছে ফেলা লেনদেন পুনরুদ্ধার করুন', 'Restore recently deleted entries')}</span>
+          </div>
+          <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+        </button>
+      `;
+      body.appendChild(trashGrp);
+      const tBtn = document.getElementById('v370-diag-trash');
+      if (tBtn) tBtn.onclick = () => { if (App.Vault && App.Vault.openStorageModal) App.Vault.openStorageModal(); };
     });
   }
 
@@ -4945,14 +4879,22 @@ window.App = window.App || {};
 
         <div class="v361-sec-lbl">${L('নীতিমালা, ডেভেলপার ও সাপোর্ট', 'Privacy Policy & Developer')}</div>
         <div class="v303-group">
-          <a href="./docs/privacy.html" target="_blank" rel="noopener" class="v303-row" style="text-decoration:none;">
+          <button type="button" class="v303-row" id="v370-open-privacy">
             <span class="v303-row-ico v303-ico-emerald">${makeSvg(EXTRA_SVG_PATHS.fileText, '')}</span>
             <div class="v303-row-main">
-              <span class="v303-row-title">${L('গোপনীয়তা নীতি (Privacy Policy)', 'Privacy Policy')}</span>
-              <span class="v303-row-sub">${L('১০০% অফলাইন-ফার্স্ট ও ডেটা সুরক্ষা নীতিমালা', '100% offline-first data ownership policy')}</span>
+              <span class="v303-row-title">${L('গোপনীয়তা নীতি', 'Privacy Policy')}</span>
+              <span class="v303-row-sub">${L('অফলাইন সুরক্ষা, ক্লাউড সিঙ্ক ও ডেটা নীতিমালা', 'Offline privacy, Cloud Sync & data safety')}</span>
             </div>
             <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
-          </a>
+          </button>
+          <button type="button" class="v303-row" id="v370-open-updates">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.rocket, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('অ্যাপ ভার্সন ও আপডেট', 'App Version & Updates')}</span>
+              <span class="v303-row-sub">Ortho Lipi v${esc(window.APP_VERSION || '3.7.0')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
           <button type="button" class="v303-row" id="v364-rem-fb">
             <span class="v303-row-ico v303-ico-violet">${makeSvg(EXTRA_SVG_PATHS.message, '')}</span>
             <div class="v303-row-main">
@@ -4965,26 +4907,35 @@ window.App = window.App || {};
       `;
       body.appendChild(shell);
 
-      document.getElementById('v364-rem-on').onchange = async (e) => {
-        await S().saveSetting('dailyReminderEnabled', e.target.checked);
-        U().toast(e.target.checked ? L('দৈনিক রিমাইন্ডার চালু হয়েছে', 'Daily reminder enabled') : L('দৈনিক রিমাইন্ডার বন্ধ', 'Daily reminder off'));
+      const syncRemNow = async () => {
+        const on = Boolean(document.getElementById('v364-rem-on')?.checked);
+        const tm = document.getElementById('v364-rem-time')?.value || '21:00';
+        await S().saveSetting('dailyReminderEnabled', on);
+        await S().saveSetting('dailyReminderTime', tm);
+        if (App.Finish && typeof App.Finish.syncDailyReminder === 'function') {
+          await App.Finish.syncDailyReminder(on, tm);
+        } else {
+          U().toast(on ? L(`রিমাইন্ডার চালু (${tm})`, `Daily reminder on (${tm})`) : L('রিমাইন্ডার বন্ধ', 'Daily reminder off'));
+        }
       };
-      document.getElementById('v364-rem-time').onchange = async (e) => {
-        await S().saveSetting('dailyReminderTime', e.target.value || '21:00');
-        U().toast(L(`রিমাইন্ডার সময় সেট হয়েছে: ${e.target.value}`, `Reminder set for ${e.target.value}`));
-      };
+      document.getElementById('v364-rem-on').onchange = syncRemNow;
+      document.getElementById('v364-rem-time').onchange = syncRemNow;
       document.getElementById('v364-quiet-on').onchange = async (e) => {
         await S().saveSetting('quietHoursEnabled', e.target.checked);
         U().toast(e.target.checked ? L('কুইট আওয়ার্স চালু হয়েছে', 'Quiet Hours enabled') : L('কুইট আওয়ার্স বন্ধ', 'Quiet Hours off'));
       };
-      document.getElementById('v364-rem-fb').onclick = () => openFeedbackModal();
-
-      (settingsBuckets.reminders || []).forEach((node) => {
-        if (node && node.parentNode) {
-          node.style.display = '';
-          body.appendChild(node);
+      document.getElementById('v370-open-privacy').onclick = () => {
+        if (App.Finish && typeof App.Finish.openPrivacyPolicy === 'function') {
+          App.Finish.openPrivacyPolicy();
+        } else {
+          U().openModal(L('গোপনীয়তা নীতি', 'Privacy Policy'), `<div style="font-size:0.88rem;line-height:1.6;">${L('আপনার সব আর্থিক হিসাব ১০০% আপনার ডিভাইসে (IndexedDB) সুরক্ষিত থাকে। ক্লাউড সিঙ্ক ও Google Drive সম্পূর্ণ ঐচ্ছিক। কোনো বিজ্ঞাপন বা ডেটা বিক্রি করা হয় না।', 'All financial records stay privately on your device (IndexedDB). Cloud Sync & Google Drive are strictly opt-in. Zero ads, zero data selling.')}</div>`);
         }
-      });
+      };
+      document.getElementById('v370-open-updates').onclick = () => {
+        if (App.Finish && typeof App.Finish.openUpdateOptionsModal === 'function') App.Finish.openUpdateOptionsModal();
+        else openWhatsNewModal();
+      };
+      document.getElementById('v364-rem-fb').onclick = () => openFeedbackModal();
     });
   }
 
@@ -5785,7 +5736,7 @@ window.App = window.App || {};
     const curAcc = (S() && Array.isArray(S().accounts))
       ? (S().accounts.find((a) => a.id === S().activeAccountId) || S().accounts[0])
       : null;
-    const activeLedgerName = (curAcc && curAcc.name) ? curAcc.name : L('মূল খাতা', 'Main Ledger');
+    const activeLedgerName = (curAcc && curAcc.name) ? trDefaultLabel(curAcc.name) : L('মূল খাতা', 'Main Ledger');
     const curSym = getCurrencySym();
 
     const secScore = computeRealSecurityScore().score;
@@ -6999,7 +6950,7 @@ window.App = window.App || {};
         return `
           <button type="button" class="v363-led-card${isAct ? ' active' : ''}" data-sw-acc="${esc(acc.id)}">
             <div class="v363-lc-top">
-              <span class="v363-lc-name">${esc(acc.name || L('হিসাব খাতা', 'Ledger'))}</span>
+              <span class="v363-lc-name">${esc(trDefaultLabel(acc.name) || L('হিসাব খাতা', 'Ledger'))}</span>
               ${isAct ? `<span class="v363-lc-dot">✓</span>` : ''}
             </div>
             <strong class="v363-lc-bal">${esc(fmtAmt(bal, false))}</strong>
@@ -7077,7 +7028,7 @@ window.App = window.App || {};
                 <span class="v303-row-sub v363-wrap-sub">${L('নতুন লেনদেনে যে ওয়ালেট প্রথমে সিলেক্ট থাকবে', 'Pre-selected wallet for new entries')}</span>
               </div>
               <select id="v363-def-wal" class="v363-mini-sel" style="max-width:128px;">
-                ${wallets.map((w) => `<option value="${esc(w.id)}" ${(st.defaultWalletId || wallets[0].id) === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}
+                ${wallets.map((w) => `<option value="${esc(w.id)}" ${(st.defaultWalletId || wallets[0].id) === w.id ? 'selected' : ''}>${esc(trDefaultLabel(w.name))}</option>`).join('')}
               </select>
             </div>
           ` : ''}
@@ -7150,6 +7101,24 @@ window.App = window.App || {};
             </div>
             <label class="switch"><input type="checkbox" id="v363-pref-haptic" ${st.hapticEnabled !== false ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
+
+          <div class="v303-row" style="cursor:default;">
+            <span class="v303-row-ico v303-ico-slate">${makeSvg(EXTRA_SVG_PATHS.cloud, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('১০০% অফলাইন মোড (জিরো নেটওয়ার্ক)', 'Zero-Network Offline Mode')}</span>
+              <span class="v303-row-sub v363-wrap-sub">${L('চালু থাকলে অ্যাপ ব্যাকগ্রাউন্ডে কোনো ইন্টারনেট ব্যবহার করবে না', 'Blocks all background network calls while enabled')}</span>
+            </div>
+            <label class="switch"><input type="checkbox" id="v370-zero-net" ${localStorage.getItem('ortholipi_zero_network_v29') === '1' ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+
+          <button type="button" class="v303-row" id="v370-open-guide">
+            <span class="v303-row-ico v303-ico-blue">${makeSvg(EXTRA_SVG_PATHS.book, '')}</span>
+            <div class="v303-row-main">
+              <span class="v303-row-title">${L('ওয়েলকাম সেটআপ ও ব্যবহারবিধি', 'Setup Wizard & Quick Guide')}</span>
+              <span class="v303-row-sub">${L('নতুন করে ওয়েলকাম সেটআপ দেখুন', 'Re-open quick setup wizard')}</span>
+            </div>
+            <span class="v303-chev">${makeSvg(EXTRA_SVG_PATHS.chevronRight, '')}</span>
+          </button>
         </div>
       `;
       body.appendChild(smartCards);
@@ -7237,12 +7206,15 @@ window.App = window.App || {};
         };
       }
 
-      (settingsBuckets.account || []).forEach((node) => {
-        if (node && node.parentNode) {
-          node.style.display = '';
-          body.appendChild(node);
-        }
-      });
+      const znEl = document.getElementById('v370-zero-net');
+      if (znEl) {
+        znEl.onchange = (e) => {
+          try { localStorage.setItem('ortholipi_zero_network_v29', e.target.checked ? '1' : '0'); } catch (_) {}
+          U().toast(e.target.checked ? L('১০০% অফলাইন মোড চালু হয়েছে', 'Zero-Network Offline Mode ON') : L('স্বাভাবিক অনলাইন সিঙ্ক চালু', 'Standard Online Mode ON'));
+        };
+      }
+      const gBtn = document.getElementById('v370-open-guide');
+      if (gBtn) gBtn.onclick = () => { closeSettingsSubpage(); if (App.Premium && App.Premium.startOnboarding) App.Premium.startOnboarding(); };
     });
   }
 
@@ -9037,20 +9009,21 @@ window.App = window.App || {};
         autoTimer = setTimeout(() => tryAutoPredict(noteInp.value), 140);
       });
 
-      /* Frequent 1-tap note chips */
-      if (idx.topNotes.length && !modalBody.querySelector('#v303-quick-note-chips')) {
+      /* Frequent 1-tap note chips (exclude pure #hashtags already rendered by #v30-tag-chips to prevent duplicate rows!) */
+      const nonTagNotes = idx.topNotes.filter((item) => !/^#[^\s]+$/.test(String(item.note || '').trim())).slice(0, 5);
+      if (nonTagNotes.length && !modalBody.querySelector('#v303-quick-note-chips')) {
         const chipRow = document.createElement('div');
         chipRow.id = 'v303-quick-note-chips';
         chipRow.className = 'v303-quick-chips no-translate';
         const esc = (s) => U().escapeHtml(String(s || ''));
-        chipRow.innerHTML = idx.topNotes.slice(0, 6).map((item, i) =>
+        chipRow.innerHTML = nonTagNotes.map((item, i) =>
           `<button type="button" class="v303-qchip" data-qi="${i}">${esc(item.note)}</button>`
         ).join('');
         hintEl.insertAdjacentElement('afterend', chipRow);
 
         chipRow.querySelectorAll('.v303-qchip').forEach((btn) => {
           btn.onclick = () => {
-            const item = idx.topNotes[Number(btn.getAttribute('data-qi'))];
+            const item = nonTagNotes[Number(btn.getAttribute('data-qi'))];
             if (!item) return;
             U().haptic(8);
             noteInp.value = item.note;
@@ -9915,7 +9888,7 @@ window.App = window.App || {};
         if (t.type === 'income') inc += a;
         else if (t.type === 'expense') {
           exp += a;
-          const cName = ((S().getCategory && S().getCategory(t.categoryId)) || {}).name || L('অন্যান্য', 'Other');
+          const cName = trDefaultLabel(((S().getCategory && S().getCategory(t.categoryId)) || {}).name || L('অন্যান্য', 'Other'));
           catTotals.set(cName, (catTotals.get(cName) || 0) + a);
         }
       } else if (dt.startsWith(prevYM) && t.type === 'expense') {
@@ -10261,7 +10234,7 @@ window.App = window.App || {};
   function openFeedbackModal() {
     const ver = (App.NativeAndroid && typeof App.NativeAndroid.getInstalledAppVersion === 'function')
       ? App.NativeAndroid.getInstalledAppVersion()
-      : (window.APP_VERSION || '3.6.4');
+      : (window.APP_VERSION || '3.7.0');
     const esc = (s) => U().escapeHtml(String(s || ''));
     const DEV_EMAIL = 'akashdas23033@gmail.com';
     const DEV_WA = '8801521723033';

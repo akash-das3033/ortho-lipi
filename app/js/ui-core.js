@@ -1700,16 +1700,14 @@ window.App = window.App || {};
         await App.Core.processDueRecurring();
         App.UI.refreshAll();
         if (splash) {
-          requestAnimationFrame(() => {
-            splash.classList.add('fade-out');
-            setTimeout(() => splash.classList.add('hidden'), 200);
-          });
+          splash.classList.add('fade-out');
+          splash.classList.add('hidden');
         }
       }
 
       /* প্রথমবার ইউজারের জন্য ওয়েলকাম সেটআপ */
       if (App.Premium && App.Premium.shouldShowOnboarding() && !S().settings.pinEnabled) {
-        setTimeout(() => App.Premium.startOnboarding(), 650);
+        App.Premium.startOnboarding();
       }
 
       /* সোয়াইপ অ্যাকশন বাইন্ডিং (ডানে টানলে কপি, বামে টানলে ডিলিট + Undo) */
