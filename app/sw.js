@@ -2,7 +2,7 @@
    Ortho Lipi — Offline-First PWA Service Worker
    Network-First for Code • Network-Only for Cloud APIs
    ========================================================= */
-const CACHE_NAME = 'ortholipi-v371-shell-v1';
+const CACHE_NAME = 'ortholipi-v372-shell-v1';
 
 const CORE_ASSETS = [
   './',
